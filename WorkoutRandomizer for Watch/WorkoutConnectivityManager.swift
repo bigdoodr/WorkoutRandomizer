@@ -37,16 +37,19 @@ class WorkoutConnectivityManager: NSObject, ObservableObject {
     /// Non-nil when the iPhone signals natural workout completion; drives the watch recap screen
     @Published var completedSummary: WatchCompletedSummary?
 
-    // MARK: Plan + clock anchor
-    // The iPhone sends the whole routine once, plus an anchor. While both are held the watch works
-    // out the current exercise from them and its own clock; the per-transition snapshots become
-    // a fallback for sessions that don't send a plan.
+    // MARK: Session engine (3.0)
+    // The iPhone sends the whole session once (`sessionSync`), plus anchors when someone pauses,
+    // resumes or skips. The Watch runs its own copy of the same `SessionEngine`, so it shows the
+    // same labels as the iPhone and plays its own cues — including while the iPhone is locked,
+    // when the iPhone can't send it anything.
 
-    /// The routine the watch is following, if the iPhone sent one.
-    private(set) var plan: WorkoutPlan?
-    /// Where the plan stood at a reference moment; replaced by whichever device acts last.
-    private(set) var anchor: ClockAnchor?
-    /// The plan has run out of slots but the iPhone hasn't confirmed the workout is over yet.
+    /// The session the Watch is following.
+    private(set) var engine: SessionEngine?
+    /// The labels for the current moment, refreshed every tick.
+    @Published var presentation: SessionPresentation?
+    private var plan: SessionPlan? { engine?.plan }
+    private var anchor: ClockAnchor? { engine?.anchor }
+    /// The session has run out of steps but the iPhone hasn't confirmed the workout is over yet.
     @Published var isFinishing = false
     private var planTicker: Timer?
 
@@ -106,21 +109,16 @@ class WorkoutConnectivityManager: NSObject, ObservableObject {
         recomputeFromPlan()
     }
 
-    /// Whether the current exercise is being derived from a plan (true) or taken from snapshots.
-    var usesPlan: Bool { plan != nil && anchor != nil }
+    /// Whether a session from the iPhone is being followed.
+    var usesPlan: Bool { engine != nil }
 
     /// Timestamp (epoch seconds) of the most recent event applied to the UI.
     /// Used to discard stale application contexts delivered late by the system —
     /// the cause of the watch dropping back to "No Active Workout" mid-session.
     private var lastEventAt: TimeInterval = 0
-    /// Absolute moment the current exercise or rest ends, as told by the phone. The watch
-    /// counts down to this rather than trusting whatever number last arrived, so link latency
-    /// no longer accumulates into visible drift. Nil when the phone is on an older build that
-    /// doesn't send one.
+    /// Absolute moment the current step ends, in this Watch's clock. The view counts down to it.
+    /// Nil while paused.
     @Published var slotDeadline: Date?
-    /// Send-time of the most recently applied timer tick, used to drop out-of-order deliveries —
-    /// without it a late message can bump the countdown back up.
-    private var lastTimerSentAt: TimeInterval = 0
     /// Timestamp of the last handled completion. Completions can arrive multiple
     /// times (live message, application context, and inside later sessionEnded
     /// contexts) — this de-duplicates them. Persisted so a relaunch doesn't
@@ -217,13 +215,10 @@ extension WorkoutConnectivityManager: WCSessionDelegate {
         let sentAt = context["sentAt"] as? TimeInterval ?? 0
         guard sentAt >= lastEventAt else { return }
 
-        if let data = context["planSyncPayload"] as? Data,
-           let sync = try? JSONDecoder().decode(PlanSync.self, from: data) {
-            applyPlanSync(sync)
-        }
-        if let data = context["workoutStatePayload"] as? Data {
+        if let data = context["sessionSync"] as? Data,
+           let sync = try? JSONDecoder().decode(SessionSync.self, from: data) {
             lastEventAt = sentAt
-            decodeAndApplyState(data)
+            applySync(sync)
             return
         }
 
@@ -291,62 +286,66 @@ extension WorkoutConnectivityManager: WCSessionDelegate {
         session.transferUserInfo(["type": "zoneData", "zones": payload])
     }
 
-    // MARK: Plan and anchor handling
+    // MARK: Session and anchor handling
 
-    /// A plan (and its anchor) from the iPhone. A new plan replaces the current one only if it's
-    /// newer; the same plan again just offers its anchor, which has to be newer to be used.
-    private func applyPlanSync(_ sync: PlanSync) {
+    /// A session (and its anchor) from the iPhone. A new one replaces the current one only if it's
+    /// newer; the same one again just offers its anchor, which has to be newer to be used.
+    private func applySync(_ sync: SessionSync) {
+        guard sync.version == SessionSync.protocolVersion else {
+            Self.timingLog.error("Ignoring a session from an iPhone on another protocol (\(sync.version))")
+            return
+        }
         if PlanClock.shouldAdopt(sync.plan, over: plan) {
-            plan = sync.plan
-            anchor = sync.anchor
+            engine = SessionEngine(plan: sync.plan, anchor: sync.anchor, now: phoneNow())
             isFinishing = false
+            completedSummary = nil
             pingPhoneClockBurst()
-        } else if let plan, plan.id == sync.plan.id, let current = anchor, sync.anchor.supersedes(current) {
-            anchor = sync.anchor
+            startTrackingIfNeeded(activityTypeRaw: sync.plan.activityTypeRaw)
+        } else if plan?.id == sync.plan.id {
+            applyAnchor(sync.anchor)
+            return
         } else {
-            return   // a stale plan, or one we already have
+            return   // a stale session
         }
         startPlanTicker()
         recomputeFromPlan()
     }
 
-    /// An anchor from the iPhone. Ignored if it's for another plan or older than the one we hold.
+    /// An anchor from the iPhone. Ignored if it's for another session or older than the one held.
     private func applyAnchor(_ incoming: ClockAnchor) {
-        guard let plan, incoming.planID == plan.id, let current = anchor, incoming.supersedes(current) else { return }
-        let runStateChanged = incoming.isRunning != current.isRunning
-        anchor = incoming
-        // Keep the HealthKit session's pause state in step. The iPhone's control message does the
-        // same; pausing an already-paused session is harmless, and this covers that message
-        // being lost.
-        if runStateChanged {
+        guard var engine, let current = anchor, incoming.planID == engine.plan.id, incoming.supersedes(current) else { return }
+        let events = engine.adopt(incoming, now: phoneNow())
+        self.engine = engine
+        // Keep the HealthKit session's pause state in step with the clock.
+        if incoming.isRunning != current.isRunning {
             if incoming.isRunning { WorkoutSessionManager.shared.resumeWorkout() } else { WorkoutSessionManager.shared.pauseWorkout() }
         }
+        handle(events)
         startPlanTicker()
         recomputeFromPlan()
     }
 
-    /// Pause / Resume from the wrist. Takes effect on the watch immediately and is sent to the
-    /// iPhone as a new anchor; whichever side acted last wins.
+    /// Pause / Resume from the wrist. Takes effect here at once and is sent to the iPhone as a new
+    /// anchor; whichever side acted last wins.
     func localTogglePause() {
-        guard let plan, let current = anchor else { return }
-        let now = phoneNow()
-        let next = current.isRunning
-            ? PlanClock.paused(plan, current, at: now, by: .watch)
-            : PlanClock.resumed(plan, current, at: now, by: .watch)
-        if next.isRunning { WorkoutSessionManager.shared.resumeWorkout() } else { WorkoutSessionManager.shared.pauseWorkout() }
-        commitLocal(next)
+        guard var engine else { return }
+        let events = engine.togglePause(now: phoneNow(), by: .watch)
+        self.engine = engine
+        if engine.isPaused { WorkoutSessionManager.shared.pauseWorkout() } else { WorkoutSessionManager.shared.resumeWorkout() }
+        handle(events)
+        commitLocal(engine.anchor)
     }
 
-    /// Skip from the wrist: jumps to the next slot here at once and tells the iPhone.
+    /// Skip from the wrist: jumps to the next step here at once and tells the iPhone.
     func localSkip() {
-        guard let plan, let current = anchor else { return }
-        let next = PlanClock.skipped(plan, current, at: phoneNow(), by: .watch)
-        triggerWatchFeedback(.start)
-        commitLocal(next)
+        guard var engine else { return }
+        let events = engine.skip(now: phoneNow(), by: .watch)
+        self.engine = engine
+        handle(events)
+        commitLocal(engine.anchor)
     }
 
     private func commitLocal(_ next: ClockAnchor) {
-        anchor = next
         startPlanTicker()
         recomputeFromPlan()
         sendAnchorToPhone(next)
@@ -363,14 +362,37 @@ extension WorkoutConnectivityManager: WCSessionDelegate {
         }
     }
 
-    /// Derives the current exercise and countdown from the plan and anchor. When the plan has run
-    /// out it switches to "Finishing…" and waits for the iPhone to confirm.
-    private func recomputeFromPlan() {
-        guard let plan, let anchor, completedSummary == nil else { return }
-        let now = phoneNow()
-        let position = PlanClock.position(plan: plan, anchor: anchor, at: now)
+    /// The Watch's own cues, from its own engine — so they keep coming with the iPhone locked.
+    private func handle(_ events: [SessionEvent]) {
+        guard let plan else { return }
+        for event in events {
+            switch event {
+            case let .advanced(_, to, _, _):
+                let entering = plan.steps[to].phase
+                let leaving = to > 0 ? plan.steps[to - 1].phase : entering
+                if leaving == .warmUp && entering == .main { triggerWatchFeedback(.enterActive) }
+                else if leaving == .main && entering == .coolDown { triggerWatchFeedback(.enterCoolDown) }
+                else { triggerWatchFeedback(.start) }
+            case .warning:
+                triggerWatchFeedback(.warning)
+            case .paused, .resumed:
+                break
+            case .finished:
+                triggerWatchFeedback(.complete)
+            }
+        }
+    }
 
-        if position.isFinished {
+    /// Ticks the engine and refreshes what the view shows. When the session has run out it
+    /// switches to "Finishing…" and waits for the iPhone to confirm.
+    private func recomputeFromPlan() {
+        guard var engine, completedSummary == nil else { return }
+        let now = phoneNow()
+        let events = engine.tick(now: now)
+        self.engine = engine
+        handle(events)
+
+        if engine.isFinished {
             if !isFinishing { isFinishing = true }
             slotDeadline = nil
             stopPlanTicker()
@@ -378,36 +400,26 @@ extension WorkoutConnectivityManager: WCSessionDelegate {
         }
         if isFinishing { isFinishing = false }
 
-        let slot = plan.slots[position.slotIndex]
-        let next = plan.nextName(afterSlot: position.slotIndex)
-        let progress = plan.progress(forSlot: position.slotIndex)
-        let current = workoutState
-        if current?.currentIndex != progress.item - 1
-            || current?.isRest != slot.isRest
-            || current?.timeRemaining != position.remaining
-            || current?.isPaused != !anchor.isRunning
-            || current?.currentExerciseName != slot.name
-            || current?.nextExerciseName != next
-            || current?.sideLabel != slot.sideLabel
-            || current?.isPlaying != true {
-            workoutState = WorkoutState(
-                currentExerciseName: slot.name,
-                currentIndex: progress.item - 1,
-                totalExercises: progress.total,
-                timeRemaining: position.remaining,
-                isRest: slot.isRest,
-                nextExerciseName: next,
-                isPlaying: true,
-                isPaused: !anchor.isRunning,
-                sideLabel: slot.sideLabel,
-                activityTypeRaw: plan.activityTypeRaw
-            )
-        }
+        let p = SessionPresentation(engine: engine, now: now)
+        if presentation != p { presentation = p }
+        let state = WorkoutState(
+            currentExerciseName: p.title,
+            currentIndex: max(0, p.exerciseNumber - 1),
+            totalExercises: p.exerciseCount,
+            timeRemaining: p.remaining,
+            isRest: p.isRestLike,
+            nextExerciseName: p.upNext,
+            isPlaying: true,
+            isPaused: p.isPaused,
+            sideLabel: p.sideLabel,
+            activityTypeRaw: engine.plan.activityTypeRaw
+        )
+        if workoutState != state { workoutState = state }
 
         // The countdown target the view counts down to. Stable between ticks (only a real change
         // of more than half a second moves it) so the view isn't re-synced every tick.
-        if anchor.isRunning {
-            let deadline = Date(timeIntervalSinceNow: Double(position.remaining))
+        if let end = engine.currentStepEndDate(now: now) {
+            let deadline = Date(timeIntervalSince1970: end + clockOffset)
             if let existing = slotDeadline, abs(existing.timeIntervalSince(deadline)) < 0.6 {
                 // keep
             } else {
@@ -417,7 +429,7 @@ extension WorkoutConnectivityManager: WCSessionDelegate {
             slotDeadline = nil
         }
 
-        // A real state has arrived — the handoff / starting screens are done.
+        // A real session has arrived — the handoff / starting screens are done.
         if isReadyToStart { isReadyToStart = false }
         if isAwaitingSessionStart { isAwaitingSessionStart = false }
     }
@@ -439,12 +451,31 @@ extension WorkoutConnectivityManager: WCSessionDelegate {
         planTicker = nil
     }
 
-    /// The workout is over or stopped: forget the plan.
+    /// The workout is over or stopped: forget the session.
     private func clearPlan() {
         stopPlanTicker()
-        plan = nil
-        anchor = nil
+        engine = nil
+        presentation = nil
         isFinishing = false
+    }
+
+    /// Starts the Watch's HealthKit session when a session from the iPhone arrives. When the
+    /// iPhone already declared it through `startWatchApp`, tracking starts silently; otherwise the
+    /// auto-launch may still be in flight, so wait a moment before prompting.
+    private func startTrackingIfNeeded(activityTypeRaw: UInt?) {
+        let sessionManager = WorkoutSessionManager.shared
+        if let activityTypeRaw { sessionManager.declareActivityType(activityTypeRaw) }
+        guard !sessionManager.isWorkoutActive else { return }
+        if sessionManager.preparedConfiguration != nil {
+            Task { await sessionManager.startWorkout() }
+        } else {
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 4_000_000_000)
+                if self.engine != nil, self.completedSummary == nil, !WorkoutSessionManager.shared.isWorkoutActive {
+                    self.shouldPromptToStartTracking = true
+                }
+            }
+        }
     }
 
     // MARK: Receive live messages
@@ -456,51 +487,17 @@ extension WorkoutConnectivityManager: WCSessionDelegate {
         DispatchQueue.main.async {
             switch type {
 
-            // --- Workout state (full snapshot) ---
-            case "workoutState":
-                if let data = message["payload"] as? Data {
-                    self.lastEventAt = max(self.lastEventAt, sentAt)
-                    // A transition resets the slot, so its deadline always wins — unless a plan
-                    // is driving the countdown, in which case the plan is the source.
-                    self.lastTimerSentAt = sentAt
-                    if !self.usesPlan {
-                        self.slotDeadline = (message["deadline"] as? TimeInterval)
-                            .map { Date(timeIntervalSince1970: $0) }
-                    }
-                    self.decodeAndApplyState(data)
-                }
-
-            // --- Timer tick ---
-            case "timerUpdate":
-                // With a plan the watch derives the countdown itself; ticks are ignored.
-                guard !self.usesPlan else { return }
-                // Messages can arrive out of order; an older tick must not win.
-                guard sentAt >= self.lastTimerSentAt else { return }
-                self.lastTimerSentAt = sentAt
-                if let deadline = message["deadline"] as? TimeInterval {
-                    self.slotDeadline = Date(timeIntervalSince1970: deadline)
-                }
-                if let time = message["timeRemaining"] as? Int {
-                    self.applyTimerUpdate(time)
-                }
-
-            // --- Plan and clock anchor ---
-            case "planSync":
+            // --- Session and clock anchor ---
+            case "sessionSync":
                 if let data = message["payload"] as? Data,
-                   let sync = try? JSONDecoder().decode(PlanSync.self, from: data) {
-                    self.applyPlanSync(sync)
+                   let sync = try? JSONDecoder().decode(SessionSync.self, from: data) {
+                    self.lastEventAt = max(self.lastEventAt, sentAt)
+                    self.applySync(sync)
                 }
             case "anchor":
                 if let data = message["payload"] as? Data,
                    let anchor = try? JSONDecoder().decode(ClockAnchor.self, from: data) {
                     self.applyAnchor(anchor)
-                }
-
-            // --- Haptic/audio feedback ---
-            case "feedback":
-                if let eventString = message["event"] as? String,
-                   let event = FeedbackType(rawValue: eventString) {
-                    self.triggerWatchFeedback(event)
                 }
 
             // --- Control messages (pause / resume / stop) ---
@@ -566,79 +563,6 @@ extension WorkoutConnectivityManager: WCSessionDelegate {
     }
 
     // MARK: Helpers
-
-    private func decodeAndApplyState(_ data: Data) {
-        do {
-            let state = try JSONDecoder().decode(WorkoutState.self, from: data)
-            let wasNil = self.workoutState == nil
-            self.workoutState = state
-            // A real state arrived — the handoff/starting screens are done
-            self.isReadyToStart = false
-            self.isAwaitingSessionStart = false
-            let sessionManager = WorkoutSessionManager.shared
-            if let raw = state.activityTypeRaw {
-                sessionManager.declareActivityType(raw)
-            }
-            if state.isPlaying && !sessionManager.isWorkoutActive,
-               sessionManager.preparedConfiguration != nil {
-                // The iPhone already declared this session via startWatchApp
-                // (handle(_:) stored the configuration) — start tracking silently,
-                // no prompt needed. The manager picks the type: the one declared in this
-                // state first, then the stashed handoff config.
-                Task {
-                    await sessionManager.startWorkout()
-                }
-            } else if wasNil && state.isPlaying && !sessionManager.isWorkoutActive {
-                // No prepared configuration — the auto-launch may still be in
-                // flight, so give it a moment before prompting. This avoids a
-                // spurious alert racing the auto-start.
-                Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: 4_000_000_000)
-                    if self.workoutState != nil,
-                       self.completedSummary == nil,
-                       !WorkoutSessionManager.shared.isWorkoutActive {
-                        self.shouldPromptToStartTracking = true
-                    }
-                }
-            }
-            // A plan, when there is one, is the source for the current exercise.
-            if usesPlan { recomputeFromPlan() }
-        } catch {
-            print("Failed to decode workout state: \(error.localizedDescription)")
-        }
-    }
-
-    private func applyTimerUpdate(_ time: Int) {
-        // Don't resurrect a state after natural completion — prevents the "0 timer" stuck screen
-        guard completedSummary == nil else { return }
-
-        if let state = self.workoutState {
-            self.workoutState = WorkoutState(
-                currentExerciseName: state.currentExerciseName,
-                currentIndex: state.currentIndex,
-                totalExercises: state.totalExercises,
-                timeRemaining: time,
-                isRest: state.isRest,
-                nextExerciseName: state.nextExerciseName,
-                isPlaying: state.isPlaying,
-                isPaused: state.isPaused,
-                sideLabel: state.sideLabel,
-                activityTypeRaw: state.activityTypeRaw
-            )
-        } else {
-            // Minimal placeholder so the timer is visible before a full state arrives
-            self.workoutState = WorkoutState(
-                currentExerciseName: "Workout",
-                currentIndex: 0,
-                totalExercises: 0,
-                timeRemaining: time,
-                isRest: false,
-                nextExerciseName: nil,
-                isPlaying: true,
-                isPaused: false
-            )
-        }
-    }
 
     func dismissCompleted() {
         completedSummary = nil

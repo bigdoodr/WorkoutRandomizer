@@ -39,7 +39,9 @@ struct WorkoutGeneratorView: View {
 
     @State private var selectedFocusAreas: Set<String> = []
     @State private var selectedDifficulties: Set<String> = ["Beginner", "Medium", "Hard", "Expert/Advanced"]
-    @State private var generatedRoutine: [Exercise] = []
+    /// The generated workout: what the preview lists, Custom Timers edits, Save saves and Start runs.
+    @State private var draft: WorkoutDraft?
+    @State private var showingPreview = false
     @State private var showingWorkout = false
     /// Whether the running player was presented full screen. Decided once, when the workout
     /// starts, and never re-evaluated: folding or unfolding a dual-screen iPhone mid-workout
@@ -98,10 +100,8 @@ struct WorkoutGeneratorView: View {
     @State private var favorites = FavoritesStore.shared
     @State private var favoritesOnly = false
     @State private var showCustomTimers = false
-    @State private var exerciseDurationOverrides: [Int: Int] = [:]
     @State private var showSaveConfirmation = false
     /// Routine indices where each ladder round begins; empty for non-ladder styles.
-    @State private var ladderRoundStarts: [Int] = []
 
     @StateObject private var videoManager = VideoManager.shared
     @State private var catalog = ExerciseCatalog.shared
@@ -273,9 +273,6 @@ struct WorkoutGeneratorView: View {
     private var pyramidPlan: WorkoutTiming.PyramidPlan { settings.pyramidPlan }
     private func formatBlockTime(_ seconds: Int) -> String { settings.formatBlockTime(seconds) }
 
-    /// The one place timing rules live — built from the shared settings plus this routine's own
-    /// Custom Timers overrides, so the preview, Custom Timers and the player always agree.
-    var timing: WorkoutTiming { settings.timing(overrides: exerciseDurationOverrides) }
 
     /// The My List card: what's queued, how it will be used, and a shortcut to edit it.
     @ViewBuilder
@@ -570,14 +567,14 @@ struct WorkoutGeneratorView: View {
                         }
                         .disabled(isGenerating)
                         
-                        if !generatedRoutine.isEmpty {
+                        if draft != nil {
                             Text("Workout generated below")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
                         
                         // Generated Routine
-                        if !generatedRoutine.isEmpty {
+                        if let draft {
                             VStack(alignment: .leading, spacing: 12) {
                                 HStack {
                                     Text("Generated Routine")
@@ -587,7 +584,7 @@ struct WorkoutGeneratorView: View {
                                     Button {
                                         withAnimation(.easeInOut(duration: 0.2)) {
                                             showCustomTimers.toggle()
-                                            if !showCustomTimers { exerciseDurationOverrides.removeAll() }
+                                            if !showCustomTimers { self.draft?.clearOverrides() }
                                         }
                                     } label: {
                                             Label(showCustomTimers ? "Timers On" : "Custom Timers",
@@ -602,41 +599,31 @@ struct WorkoutGeneratorView: View {
                                     .buttonStyle(.plain)
                                 }
 
+                                Text("\(SessionFormat.duration(draft.totalSeconds)) · \(draft.slots.filter { !$0.isRest }.count) moves")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+
                                 LazyVStack(alignment: .leading, spacing: 8) {
-                                    ForEach(Array(generatedRoutine.enumerated()), id: \.offset) { index, exercise in
+                                    ForEach(Array(draft.slots.enumerated()), id: \.element.id) { index, slot in
                                         HStack {
                                             Text("\(index + 1).")
                                                 .font(.subheadline)
                                                 .foregroundStyle(.secondary)
                                                 .frame(width: 30, alignment: .leading)
-                                            Text(exercise.name)
+                                            Text(slot.displayName)
                                                 .font(.subheadline)
+                                                .foregroundStyle(slot.isRest ? .secondary : .primary)
                                             Spacer()
-                                            if showCustomTimers && exercise.name != "Rest" {
+                                            if showCustomTimers {
                                                 HStack(spacing: 4) {
-                                                    Text("\(timing.duration(at: index, in: generatedRoutine))s")
+                                                    Text("\(slot.duration)s")
                                                         .font(.caption)
-                                                        .foregroundStyle(.secondary)
+                                                        .foregroundStyle(slot.isRest ? .blue : .secondary)
                                                         .frame(minWidth: 32, alignment: .trailing)
                                                     Stepper(
                                                         value: Binding(
-                                                            get: { timing.duration(at: index, in: generatedRoutine) },
-                                                            set: { exerciseDurationOverrides[index] = $0 }
-                                                        ),
-                                                        in: 5...300, step: 5
-                                                    ) { EmptyView() }
-                                                    .labelsHidden()
-                                                }
-                                            } else if showCustomTimers && exercise.name == "Rest" {
-                                                HStack(spacing: 4) {
-                                                    Text("\(timing.duration(at: index, in: generatedRoutine))s")
-                                                        .font(.caption)
-                                                        .foregroundStyle(.blue)
-                                                        .frame(minWidth: 32, alignment: .trailing)
-                                                    Stepper(
-                                                        value: Binding(
-                                                            get: { timing.duration(at: index, in: generatedRoutine) },
-                                                            set: { exerciseDurationOverrides[index] = $0 }
+                                                            get: { slot.duration },
+                                                            set: { self.draft?.setDuration($0, forSlot: slot.id) }
                                                         ),
                                                         in: 5...300, step: 5
                                                     ) { EmptyView() }
@@ -646,26 +633,26 @@ struct WorkoutGeneratorView: View {
 
                                             // Reorder/delete — disabled for ladder styles (Add-On,
                                             // Add-On + Take Away), whose round structure is derived
-                                            // from the generated sequence itself and would desync
-                                            // from a manual edit.
-                                            if !timerStyle.isLadder {
+                                            // from the generated sequence itself. Durations stay
+                                            // with their slot when it moves (3.0).
+                                            if draft.allowsReordering {
                                                 HStack(spacing: 10) {
                                                     Button {
-                                                        moveRoutineItem(at: index, offset: -1)
+                                                        self.draft?.move(at: index, by: -1)
                                                     } label: {
                                                         Image(systemName: "chevron.up")
                                                     }
                                                     .disabled(index == 0)
 
                                                     Button {
-                                                        moveRoutineItem(at: index, offset: 1)
+                                                        self.draft?.move(at: index, by: 1)
                                                     } label: {
                                                         Image(systemName: "chevron.down")
                                                     }
-                                                    .disabled(index == generatedRoutine.count - 1)
+                                                    .disabled(index == draft.slots.count - 1)
 
                                                     Button(role: .destructive) {
-                                                        deleteRoutineItem(at: index)
+                                                        self.draft?.delete(at: index)
                                                     } label: {
                                                         Image(systemName: "trash")
                                                     }
@@ -684,19 +671,36 @@ struct WorkoutGeneratorView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                                 
                                 VStack(spacing: 8) {
-                                    Button {
-                                        playerIsFullScreen = prefersFullScreenPlayer
-                                        showingWorkout = true
-                                    } label: {
-                                        HStack {
-                                            Image(systemName: "play.fill")
-                                            Text("Start Workout")
+                                    HStack(spacing: 8) {
+                                        Button {
+                                            showingPreview = true
+                                        } label: {
+                                            HStack {
+                                                Image(systemName: "list.bullet.rectangle")
+                                                Text("Preview")
+                                            }
+                                            .frame(maxWidth: .infinity)
+                                            .padding()
+                                            .background(Color.gray.opacity(0.15))
+                                            .foregroundStyle(.primary)
+                                            .clipShape(RoundedRectangle(cornerRadius: 10))
                                         }
-                                        .frame(maxWidth: .infinity)
-                                        .padding()
-                                        .background(.green)
-                                        .foregroundStyle(.white)
-                                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                                        .accessibilityIdentifier("generator.preview")
+
+                                        Button {
+                                            startWorkout()
+                                        } label: {
+                                            HStack {
+                                                Image(systemName: "play.fill")
+                                                Text("Start Workout")
+                                            }
+                                            .frame(maxWidth: .infinity)
+                                            .padding()
+                                            .background(.green)
+                                            .foregroundStyle(.white)
+                                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                                        }
+                                        .accessibilityIdentifier("generator.start")
                                     }
 
                                     // Export and Import live in the Saved tab now: save a routine
@@ -739,6 +743,11 @@ struct WorkoutGeneratorView: View {
             workoutPlayer
         }
 #endif
+        .sheet(isPresented: $showingPreview) {
+            if let plan = sessionPlan {
+                SessionPreviewView(plan: plan, onStart: { startWorkout() })
+            }
+        }
         // One sheet for the guide and the intention explainer, so the two can never both try to
         // present. The video-mode prompt waits until neither is on screen.
         .sheet(item: $activeSheet, onDismiss: {
@@ -872,190 +881,108 @@ struct WorkoutGeneratorView: View {
 #endif
     }
 
-    private var workoutPlayer: some View {
-        WorkoutPlayerView(
-            routine: generatedRoutine,
-            // The same value the Custom Timers editor reads, so the preview and the clock
-            // are guaranteed to agree.
-            timing: timing,
-            intention: selectedIntention,
-            selectedFocusAreas: activeFocusAreas,
-            enableSound_iOS_tv_vision: enableSound_iOS_tv_vision,
-            enableHaptics_iOS_vision: enableHaptics_iOS_vision,
-            enableSound_macOS: enableSound_macOS,
-            ladderRoundStarts: ladderRoundStarts.isEmpty ? nil : ladderRoundStarts
-        )
-        // A stray scroll/swipe shouldn't be able to abruptly end an active routine —
-        // stopping now requires the confirmed Stop button inside the player.
-        .interactiveDismissDisabled(true)
+    /// The session the player runs. Compiled when Start (or Preview) is tapped, from the draft as
+    /// it stands after any edits.
+    private var sessionPlan: SessionPlan? {
+        guard let draft else { return nil }
+        #if canImport(HealthKit)
+        let activity: UInt? = (SavedRoutineKind.forFocusAreas(activeFocusAreas).healthKitActivityType
+            ?? selectedIntention.healthKitActivityType).rawValue
+        #else
+        let activity: UInt? = nil
+        #endif
+        return PlanCompiler.compile(draft: draft, title: workoutTitle, activityTypeRaw: activity)
     }
 
+    /// "Core & Legs Workout", "My List Workout". Sub-areas ("Core: Strength") are named for their
+    /// parent so the title doesn't read "Core & Core: Strength Workout".
+    private var workoutTitle: String {
+        var seenAreas = Set<String>()
+        let focusLabel = activeFocusAreas.sorted()
+            .map { $0.components(separatedBy: ":").first ?? $0 }
+            .filter { seenAreas.insert($0).inserted }
+            .prefix(2)
+            .joined(separator: " & ")
+        return focusLabel.isEmpty
+            ? (settings.source == .myList ? "My List Workout" : "My Workout")
+            : "\(focusLabel) Workout"
+    }
+
+    @State private var runningPlan: SessionPlan?
+
+    private func startWorkout() {
+        guard let plan = sessionPlan else { return }
+        runningPlan = plan
+        playerIsFullScreen = prefersFullScreenPlayer
+        showingWorkout = true
+    }
+
+    @ViewBuilder
+    private var workoutPlayer: some View {
+        if let plan = runningPlan {
+            SessionPlayerView(plan: plan, options: SessionOptions(
+                intention: selectedIntention,
+                focusAreas: activeFocusAreas,
+                tint: .green,
+                noun: "Exercise",
+                navigationTitle: "Workout",
+                completeTitle: "Workout Complete!",
+                symbol: "figure.mixed.cardio"
+            ))
+            // A stray scroll/swipe shouldn't be able to abruptly end an active routine —
+            // stopping now requires the confirmed Stop button inside the player.
+            .interactiveDismissDisabled(true)
+        }
+    }
+
+    /// Gathers the pool from the catalog and the settings; `WorkoutGenerator` (Shared/Core) builds
+    /// the routine.
     private func generateWorkout() {
         isGenerating = true
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             // Random draws from the focus areas and filters; My List uses the queue instead.
             let usingList = settings.source == .myList
-            let performAll = settings.usesPerformAll
             let listed = usingList ? myListExercises() : []
             let pool: [Exercise] = usingList ? uniqueByName(listed) : randomPool()
 
-            guard !pool.isEmpty else {
-                isGenerating = false
-                return
+            var input = GeneratorInput(pool: pool)
+            input.listed = listed
+            input.performAll = settings.usesPerformAll
+            input.shuffleListOrder = settings.shuffleListOrder
+            input.style = timerStyle
+            input.totalMinutes = totalDuration
+            input.exerciseDuration = exerciseDuration
+            input.restDuration = effectiveRestDuration
+            input.restEvery = restEvery
+            input.restLinkedToWork = restLinkedToWork
+            input.shuffleExerciseTime = shuffleExerciseTime
+            input.shuffleDurationOptions = Self.shuffleExerciseDurationOptions
+            input.exercisesPerBlock = exercisesPerBlock
+            input.blockDurations = blockDurations
+            input.blocksTotalSets = blocksTotalSets
+            input.shuffleBlockSets = shuffleBlockSets
+            input.blocksCycleRest = effectiveBlocksCycleRest
+            input.shufflePyramidOrder = shufflePyramidOrder
+            if addWarmUp {
+                input.warmUpCandidates = matchingSelectedFocus(preparationCandidates(categories: Self.warmUpCategories))
             }
-
-            // Ladder styles build their own round structure from distinct rungs, so they skip
-            // the flat maxExercises/createBalancedRoutine path entirely.
-            if timerStyle.isLadder {
-                let takeAway = timerStyle == .addOnTakeAway
-                // A ladder beyond ~10 rungs is impractical to remember, let alone perform.
-                let units = performAll
-                    ? orderedLadderUnits(from: listed, maxUnits: 10)
-                    : ladderUnits(from: pool, maxUnits: 10)
-                guard !units.isEmpty else {
-                    isGenerating = false
-                    return
-                }
-                let rungs = bestLadderRungs(units: units, takeAway: takeAway)
-
-                var routine: [Exercise] = []
-                var roundStarts: [Int] = []
-                for size in ladderRoundSizes(rungs: rungs, takeAway: takeAway) {
-                    roundStarts.append(routine.count)
-                    for unit in units[0..<size] {
-                        for exercise in unit {
-                            routine.append(exercise)
-                            routine.append(Exercise(name: "Rest", videoPath: nil, equipment: ["None"]))
-                        }
-                    }
-                }
-                // No trailing rest after the final exercise of the routine.
-                if routine.last?.name == "Rest" { routine.removeLast() }
-
-                publish(routine: routine, roundStarts: roundStarts)
-                return
+            if addCoolDown {
+                input.coolDownCandidates = matchingSelectedFocus(preparationCandidates(categories: Self.coolDownCategories))
             }
+            input.warmUpSecondsPerMove = Self.warmUpSecondsPerMove
+            input.coolDownSecondsPerHold = Self.coolDownSecondsPerHold
+            input.coolDownHoldCount = Self.coolDownHoldCount
 
-            // Compute target exercise count based on timer style
-            let maxExercises: Int
-            switch timerStyle {
-            case .pyramid:
-                // One exercise per rung of the duration-derived ladder.
-                maxExercises = pyramidPlan.ladder.count
-            case .blocks:
-                // One set's worth, not the whole session. Asking for every slot at once let
-                // createBalancedRoutine fill them all with *distinct* exercises, so a style
-                // named Repeating Blocks repeated nothing — the sets are built below by
-                // reusing this base rather than by drawing more exercises.
-                maxExercises = blocksCount * exercisesPerBlock
-            case .standard:
-                // When shuffling, no single exercise duration describes the routine, so the
-                // slot count is sized off the average of the same presets the shuffle draws
-                // from — otherwise the routine was sized for a fixed, unshuffled length and
-                // ran short or long of the selected Total Duration once shuffle picked bigger
-                // or smaller values.
-                let workSeconds: Double
-                let restSeconds: Double
-                if shuffleExerciseTime {
-                    let options = Self.shuffleExerciseDurationOptions
-                    workSeconds = Double(options.reduce(0, +)) / Double(options.count)
-                    restSeconds = restLinkedToWork
-                        ? Double(options.map { WorkoutTiming.restSeconds(forWork: $0) }.reduce(0, +)) / Double(options.count)
-                        : Double(effectiveRestDuration)
-                } else {
-                    workSeconds = Double(exerciseDuration)
-                    restSeconds = Double(effectiveRestDuration)
-                }
-                let fullCycle = workSeconds + (restSeconds / Double(restEvery))
-                let totalSecs = Double(totalDuration) * 60
-                maxExercises = Int(ceil(totalSecs / fullCycle))
-            case .addOn, .addOnTakeAway:
-                maxExercises = 0   // unreachable: ladder styles return before this point
+            var rng = SystemRandomNumberGenerator()
+            if let built = WorkoutGenerator.generate(input, using: &rng) {
+                draft = built
+                // With shuffled times there's no single duration that describes the routine, so
+                // the per-slot values are shown straight away.
+                showCustomTimers = timerStyle == .standard && shuffleExerciseTime
+                scrollToGeneratedToken = UUID()
             }
-
-            // Create balanced routine
-            // Perform all uses the list as written; everything else (Random, or Draw from) picks
-            // from the pool. Blocks needs exactly one set's worth of slots, so it takes the first
-            // `maxExercises` in order and cycles the list if it is shorter.
-            let selected: [Exercise]
-            if performAll {
-                selected = timerStyle == .standard
-                    ? orderedUnits(listed).flatMap { $0 }
-                    : GeneratorSettings.fitUnits(orderedUnits(listed), toSlots: maxExercises)
-            } else {
-                selected = createBalancedRoutine(from: pool, maxCount: maxExercises)
-            }
-
-            // Build final routine with rests
-            var routine: [Exercise] = []
-            if timerStyle == .pyramid || timerStyle == .blocks {
-                // Blocks runs the same base set once per total-set; shuffle only decides
-                // whether each repeat keeps the base order or gets its own arrangement.
-                // Previously the un-shuffled path fell through to `selected` unchanged, which
-                // is why it produced one long list of unique exercises instead of repeats.
-                let exercises: [Exercise]
-                if timerStyle == .pyramid && !shufflePyramidOrder {
-                    // Mirror the ascending half back down so an exercise keeps the same
-                    // duration on both sides of the climb, matching how the durations
-                    // themselves already mirror. Shuffle Order (below) skips this and lets
-                    // every rung get its own independent pick instead.
-                    let half = max(1, pyramidPlan.pass.count / 2)
-                    exercises = (0..<pyramidPlan.repeats).flatMap { _ -> [Exercise] in
-                        let ascending = Array(createBalancedRoutine(from: pool, maxCount: half).prefix(half))
-                        return ascending + ascending.reversed()
-                    }
-                } else if timerStyle == .blocks && blocksTotalSets > 1 {
-                    // The base has to be *exactly* one set long. createBalancedRoutine can
-                    // overshoot by one when its last pick is single-sided and both sides land,
-                    // and repeating a base of the wrong length would push every later set's
-                    // block boundaries one slot further out of step.
-                    var base = selected
-                    if base.count > maxExercises {
-                        base.removeLast(2)   // the trailing Left/Right pair, kept together
-                        let used = Set(base.map { $0.name })
-                        // Prefer an unused two-sided move for the freed slot; if the pool is
-                        // already exhausted, repeating one beats leaving the set a slot short.
-                        let fresh = pool.shuffled().first(where: { !$0.singleSided && !used.contains($0.name) })
-                        let reused = base.shuffled().first(where: { !$0.name.hasSuffix(" (Left)") && !$0.name.hasSuffix(" (Right)") })
-                        if let filler = fresh ?? reused { base.append(filler) }
-                    }
-                    // Shuffle Left/Right pairs as a single atomic unit so the two sides
-                    // always stay back-to-back after shuffling.
-                    let baseUnits = atomicSideUnits(base)
-                    var repeated: [Exercise] = []
-                    for _ in 0..<blocksTotalSets {
-                        repeated.append(contentsOf: shuffleBlockSets
-                                        ? baseUnits.shuffled().flatMap { $0 }
-                                        : base)
-                    }
-                    exercises = repeated
-                } else {
-                    exercises = selected
-                }
-                // Every exercise gets its own rest (except the last)
-                for (index, exercise) in exercises.enumerated() {
-                    routine.append(exercise)
-                    if index < exercises.count - 1 {
-                        routine.append(Exercise(name: "Rest", videoPath: nil, equipment: ["None"]))
-                    }
-                }
-            } else {
-                for (index, exercise) in selected.enumerated() {
-                    routine.append(exercise)
-                    if ((index + 1) % restEvery == 0) && (index != selected.count - 1) {
-                        routine.append(Exercise(name: "Rest", videoPath: nil, equipment: ["None"]))
-                    }
-                }
-            }
-
-            publish(routine: routine)
-            if timerStyle == .standard && shuffleExerciseTime {
-                applyShuffledExerciseTimes()
-                // Otherwise the preview shows a flat list with no visible sign anything
-                // was randomized — surface the per-exercise durations right away.
-                showCustomTimers = true
-            }
+            isGenerating = false
         }
     }
 
@@ -1081,20 +1008,6 @@ struct WorkoutGeneratorView: View {
     private func uniqueByName(_ list: [Exercise]) -> [Exercise] {
         var seen = Set<String>()
         return list.filter { seen.insert($0.name).inserted }
-    }
-
-    /// The list as shuffle-safe units (a single-sided exercise's Left/Right pair stays together),
-    /// in list order — or shuffled, when Shuffle order is on.
-    private func orderedUnits(_ list: [Exercise]) -> [[Exercise]] {
-        let units = list.map { expandSides($0) }
-        return settings.shuffleListOrder ? units.shuffled() : units
-    }
-
-    /// Add-On ladders from the list: each rung is one listed exercise (deduplicated), in order.
-    private func orderedLadderUnits(from list: [Exercise], maxUnits: Int) -> [[Exercise]] {
-        var seen = Set<String>()
-        let distinct = list.filter { seen.insert($0.name).inserted }
-        return Array(orderedUnits(distinct).prefix(maxUnits))
     }
 
 
@@ -1147,58 +1060,7 @@ struct WorkoutGeneratorView: View {
         return pool
     }
 
-    /// Gives each Standard-style work slot its own randomly-picked duration from the same
-    /// presets as the Exercise Duration chips, via the same override mechanism Custom Timers
-    /// uses — so this is just an automated version of hand-editing every slot. When rest is
-    /// Linked, each rest slot is re-derived from the shuffled work value that precedes it
-    /// (rather than the global Exercise Duration) so it still shows as half that slot's work;
-    /// a Manual rest keeps the hand-picked value untouched. Runs after `publish(routine:)` so
-    /// it can key off `generatedRoutine`'s final indices rather than re-deriving the warm-up
-    /// offset itself.
-    private func applyShuffledExerciseTimes() {
-        let options = Self.shuffleExerciseDurationOptions
-        for (index, exercise) in generatedRoutine.enumerated() {
-            if exercise.name == "Rest" {
-                if restLinkedToWork, index > 0, let precedingWork = exerciseDurationOverrides[index - 1] {
-                    exerciseDurationOverrides[index] = WorkoutTiming.restSeconds(forWork: precedingWork)
-                }
-                continue
-            }
-            guard !exercise.isPreparation else { continue }
-            exerciseDurationOverrides[index] = options.randomElement() ?? exerciseDuration
-        }
-    }
     
-    // Single-sided exercises are chosen as one slot but always expand into their
-    // Left/Right pair together, so the two sides land back-to-back in the routine
-    // (only a rest, never another exercise, can end up between them).
-    private func expandSides(_ exercise: Exercise) -> [Exercise] {
-        guard exercise.singleSided else { return [exercise] }
-        let left  = Exercise(name: "\(exercise.name) (Left)",  videoPath: exercise.videoPath, equipment: exercise.equipment, isMovement: exercise.isMovement, relatedFocusAreas: exercise.relatedFocusAreas)
-        let right = Exercise(name: "\(exercise.name) (Right)", videoPath: exercise.videoPath, equipment: exercise.equipment, isMovement: exercise.isMovement, relatedFocusAreas: exercise.relatedFocusAreas)
-        return [left, right]
-    }
-
-    // Groups a flat exercise list into shuffle-safe units: an adjacent Left/Right
-    // pair stays together as one unit, everything else is its own unit.
-    private func atomicSideUnits(_ exercises: [Exercise]) -> [[Exercise]] {
-        var units: [[Exercise]] = []
-        var i = 0
-        while i < exercises.count {
-            let current = exercises[i]
-            if current.name.hasSuffix(" (Left)"),
-               i + 1 < exercises.count,
-               exercises[i + 1].name == current.name.replacingOccurrences(of: " (Left)", with: " (Right)") {
-                units.append([current, exercises[i + 1]])
-                i += 2
-            } else {
-                units.append([current])
-                i += 1
-            }
-        }
-        return units
-    }
-
     // MARK: - Warm-up & cool-down
 
     private static let warmUpCategories = ["Warm-Up: Full Body", "Warm-Up: Hips"]
@@ -1238,231 +1100,24 @@ struct WorkoutGeneratorView: View {
         return matched.isEmpty ? candidates : matched
     }
 
-    /// Warm-up sized to roughly a tenth of the session — about a minute for a 10 minute
-    /// workout — using stretches relevant to the focus areas selected.
-    private func buildWarmUp() -> [Exercise] {
-        guard addWarmUp else { return [] }
-        let pool = matchingSelectedFocus(preparationCandidates(categories: Self.warmUpCategories))
-        guard !pool.isEmpty else { return [] }
-        let targetSeconds = max(Self.warmUpSecondsPerMove, totalDuration * 60 / 10)
-        let wanted = min(8, max(1, targetSeconds / Self.warmUpSecondsPerMove))
-        // Mobility flows straight through — no rests between warm-up moves.
-        return pool.shuffled().prefix(wanted).map {
-            var move = $0
-            move.preparationDuration = Self.warmUpSecondsPerMove
-            return move
-        }
-    }
-
-    /// A short cool-down: a couple of focus-relevant holds. Two-sided stretches are preferred so
-    /// the cool-down stays brief rather than doubling into Left/Right.
-    private func buildCoolDown() -> [Exercise] {
-        guard addCoolDown else { return [] }
-        let pool = matchingSelectedFocus(preparationCandidates(categories: Self.coolDownCategories))
-        guard !pool.isEmpty else { return [] }
-        let preferred = pool.filter { !$0.singleSided }
-        let chosen = (preferred.count >= Self.coolDownHoldCount ? preferred : pool)
-            .shuffled().prefix(Self.coolDownHoldCount)
-        return chosen.flatMap { hold -> [Exercise] in
-            expandSides(hold).map {
-                var side = $0
-                side.preparationDuration = Self.coolDownSecondsPerHold
-                return side
-            }
-        }
-    }
-
-    /// Wrap the generated work in its warm-up and cool-down and publish the result. Every timer
-    /// style funnels through here so the wrapping — and the round-index shift it causes — is
-    /// handled in exactly one place.
-    private func publish(routine core: [Exercise], roundStarts: [Int] = []) {
-        let warmUp = buildWarmUp()
-        var routine = warmUp + core
-        if !warmUp.isEmpty, let first = core.first, !first.isPreparation {
-            // One breath between the warm-up and the first working set.
-            var transition = Exercise(name: "Rest", videoPath: nil, equipment: ["None"])
-            transition.preparationDuration = effectiveRestDuration
-            routine = warmUp + [transition] + core
-        }
-        let offset = routine.count - core.count
-        routine += buildCoolDown()
-
-        generatedRoutine = routine
-        // Round markers were computed against the un-wrapped routine, so shift them.
-        ladderRoundStarts = roundStarts.map { $0 + offset }
-        exerciseDurationOverrides.removeAll()
-        showCustomTimers = false
-        isGenerating = false
-        scrollToGeneratedToken = UUID()
-    }
-
-    // MARK: - Ladder styles (Add-On / Add-On + Take Away)
-
-    /// Distinct exercises to build a ladder from. Each rung is expanded into its Left/Right pair
-    /// where needed and kept together, so a single-sided rung costs two slots rather than one.
-    private func ladderUnits(from pool: [Exercise], maxUnits: Int) -> [[Exercise]] {
-        var units: [[Exercise]] = []
-        var seen = Set<String>()
-        for exercise in pool.shuffled() {
-            guard units.count < maxUnits else { break }
-            guard !seen.contains(exercise.name) else { continue }
-            seen.insert(exercise.name)
-            units.append(expandSides(exercise))
-        }
-        return units
-    }
-
-    /// The round pattern for a ladder: 1…rungs ascending, then rungs-1…1 back down when the
-    /// take-away variant is selected.
-    private func ladderRoundSizes(rungs: Int, takeAway: Bool) -> [Int] {
-        guard rungs > 0 else { return [] }
-        var sizes = Array(1...rungs)
-        if takeAway, rungs > 1 { sizes += Array((1..<rungs).reversed()) }
-        return sizes
-    }
-
-    /// Total exercise slots a ladder of this size would run, counting single-sided rungs twice.
-    private func ladderSlotCount(units: [[Exercise]], rungs: Int, takeAway: Bool) -> Int {
-        ladderRoundSizes(rungs: rungs, takeAway: takeAway).reduce(0) { total, size in
-            total + units[0..<size].reduce(0) { $0 + $1.count }
-        }
-    }
-
-    /// Pick the ladder size whose running time lands closest to the requested total. Closest
-    /// rather than largest-that-fits: asking for 10 minutes and getting 7:30 is a worse answer
-    /// than getting 11:15.
-    private func bestLadderRungs(units: [[Exercise]], takeAway: Bool) -> Int {
-        guard !units.isEmpty else { return 0 }
-        let target = totalDuration * 60
-        let slotCost = exerciseDuration + effectiveRestDuration
-        var best = 1
-        var bestDelta = Int.max
-        for rungs in 1...units.count {
-            let slots = ladderSlotCount(units: units, rungs: rungs, takeAway: takeAway)
-            let seconds = max(0, slots * slotCost - effectiveRestDuration)
-            let delta = abs(seconds - target)
-            if delta < bestDelta {
-                bestDelta = delta
-                best = rungs
-            }
-        }
-        return best
-    }
-
-    private func createBalancedRoutine(from pool: [Exercise], maxCount: Int) -> [Exercise] {
-        let shuffled = pool.shuffled()
-        var uniqueExercises: [Exercise] = []
-        var seen = Set<String>()
-
-        // Get unique exercises first
-        for exercise in shuffled {
-            if !seen.contains(exercise.name) && uniqueExercises.count < maxCount {
-                uniqueExercises.append(exercise)
-                seen.insert(exercise.name)
-            }
-        }
-
-        var result: [Exercise] = []
-        for exercise in uniqueExercises {
-            if result.count >= maxCount { break }
-            result.append(contentsOf: expandSides(exercise))
-        }
-
-        // Fill remaining slots with repeats
-        while result.count < maxCount {
-            let reshuffled = uniqueExercises.shuffled()
-            for exercise in reshuffled {
-                if result.count >= maxCount { break }
-                result.append(contentsOf: expandSides(exercise))
-            }
-        }
-
-        return result
-    }
     
+
+    /// Saves the draft as a routine. Both sides of a single-sided exercise become one single-sided
+    /// entry, and the routine remembers what kind of session it was, so replaying it from Saved is
+    /// logged the way the live run would be.
     private func saveGeneratedRoutine() {
-        var savedExercises: [SavedRoutineExercise] = []
-        for (i, ex) in generatedRoutine.enumerated() {
-            if ex.name == "Rest" {
-                let restDur = timing.duration(at: i, in: generatedRoutine)
-                if !savedExercises.isEmpty {
-                    let last = savedExercises[savedExercises.count - 1]
-                    savedExercises[savedExercises.count - 1] = SavedRoutineExercise(
-                        name: last.name,
-                        duration: last.duration,
-                        restDuration: restDur,
-                        singleSided: last.singleSided,
-                        moveType: last.moveType
-                    )
-                }
-            } else {
-                let dur = timing.duration(at: i, in: generatedRoutine)
-                savedExercises.append(SavedRoutineExercise(
-                    name: ex.name,
-                    duration: dur,
-                    restDuration: 0,
-                    singleSided: ex.singleSided,
-                    // `isMovement` is a stretch-catalog flag: it marks moving mobility drills
-                    // (Cat-Cow, Arm Circles) apart from static holds (Pigeon Pose), and no
-                    // workout exercise carries it at all. So it only decides the label for
-                    // warm-up and cool-down slots — everything else is a movement by definition,
-                    // and reading the flag for those would mislabel every push-up as a hold.
-                    moveType: ex.isPreparation ? (ex.isMovement ? .move : .hold) : .move
-                ))
-            }
-        }
-        // Sub-areas ("Core: Strength") are named for their parent so the title doesn't read
-        // "Core & Core: Strength Workout".
-        var seenAreas = Set<String>()
-        let focusLabel = activeFocusAreas.sorted()
-            .map { $0.components(separatedBy: ":").first ?? $0 }
-            .filter { seenAreas.insert($0).inserted }
-            .prefix(2)
-            .joined(separator: " & ")
-        let routineName = focusLabel.isEmpty
-            ? (settings.source == .myList ? "My List Workout" : "My Workout")
-            : "\(focusLabel) Workout"
+        guard let draft else { return }
         let routine = SavedWorkoutRoutine(
-            name: routineName,
+            name: workoutTitle,
             routineDescription: "",
             source: "My Routines",
             sourceURL: "",
-            exercises: savedExercises,
+            exercises: draft.savedExercises,
             accentColorName: "purple",
             systemImage: "dumbbell.fill",
-            // Remembered so replaying from Saved is logged the way the live run would be
-            // (a Core-only workout stays Core Training instead of being guessed again).
             kind: SavedRoutineKind.forFocusAreas(activeFocusAreas)
         )
         activeSheet = .saveRoutine(routine)
-    }
-
-    /// Swaps two adjacent slots. Any Custom Timers overrides on either index move with their
-    /// slot, so a manually-set duration stays attached to the exercise it was set for.
-    private func moveRoutineItem(at index: Int, offset: Int) {
-        let target = index + offset
-        guard generatedRoutine.indices.contains(index), generatedRoutine.indices.contains(target) else { return }
-        generatedRoutine.swapAt(index, target)
-        let a = exerciseDurationOverrides.removeValue(forKey: index)
-        let b = exerciseDurationOverrides.removeValue(forKey: target)
-        if let b { exerciseDurationOverrides[index] = b }
-        if let a { exerciseDurationOverrides[target] = a }
-    }
-
-    /// Removes a slot and shifts every override above it down by one index so overrides stay
-    /// attached to the exercise they were set for rather than to a now-stale position.
-    private func deleteRoutineItem(at index: Int) {
-        guard generatedRoutine.indices.contains(index) else { return }
-        generatedRoutine.remove(at: index)
-        var reindexed: [Int: Int] = [:]
-        for (key, value) in exerciseDurationOverrides {
-            if key < index {
-                reindexed[key] = value
-            } else if key > index {
-                reindexed[key - 1] = value
-            }
-        }
-        exerciseDurationOverrides = reindexed
     }
 }
 

@@ -181,22 +181,7 @@ final class GeneratorSettings {
     /// it runs out. A Left/Right pair is never split: a pair that won't fit the last slot is
     /// skipped in favour of a later single. (Repeating Blocks needs a set of exactly this size.)
     static func fitUnits(_ units: [[Exercise]], toSlots slots: Int) -> [Exercise] {
-        guard !units.isEmpty, slots > 0 else { return [] }
-        var result: [Exercise] = []
-        var index = 0
-        var skippedInARow = 0
-        while result.count < slots {
-            let unit = units[index % units.count]
-            index += 1
-            if result.count + unit.count <= slots {
-                result += unit
-                skippedInARow = 0
-            } else {
-                skippedInARow += 1
-                if skippedInARow >= units.count { break }   // only pairs left, and none fit
-            }
-        }
-        return result
+        WorkoutGenerator.fitUnits(units, toSlots: slots).flatMap { $0 }
     }
 
     func formatBlockTime(_ seconds: Int) -> String {

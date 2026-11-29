@@ -25,7 +25,7 @@ enum ControlMessage: String, Codable {
 
 // MARK: - Shared Structs
 
-struct WorkoutState: Codable {
+struct WorkoutState: Codable, Equatable {
     let currentExerciseName: String
     let currentIndex: Int
     let totalExercises: Int

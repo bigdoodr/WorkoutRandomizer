@@ -10,43 +10,7 @@ import HealthKit
 
 // MARK: - Models
 
-nonisolated enum SavedMoveType: String, Codable {
-    case hold = "Hold"
-    case move = "Move"
-}
-
-nonisolated struct SavedRoutineExercise: Identifiable, Codable {
-    var id = UUID()
-    let name: String
-    var duration: Int           // work/hold seconds per side
-    var restDuration: Int       // rest after exercise (or after each side if restAfterEachSide)
-    var singleSided: Bool
-    var restAfterEachSide: Bool // for single-sided: rest after L and after R separately
-    var moveType: SavedMoveType
-
-    init(
-        name: String,
-        duration: Int,
-        restDuration: Int = 0,
-        singleSided: Bool = false,
-        restAfterEachSide: Bool = false,
-        moveType: SavedMoveType = .hold
-    ) {
-        self.name = name
-        self.duration = duration
-        self.restDuration = restDuration
-        self.singleSided = singleSided
-        self.restAfterEachSide = restAfterEachSide
-        self.moveType = moveType
-    }
-
-    var totalSeconds: Int {
-        let sides = singleSided ? 2 : 1
-        let work = duration * sides
-        let rest = (singleSided && restAfterEachSide) ? restDuration * 2 : restDuration
-        return work + rest
-    }
-}
+// `SavedMoveType` and `SavedRoutineExercise` live in Shared/Core/CoreTypes.swift.
 
 /// What kind of session a routine is, when that can't be inferred from its exercises. Stretch
 /// routines mix holds and moving drills (Cat-Cow), so the hold-vs-move ratio alone would misfile
@@ -115,8 +79,10 @@ nonisolated struct SavedWorkoutRoutine: Identifiable, Codable {
         }
     }
 
+    /// What the routine actually runs: no rest after the final exercise (the player never
+    /// plays one), so this matches the clock.
     var totalDurationSeconds: Int {
-        exercises.reduce(0) { $0 + $1.totalSeconds }
+        PlanCompiler.routineSeconds(exercises)
     }
 
     var formattedDuration: String {
@@ -411,6 +377,16 @@ struct SavedRoutinesView: View {
     var body: some View {
         let grouped = RoutineFolders.folders(preloaded: PreloadedRoutines.all, user: store.routines)
         List {
+            // 3.0: finished sessions, the weekly streak and this week's totals.
+            Section {
+                NavigationLink {
+                    HistoryView()
+                } label: {
+                    HistorySummaryRow()
+                }
+                .accessibilityIdentifier("saved.history")
+            }
+
             Section("Built-in") {
                 ForEach(grouped.builtIn) { folder in
                     NavigationLink {
@@ -1029,801 +1005,69 @@ struct SavedRoutineDetailView: View {
     }
 }
 
-// MARK: - Player Step Model
+// MARK: - History row
 
-private struct PlayerStep: Identifiable {
-    let id = UUID()
-    let label: String
-    let sideLabel: String?
-    let duration: Int
-    let isRest: Bool
-    let accentColor: Color
-    /// Which of the routine's exercises this step belongs to (both sides of a single-sided
-    /// exercise share one); nil for a rest. Drives the exercises-only "N of M".
-    var exerciseIndex: Int? = nil
+/// The Saved tab's way into History: the streak and this week at a glance.
+private struct HistorySummaryRow: View {
+    @State private var history = WorkoutHistoryStore.shared
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "flame.fill")
+                .font(.title3)
+                .foregroundStyle(.orange)
+                .frame(width: 32)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("History").font(.headline)
+                Text(subtitle).font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var subtitle: String {
+        let week = history.thisWeek
+        let streak = history.streakWeeks
+        guard !history.entries.isEmpty else { return "Finished sessions show up here" }
+        let workouts = week.workouts == 1 ? "1 workout" : "\(week.workouts) workouts"
+        return "\(streak)-week streak · \(workouts), \(week.minutes) min this week"
+    }
 }
 
 // MARK: - Saved Routine Player
 
+/// Plays a saved or built-in routine. 3.0: a thin wrapper — the routine is compiled to a session
+/// plan and run by the shared `SessionPlayerView`, the same player generated workouts and
+/// stretches use. (Its 2.x player kept its own step list, which rested after the last exercise.)
 struct SavedRoutinePlayerView: View {
     let routine: SavedWorkoutRoutine
     var intention: WorkoutIntention = .generalFitness
 
-    @State private var steps: [PlayerStep] = []
-    @State private var currentIndex = 0
-    @State private var timeRemaining = 0
-    @State private var isPlaying = false
-    @State private var isPaused = false
-    /// The shared plan clock: slot and countdown are derived from a plan and anchor, the same way
-    /// the Apple Watch does it. (Replaces a once-a-second timer that decremented a counter.)
-    @State private var clock = PlanPlayerClock()
-    @State private var showingRecap = false
-    // Recap stats — mirrors WorkoutPlayerView's own tracking so saved/built routines get the
-    // same rich WorkoutRecapView instead of a bare name-and-duration screen.
-    @State private var totalExerciseTime = 0
-    @State private var totalRestTime = 0
-    @State private var completedStepNames: [String] = []
-    @State private var peakHeartRate: Double = 0
-    @State private var heartRateSamples: [Double] = []
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @StateObject private var connectivityManager = WorkoutConnectivityManager.shared
-    @StateObject private var videoManager = VideoManager.shared
-
-#if canImport(AVFoundation)
-    @State private var audioEngine: AVAudioEngine?
-    @State private var playerNode: AVAudioPlayerNode?
-    @State private var avPlayer: AVPlayer?
-    @State private var playerEndObserver: Any?
-#endif
-
-    private var currentStep: PlayerStep? {
-        guard currentIndex < steps.count else { return nil }
-        return steps[currentIndex]
-    }
-
-    private var timerProgress: Double {
-        guard let step = currentStep, step.duration > 0 else { return 1 }
-        return Double(timeRemaining) / Double(step.duration)
-    }
-
-    private var videoURL: URL? {
-        guard let step = currentStep, !step.isRest else { return nil }
-        return VideoManager.shared.url(for: step.label)
-    }
-
-    private var nextUpText: String {
-        let nextIndex = currentIndex + 1
-        guard nextIndex < steps.count else { return "End of routine" }
-        let step = steps[nextIndex]
-        return step.isRest ? "Rest" : step.label
-    }
-
-    private var averageHeartRate: Double {
-        heartRateSamples.isEmpty ? 0 : heartRateSamples.reduce(0, +) / Double(heartRateSamples.count)
-    }
-
     var body: some View {
-        NavigationStack {
-            GeometryReader { proxy in
-            // Regular width (the Duo's inner display, iPads) has room under the video for larger
-            // text, an Up Next card and a progress bar; phones keep the compact layout.
-            let roomy = horizontalSizeClass == .regular
-            #if os(iOS)
-            let scale = RoomyMetrics.scale(forHeight: proxy.size.height)
-            #else
-            let scale: CGFloat = 1
-            #endif
-            VStack(spacing: 0) {
-                ScrollView {
-                    VStack(spacing: 12) {
-                        // Video with the countdown over it (and the live Watch numbers during a
-                        // Watch workout); on a rest step, or with video off, the same content
-                        // fills the video's place. Full width, 16:9.
-                        videoBlock
-
-                        VStack(spacing: roomy ? 8 * scale : 8) {
-                            #if os(iOS)
-                            if roomy {
-                                WorkoutSegmentBar(total: exerciseProgress.total, current: exerciseProgress.number - 1, tint: routine.accentColor)
-                            }
-                            #endif
-
-                            // Step name
-                            if let step = currentStep {
-                                if let side = step.sideLabel {
-                                    Text(side)
-                                        .font(.subheadline)
-                                        .foregroundStyle(routine.accentColor)
-                                        .padding(.horizontal, 14)
-                                        .padding(.vertical, 4)
-                                        .background(routine.accentColor.opacity(0.12))
-                                        .clipShape(Capsule())
-                                }
-                                Text(step.label)
-                                    .font(roomy ? .system(size: 30 * scale, weight: .bold) : .title.weight(.bold))
-                                    .multilineTextAlignment(.center)
-                                    .lineLimit(2)
-                                    .minimumScaleFactor(0.8)
-                            } else {
-                                Text("Complete!")
-                                    .font(roomy ? .system(size: 30 * scale, weight: .bold) : .title.weight(.bold))
-                                    .foregroundStyle(.green)
-                            }
-
-                            // Up next
-                            if isPlaying && currentIndex < steps.count {
-                                #if os(iOS)
-                                if roomy, let next = nextStepInfo {
-                                    UpNextCard(name: next.step.label, note: next.note,
-                                               videoURL: VideoManager.shared.url(for: next.step.label), scale: scale)
-                                } else {
-                                    upNextLine(scale: roomy ? scale : 1)
-                                }
-                                #else
-                                upNextLine(scale: 1)
-                                #endif
-                            }
-
-                            // Small "Step N of M"
-                            if !steps.isEmpty {
-                                Text("\(routine.isFlexibilitySession ? "Stretch" : "Exercise") \(exerciseProgress.number) of \(exerciseProgress.total)")
-                                    .font(roomy ? .system(size: 14 * scale) : .caption)
-                                    .foregroundStyle(.secondary)
-                            }
-
-                            #if os(iOS)
-                            if isPlaying {
-                                // The overlay carries the live numbers; this is just the hint when
-                                // no Watch workout is running.
-                                WatchMetricsSection(connectivityManager: connectivityManager, showsPanelWhenLive: false)
-                            }
-                            #endif
-                        }
-                        .padding(.horizontal)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .top)
-                }
-
-                // Controls
-                VStack(spacing: 6) {
-                    HStack(spacing: 40) {
-                        if !isPlaying {
-                            Button { startRoutine() } label: {
-                                controlCircle(icon: "play.fill", label: "Start", color: routine.accentColor)
-                            }
-                        } else {
-                            Button { togglePause() } label: {
-                                controlCircle(
-                                    icon: isPaused ? "play.fill" : "pause.fill",
-                                    label: isPaused ? "Resume" : "Pause",
-                                    color: .blue
-                                )
-                            }
-                            Button { skipStep() } label: {
-                                controlCircle(icon: "forward.fill", label: "Skip", color: .orange)
-                            }
-                        }
-                    }
-#if os(iOS)
-                    if !isPlaying {
-                        let msg = connectivityManager.isWatchReachable
-                            ? "You can also start from your Apple Watch"
-                            : connectivityManager.isWatchConnected
-                                ? "Watch Connected"
-                                : "Looking for Watch…"
-                        Label(msg, systemImage: "applewatch")
-                            .font(.caption)
-                            .foregroundStyle(connectivityManager.isWatchReachable ? .secondary : .tertiary)
-                    }
-#endif
-                }
-                .padding(.vertical, 16)
-                .frame(maxWidth: .infinity)
-                .background(.thinMaterial)
-                .shadow(radius: 2)
-                .padding(.horizontal)
-            }
-            }
-            .navigationTitle("Workout")
-#if os(iOS) || os(visionOS)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") { stopRoutine(); dismiss() }
-                }
-            }
-#else
-            .toolbar {
-                ToolbarItem { Button("Done") { stopRoutine(); dismiss() } }
-            }
-#endif
-        }
-        .onAppear {
-            buildSteps()
-            configureClock()
-            if let first = steps.first { timeRemaining = first.duration }
-            setupAudio()
-            prepareWatchHandoff()
-            prepareVideoForCurrentStep(autoplay: false)
-        }
-        .onDisappear { stopRoutine() }
-#if os(iOS)
-        // The Apple Watch made a newer clock anchor (its Pause / Resume / Skip) — follow it
-        .onChange(of: connectivityManager.incomingWatchAnchor) { _, anchor in
-            if let anchor { clock.adopt(anchor) }
-        }
-        .onChange(of: connectivityManager.watchRequestedStart) { _, requested in
-            if requested {
-                connectivityManager.watchRequestedStart = false
-                if !isPlaying { startRoutine() }
-            }
-        }
-        .onChange(of: connectivityManager.watchRequestedStop) { _, requested in
-            if requested {
-                connectivityManager.watchRequestedStop = false
-                if isPlaying { stopRoutine(); dismiss() }
-            }
-        }
-        // The Apple Watch tapped Pause/Resume — mirror it here so both devices agree
-        .onChange(of: connectivityManager.watchRequestedPause) { _, requested in
-            if requested {
-                connectivityManager.watchRequestedPause = false
-                if isPlaying { togglePause() }
-            }
-        }
-        // The Apple Watch tapped Skip — advance one step on the iPhone too
-        .onChange(of: connectivityManager.watchRequestedSkip) { _, requested in
-            if requested {
-                connectivityManager.watchRequestedSkip = false
-                if isPlaying { skipStep() }
-            }
-        }
-#endif
-        .sheet(isPresented: $showingRecap) {
-            WorkoutRecapView(
-                completedExercises: completedStepNames,
-                totalExerciseTime: totalExerciseTime,
-                totalRestTime: totalRestTime,
-                totalCalories: {
-                    #if os(iOS)
-                    return connectivityManager.activeCalories
-                    #else
-                    return 0
-                    #endif
-                }(),
-                peakHeartRate: peakHeartRate,
-                averageHeartRate: averageHeartRate,
-                hrZoneDurations: {
-                    #if os(iOS)
-                    return connectivityManager.completedZoneDurations
-                    #else
-                    return []
-                    #endif
-                }(),
-                // Stretching has no Intention, so the recap leaves out the zone-alignment score.
-                intention: routine.isFlexibilitySession ? nil : intention,
-                // Core-only routines skip the alignment score, as live Core workouts do.
-                selectedFocusAreas: routine.kind == .core ? ["Core"] : [],
-                onDismiss: {
-                    // Dismiss the player itself: that takes the recap it presented away in the same
-                    // transition. (Clearing `showingRecap` first dismissed the recap alone and let the
-                    // finished player show for a moment before it, too, was dismissed.)
-                    dismiss()
-                }
-            )
-        }
+        SessionPlayerView(plan: plan, options: options)
     }
 
-    /// The one-line "Up Next: …" used where there isn't room for the card.
-    private func upNextLine(scale: CGFloat) -> some View {
-        HStack(spacing: 4) {
-            Text("Up Next:")
-                .font(.system(size: 15 * scale))
-                .foregroundStyle(.secondary)
-            Text(nextUpText)
-                .font(.system(size: 15 * scale, weight: .semibold))
-                .foregroundStyle(nextUpText == "Rest" ? .blue : (nextUpText == "End of routine" ? .green : .primary))
-        }
-    }
-
-    /// The next real step after this one (skipping rests), with a note for its side and/or a rest
-    /// that comes first. Nil at the end of the routine.
-    private var nextStepInfo: (step: PlayerStep, note: String?)? {
-        let start = currentIndex + 1
-        guard start < steps.count else { return nil }
-        for index in start..<steps.count where !steps[index].isRest {
-            let restNote: String? = steps[start].isRest ? "after a \(steps[start].duration)s rest" : nil
-            let note = [steps[index].sideLabel, restNote].compactMap { $0 }.joined(separator: " · ")
-            return (steps[index], note.isEmpty ? nil : note)
-        }
-        return nil
-    }
-
-    // MARK: Video area
-
-    /// The live Watch numbers for the overlay — present only while a Watch workout is running.
-    private var liveSnapshot: LiveMetricsSnapshot? {
-        #if os(iOS)
-        guard isPlaying, connectivityManager.hasLiveWatchSession else { return nil }
-        return LiveMetricsSnapshot(
-            heartRate: connectivityManager.heartRate,
-            zone: ZoneResolver.resolve(heartRate: connectivityManager.heartRate,
-                                       watchZoneIndex: connectivityManager.watchZoneIndex,
-                                       liveThresholds: connectivityManager.watchZoneThresholds),
-            calories: connectivityManager.activeCalories,
-            elapsedSeconds: totalExerciseTime + totalRestTime
-        )
+    private var plan: SessionPlan {
+        #if canImport(HealthKit)
+        let activity: UInt? = routine.resolvedActivityType(intention: intention).rawValue
         #else
-        return nil
+        let activity: UInt? = nil
         #endif
+        return PlanCompiler.compile(routine: routine.exercises, title: routine.name, activityTypeRaw: activity)
     }
 
-    /// The demo video (or its placeholder), filling whatever space it's given.
-    @ViewBuilder
-    private var videoContent: some View {
-#if canImport(AVFoundation)
-        if let player = avPlayer {
-            VideoPlayer(player: player)
-        } else {
-            ZStack {
-                Rectangle().fill(Color.gray.opacity(0.08))
-                VStack(spacing: 6) {
-                    Image(systemName: "video.slash")
-                        .font(.title)
-                        .foregroundStyle(.secondary)
-                    Text("No Video Available")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-        }
-#endif
-    }
-
-    /// The video with the countdown (and, during a live Watch workout, the heart-rate numbers)
-    /// over it. On a rest step, or with video turned off, the same content is drawn enlarged in
-    /// the video's place.
-    @ViewBuilder
-    private var videoBlock: some View {
-        let videoOff = VideoMode(rawValue: videoManager.videoMode).map { $0 == .none } ?? false
-        if (currentStep?.isRest ?? false) || videoOff {
-            PlayerOverlay(countdown: timeRemaining, progress: isPlaying ? timerProgress : nil,
-                          live: liveSnapshot, style: .panel)
-                .aspectRatio(16 / 9, contentMode: .fit)
-        } else {
-            videoContent
-                .aspectRatio(16 / 9, contentMode: .fit)
-                .overlay {
-                    PlayerOverlay(countdown: timeRemaining, progress: isPlaying ? timerProgress : nil,
-                                  live: liveSnapshot, style: .corner)
-                }
-        }
-    }
-
-    private func buildSteps() {
-        var result: [PlayerStep] = []
-        for (index, ex) in routine.exercises.enumerated() {
-            if ex.singleSided {
-                result.append(PlayerStep(label: ex.name, sideLabel: "Left Side",  duration: ex.duration, isRest: false, accentColor: routine.accentColor, exerciseIndex: index))
-                if ex.restAfterEachSide && ex.restDuration > 0 {
-                    result.append(PlayerStep(label: "Rest", sideLabel: nil, duration: ex.restDuration, isRest: true, accentColor: routine.accentColor))
-                }
-                result.append(PlayerStep(label: ex.name, sideLabel: "Right Side", duration: ex.duration, isRest: false, accentColor: routine.accentColor, exerciseIndex: index))
-                if ex.restDuration > 0 {
-                    result.append(PlayerStep(label: "Rest", sideLabel: nil, duration: ex.restDuration, isRest: true, accentColor: routine.accentColor))
-                }
-            } else {
-                result.append(PlayerStep(label: ex.name, sideLabel: nil, duration: ex.duration, isRest: false, accentColor: routine.accentColor, exerciseIndex: index))
-                if ex.restDuration > 0 {
-                    result.append(PlayerStep(label: "Rest", sideLabel: nil, duration: ex.restDuration, isRest: true, accentColor: routine.accentColor))
-                }
-            }
-        }
-        steps = result
-    }
-
-    /// The exercises-only "N of M" for the current step (rests don't count; on a rest it points at
-    /// the next exercise).
-    private var exerciseProgress: (number: Int, total: Int) {
-        let numbering = ExerciseNumbering.ordinals(for: steps.map(\.exerciseIndex))
-        guard numbering.ordinals.indices.contains(currentIndex) else { return (numbering.total, numbering.total) }
-        return (numbering.ordinals[currentIndex], numbering.total)
-    }
-
-    /// Wires the clock's callbacks to this player's state. Done once, when the player appears.
-    private func configureClock() {
-        #if os(iOS)
-        clock.link = .watch
-        #endif
-        clock.onElapsed = { slot, seconds in
-            guard steps.indices.contains(slot) else { return }
-            if steps[slot].isRest { totalRestTime += seconds } else { totalExerciseTime += seconds }
-        }
-        clock.onSecond = { remaining in
-            timeRemaining = remaining
-            #if os(iOS)
-            let hr = connectivityManager.heartRate
-            if hr > 0 {
-                heartRateSamples.append(hr)
-                if hr > peakHeartRate { peakHeartRate = hr }
-            }
-            connectivityManager.sendTimerUpdate(timeRemaining: remaining)
-            #endif
-        }
-        clock.onReset = { remaining in timeRemaining = remaining }
-        clock.onWarning = { playBeep(type: .warning) }
-        clock.onSlotChange = { from, to, _ in
-            playBeep(type: .end)
-            if steps.indices.contains(from), !steps[from].isRest {
-                completedStepNames.append(steps[from].label)
-            }
-            currentIndex = to
-            timeRemaining = clock.remaining
-            sendWorkoutStateToWatch()
-            prepareVideoForCurrentStep(autoplay: !isPaused)
-        }
-        clock.onPauseChange = { paused, byWatch in
-            isPaused = paused
-#if canImport(AVFoundation)
-            if paused { avPlayer?.pause() } else { avPlayer?.play() }
-#endif
-            // The Watch already paused/resumed its own HealthKit session; a local toggle sends
-            // that control message itself (see togglePause()).
-            if byWatch { sendWorkoutStateToWatch() }
-        }
-        clock.onFinish = { last, _ in
-            finishRoutine(lastSlot: last)
-        }
-    }
-
-    private func startRoutine() {
-        guard !steps.isEmpty else { return }
-        isPlaying = true
-        isPaused = false
-        currentIndex = 0
-        timeRemaining = steps[0].duration
-        setIdleTimer(disabled: true)
-        playBeep(type: .start)
-        sendWorkoutStateToWatch()
-        launchWatchWorkoutSession()
-        prepareVideoForCurrentStep(autoplay: true)
-        // Last, immediately before the clock runs: the anchor is stamped at the moment the first
-        // step actually begins here.
-        clock.start(plan: makePlan())
-    }
-
-    /// The steps as a plan: each step's name, rest flag, side label and duration, with Both Sides,
-    /// holds, rests and custom timers already applied by `buildSteps()`.
-    private func makePlan() -> WorkoutPlan {
-        // "N of M" counts exercises only (both sides of one exercise are one), on the Watch too.
-        let numbering = ExerciseNumbering.ordinals(for: steps.map(\.exerciseIndex))
-        return WorkoutPlan(
-            id: UUID().uuidString,
-            createdAt: Date().timeIntervalSince1970,
-            slots: steps.enumerated().map { index, step in
-                PlanSlot(name: step.label, isRest: step.isRest, duration: step.duration, sideLabel: step.sideLabel,
-                         groupIndex: max(0, numbering.ordinals[index] - 1))
-            },
-            activityTypeRaw: declaredActivityTypeRaw,
-            groupCount: numbering.total
+    private var options: SessionOptions {
+        let stretching = routine.isFlexibilitySession
+        return SessionOptions(
+            intention: stretching ? nil : intention,
+            focusAreas: routine.kind == .core ? ["Core"] : [],
+            tint: routine.accentColor,
+            noun: stretching ? "Stretch" : "Exercise",
+            navigationTitle: routine.name,
+            completeTitle: stretching ? "Stretch Complete!" : "Workout Complete!",
+            symbol: stretching ? "figure.flexibility" : routine.systemImage,
+            showsIntentionBanner: !stretching,
+            showsMoveType: stretching
         )
-    }
-
-    private func togglePause() {
-        clock.togglePause()   // re-anchors, tells the Watch, and updates isPaused / the video
-        sendWorkoutStateToWatch()
-        sendControlToWatch(isPaused ? .workoutPaused : .workoutResumed)
-    }
-
-    private func skipStep() {
-        clock.skip()
-    }
-
-    private func stopRoutine() {
-        clock.stop()
-        isPlaying = false
-        setIdleTimer(disabled: false)
-        sendControlToWatch(.workoutStopped)
-#if canImport(AVFoundation)
-        avPlayer?.pause()
-        avPlayer = nil
-        if let obs = playerEndObserver {
-            NotificationCenter.default.removeObserver(obs)
-            playerEndObserver = nil
-        }
-#endif
-    }
-
-    /// The last step ended (or was skipped past): the routine is complete.
-    private func finishRoutine(lastSlot: Int) {
-        playBeep(type: .end)
-        if steps.indices.contains(lastSlot), !steps[lastSlot].isRest {
-            completedStepNames.append(steps[lastSlot].label)
-        }
-        isPlaying = false
-        setIdleTimer(disabled: false)
-        playBeep(type: .complete)
-#if os(iOS)
-        connectivityManager.sendWorkoutCompleted(
-            count: completedStepNames.count,
-            totalSeconds: totalExerciseTime + totalRestTime,
-            label: routine.name
-        )
-#endif
-        sendControlToWatch(.workoutStopped)
-#if canImport(AVFoundation)
-        avPlayer?.pause()
-        avPlayer = nil
-        if let obs = playerEndObserver {
-            NotificationCenter.default.removeObserver(obs)
-            playerEndObserver = nil
-        }
-#endif
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            showingRecap = true
-        }
-    }
-
-    private func prepareVideoForCurrentStep(autoplay: Bool) {
-#if canImport(AVFoundation)
-        if let obs = playerEndObserver {
-            NotificationCenter.default.removeObserver(obs)
-            playerEndObserver = nil
-        }
-        guard let step = currentStep, !step.isRest,
-              let url = VideoManager.shared.url(for: step.label) else {
-            avPlayer?.pause()
-            avPlayer = nil
-            return
-        }
-        DispatchQueue.global(qos: .userInitiated).async {
-            let item = AVPlayerItem(url: url)
-            DispatchQueue.main.async {
-                let player: AVPlayer
-                if let existing = self.avPlayer {
-                    existing.replaceCurrentItem(with: item)
-                    player = existing
-                } else {
-                    player = AVPlayer(playerItem: item)
-                    player.isMuted = true
-                    player.actionAtItemEnd = .none
-                }
-                self.playerEndObserver = NotificationCenter.default.addObserver(
-                    forName: .AVPlayerItemDidPlayToEndTime,
-                    object: item,
-                    queue: .main
-                ) { _ in
-                    player.seek(to: .zero)
-                    player.play()
-                }
-                self.avPlayer = player
-                if autoplay { player.play() }
-            }
-        }
-#endif
-    }
-
-    private func setIdleTimer(disabled: Bool) {
-#if os(iOS)
-        UIApplication.shared.isIdleTimerDisabled = disabled
-#endif
-    }
-
-    @ViewBuilder
-    private func controlCircle(icon: String, label: String, color: Color) -> some View {
-        VStack(spacing: 4) {
-            Image(systemName: icon).font(.system(size: 28))
-            Text(label).font(.caption)
-        }
-        .frame(width: 80, height: 80)
-        .background(color)
-        .foregroundStyle(.white)
-        .clipShape(Circle())
-    }
-
-    // MARK: - Audio
-
-    private func setupAudio() {
-#if canImport(AVFoundation)
-    #if os(iOS) || os(tvOS) || os(visionOS)
-        if audioEngine == nil {
-            let engine = AVAudioEngine()
-            let output = engine.outputNode
-            let hwFormat = output.outputFormat(forBus: 0)
-            let node = AVAudioPlayerNode()
-            engine.attach(node)
-            engine.connect(node, to: engine.mainMixerNode, format: hwFormat)
-            engine.connect(engine.mainMixerNode, to: output, format: hwFormat)
-            engine.mainMixerNode.outputVolume = 1.0
-            engine.mainMixerNode.volume = 1.0
-            audioEngine = engine
-            playerNode = node
-            do { try engine.start() } catch { }
-        }
-    #endif
-#endif
-    }
-
-    private func playBeep(type: FeedbackEvent) {
-        triggerHaptic(for: type)
-#if os(macOS)
-        switch type {
-        case .start:
-            NSSound.beep()
-        case .warning:
-            NSSound.beep(); NSSound.beep()
-        case .end:
-            NSSound.beep(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { NSSound.beep() }
-        case .complete:
-            NSSound.beep()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { NSSound.beep() }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { NSSound.beep() }
-        case .enterActive, .enterCoolDown:
-            // Saved routines have no warm-up/cool-down phase of their own to transition into.
-            break
-        }
-        return
-#endif
-#if canImport(AVFoundation)
-    #if os(iOS) || os(tvOS) || os(visionOS)
-        DispatchQueue.global(qos: .utility).async {
-            let audioSession = AVAudioSession.sharedInstance()
-            _ = try? audioSession.setCategory(.playback, mode: .default, options: [.mixWithOthers])
-            _ = try? audioSession.setActive(true, options: [])
-        }
-
-        if audioEngine == nil || playerNode == nil { setupAudio() }
-        guard let engine = audioEngine else { return }
-
-        DispatchQueue.global(qos: .userInitiated).async {
-            let node: AVAudioPlayerNode
-            if let existing = self.playerNode {
-                node = existing
-            } else {
-                let newNode = AVAudioPlayerNode()
-                engine.attach(newNode)
-                let hwFormat = engine.outputNode.outputFormat(forBus: 0)
-                engine.connect(newNode, to: engine.mainMixerNode, format: hwFormat)
-                self.playerNode = newNode
-                node = newNode
-            }
-
-            if !engine.isRunning { try? engine.start() }
-            engine.mainMixerNode.outputVolume = 1.0
-            engine.mainMixerNode.volume = 1.0
-
-            let mixerFormat = engine.mainMixerNode.outputFormat(forBus: 0)
-            let sampleRate = mixerFormat.sampleRate
-
-            let (frequency, duration): (Double, Double)
-            switch type {
-            case .start:    (frequency, duration) = (880, 0.12)
-            case .warning:  (frequency, duration) = (1400, 0.10)
-            case .end:      (frequency, duration) = (523.25, 0.22)
-            case .complete: (frequency, duration) = (659.25, 0.18)
-            // Saved routines never emit these — no warm-up/cool-down phase here — but the
-            // switch must stay exhaustive since FeedbackEvent is shared with the main player.
-            case .enterActive, .enterCoolDown: (frequency, duration) = (880, 0.12)
-            }
-
-            let frames = AVAudioFrameCount(sampleRate * duration)
-            guard let buf = AVAudioPCMBuffer(pcmFormat: mixerFormat, frameCapacity: frames) else { return }
-            buf.frameLength = frames
-
-            let total = Int(frames)
-            let channelCount = Int(mixerFormat.channelCount)
-            for ch in 0..<channelCount {
-                if let data = buf.floatChannelData?[ch] {
-                    for i in 0..<total {
-                        let t = Double(i) / sampleRate
-                        data[i] = Float(sin(2.0 * Double.pi * frequency * t) * 0.6)
-                    }
-                }
-            }
-
-            DispatchQueue.main.async {
-                node.scheduleBuffer(buf, completionHandler: nil)
-                if !node.isPlaying { node.play() }
-            }
-        }
-    #endif
-#endif
-    }
-
-    private func triggerHaptic(for event: FeedbackEvent) {
-#if os(iOS)
-    #if canImport(UIKit)
-        switch event {
-        case .start:
-            let g = UIImpactFeedbackGenerator(style: .medium)
-            g.prepare(); g.impactOccurred()
-        case .warning:
-            let g = UIImpactFeedbackGenerator(style: .rigid)
-            g.prepare(); g.impactOccurred(intensity: 1.0)
-        case .end:
-            let g = UINotificationFeedbackGenerator()
-            g.prepare(); g.notificationOccurred(.success)
-        case .complete:
-            let g = UINotificationFeedbackGenerator()
-            g.prepare(); g.notificationOccurred(.success)
-        case .enterActive:
-            let g = UIImpactFeedbackGenerator(style: .heavy)
-            g.prepare(); g.impactOccurred()
-        case .enterCoolDown:
-            let g = UIImpactFeedbackGenerator(style: .soft)
-            g.prepare(); g.impactOccurred()
-        }
-    #endif
-#endif
-    }
-
-    // MARK: - Watch Connectivity
-
-    private func prepareWatchHandoff() {
-#if os(iOS)
-        guard !isPlaying else { return }
-        connectivityManager.watchRequestedStart = false
-        connectivityManager.sendPrepareToStart(activityTypeRaw: declaredActivityTypeRaw)
-        launchWatchWorkoutSession()
-#endif
-    }
-
-    /// What the watch should record this session as, sent with the ready signal and every state
-    /// so it doesn't hinge on the `startWatchApp` handoff arriving first.
-    private var declaredActivityTypeRaw: UInt? {
-#if canImport(HealthKit)
-        routine.resolvedActivityType(intention: intention).rawValue
-#else
-        nil
-#endif
-    }
-
-    private func launchWatchWorkoutSession() {
-#if canImport(HealthKit)
-#if os(iOS)
-        guard HKHealthStore.isHealthDataAvailable() else { return }
-        // Health access comes first, on the iPhone: if the user hasn't answered yet, ask here
-        // before the Watch app is launched, so the Watch is never where they're first asked.
-        let store = HKHealthStore()
-        let configuration = HKWorkoutConfiguration()
-        configuration.activityType = routine.resolvedActivityType(intention: intention)
-        configuration.locationType = .indoor
-        Task { @MainActor in
-            await HRZoneSettings.shared.requestHealthAccessIfNeeded()
-            store.startWatchApp(with: configuration) { success, error in
-                if let error = error {
-                    print("Failed to launch watch app: \(error.localizedDescription)")
-                }
-            }
-        }
-#endif
-#endif
-    }
-
-    private func sendWorkoutStateToWatch() {
-#if os(iOS)
-        let step = currentIndex < steps.count ? steps[currentIndex] : nil
-        let nextStep = (currentIndex + 1) < steps.count ? steps[currentIndex + 1] : nil
-        let state = WorkoutState(
-            currentExerciseName: step?.label ?? "Complete",
-            currentIndex: currentIndex,
-            totalExercises: steps.count,
-            timeRemaining: timeRemaining,
-            isRest: step?.isRest ?? false,
-            nextExerciseName: nextStep?.label,
-            isPlaying: isPlaying,
-            isPaused: isPaused,
-            sideLabel: step?.sideLabel,
-            activityTypeRaw: declaredActivityTypeRaw
-        )
-        connectivityManager.sendWorkoutState(state)
-#endif
-    }
-
-    private func sendControlToWatch(_ control: ControlMessage) {
-#if os(iOS)
-        connectivityManager.sendControlMessage(control)
-#endif
     }
 }

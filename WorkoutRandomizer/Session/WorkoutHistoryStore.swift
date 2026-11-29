@@ -1,0 +1,63 @@
+//  WorkoutHistoryStore.swift
+//  Bodyweight WorkoutRandomizer
+//
+//  On-device workout history (3.0). Every session that runs to the end — generated, saved or
+//  stretch — is recorded here; one that's stopped early isn't (the Stop dialog says so). The
+//  arithmetic (streaks, this week, comparisons) is in Shared/Core/WorkoutHistory.swift.
+
+import Foundation
+import Observation
+
+@MainActor
+@Observable
+final class WorkoutHistoryStore {
+    static let shared = WorkoutHistoryStore()
+
+    private(set) var entries: [WorkoutHistoryEntry] = []
+    private let url: URL
+
+    init(url: URL? = nil) {
+        self.url = url ?? Self.defaultURL
+        entries = WorkoutHistory.load(from: self.url)
+    }
+
+    static var defaultURL: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        return base.appendingPathComponent("WorkoutHistory.json")
+    }
+
+    func add(_ entry: WorkoutHistoryEntry) {
+        entries = WorkoutHistory.adding(entry, to: entries)
+        persist()
+    }
+
+    func delete(id: UUID) {
+        entries.removeAll { $0.id == id }
+        persist()
+    }
+
+    func clear() {
+        entries = []
+        persist()
+    }
+
+    var streakWeeks: Int { WorkoutHistory.weekStreak(entries, now: Date(), calendar: .current) }
+    var thisWeek: WeekSummary { WorkoutHistory.thisWeek(entries, now: Date(), calendar: .current) }
+
+    func lastTime(of exercise: String) -> Date? {
+        WorkoutHistory.lastTime(of: exercise, in: entries, before: Date())
+    }
+
+    private func persist() {
+        try? WorkoutHistory.save(entries, to: url)
+    }
+}
+
+/// What the recap shows under the stats: the streak, this week, and how this session compares
+/// with the last one like it.
+struct RecapTrends: Equatable {
+    var streakWeeks: Int
+    var thisWeek: WeekSummary
+    var comparison: SessionComparison?
+}

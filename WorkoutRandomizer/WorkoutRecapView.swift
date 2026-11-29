@@ -37,6 +37,10 @@ struct WorkoutRecapView: View {
     /// too: core work is largely floor-based and isometric, so heart rate stays low even at full
     /// effort, and a "Low" match would reflect the exercise rather than the effort.
     var selectedFocusAreas: Set<String> = []
+    /// "Workout Complete!" or "Stretch Complete!".
+    var title: String = "Workout Complete!"
+    /// Streak, this week and the change since the last session like this one (3.0).
+    var trends: RecapTrends? = nil
     let onDismiss: () -> Void
 
     private var totalTime: Int { totalExerciseTime + totalRestTime }
@@ -135,7 +139,7 @@ struct WorkoutRecapView: View {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.system(size: 64))
                             .foregroundStyle(.green)
-                        Text("Workout Complete!")
+                        Text(title)
                             .font(.largeTitle)
                             .fontWeight(.bold)
                     }
@@ -158,6 +162,10 @@ struct WorkoutRecapView: View {
                         if !hrZoneDurations.isEmpty, showsAlignmentScore, let intention {
                             RecapStatCard(title: intention.rawValue, value: "\(alignmentLabel)", icon: intention.icon, color: alignmentColor)
                         }
+                    }
+
+                    if let trends {
+                        RecapTrendsCard(trends: trends)
                     }
 
                     if isOverexerted {

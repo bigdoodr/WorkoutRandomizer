@@ -114,6 +114,16 @@ struct TutorialView: View {
             body: "Saving now asks for a name and a folder. Saved sorts routines into folders, stretches can be saved too, and import and export sit right in the Saved tab. Workouts reach Apple Health as the right type — Flexibility, Core or Mixed Cardio — and Core-only recaps skip the alignment score.",
             icon: "folder.fill", color: .brown, since: AppRelease("2.3")
         ),
+        TutorialPage(
+            title: "Preview, Plan & Lock Screen",
+            body: "Preview a workout before you start: every move in order, grouped by round or block, with the time it takes. Tap Plan during a workout to see where you are. With your iPhone locked, each move still chimes in, a Live Activity counts down, and Apple Watch taps your wrist on its own.",
+            icon: "list.bullet.rectangle", color: .green, since: AppRelease("3.0")
+        ),
+        TutorialPage(
+            title: "History & Streaks",
+            body: "Every workout, routine and stretch you finish is saved to History in the Saved tab, with your weekly streak and this week's minutes. The recap shows how today compares with last time, and skipped moves no longer count as done.",
+            icon: "flame.fill", color: .orange, since: AppRelease("3.0")
+        ),
     ]
 
     /// The pages a given run should show.

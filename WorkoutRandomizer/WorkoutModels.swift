@@ -20,56 +20,7 @@ import HealthKit
 import AppKit
 #endif
 
-struct Exercise {
-    let name: String
-    let videoPath: String?
-    let equipment: [String]
-    var singleSided: Bool = false
-    var isMovement: Bool = false
-    /// Workout focus areas this exercise is relevant to beyond its own category. Only
-    /// populated for warm-up and cool-down stretches; empty means "suits any focus".
-    var relatedFocusAreas: [String] = []
-    /// Non-nil for warm-up and cool-down slots. These run at their own fixed duration and sit
-    /// *outside* the timer style's phase counting — see `WorkoutTiming.exercisePosition`.
-    var preparationDuration: Int? = nil
-
-    /// True for warm-up and cool-down slots, including the rests between them.
-    var isPreparation: Bool { preparationDuration != nil }
-}
-
-enum TimerStyle: String, CaseIterable, Identifiable {
-    case standard = "Standard"
-    case pyramid = "Pyramid"
-    case blocks = "Repeating Blocks"
-    /// Each round repeats the previous one and appends a new exercise: [A], [A B], [A B C]…
-    case addOn = "Add-On"
-    /// Builds up like Add-On, then peels an exercise off each round until only the first
-    /// exercise remains for the final round.
-    case addOnTakeAway = "Add-On + Take Away"
-    var id: String { rawValue }
-
-    /// Ladder styles derive their own sequence rather than filling a flat list.
-    var isLadder: Bool { self == .addOn || self == .addOnTakeAway }
-
-    var shortLabel: String {
-        switch self {
-        case .standard: return "Standard"
-        case .pyramid: return "Pyramid"
-        case .blocks: return "Blocks"
-        case .addOn: return "Add-On"
-        case .addOnTakeAway: return "Add-On +/-"
-        }
-    }
-}
-
-struct RepeatingBlocksConfig: Equatable {
-    let exercisesPerBlock: Int
-    let blockDurations: [Int]   // work seconds per block
-    /// Rest after the last exercise of a full cycle, before the next cycle starts — distinct
-    /// from the short rest between exercises within a cycle. Nil falls back to the same
-    /// derived-from-work rest every other slot uses, matching behavior before this existed.
-    var cycleRestSeconds: Int? = nil
-}
+// `Exercise`, `TimerStyle` and `RepeatingBlocksConfig` live in Shared/Core/CoreTypes.swift.
 
 nonisolated enum WorkoutIntention: String, CaseIterable, Identifiable {
     case generalFitness = "General Fitness"
@@ -220,11 +171,6 @@ final class FavoritesStore {
     }
 }
 
-struct WorkoutItem {
-    let exercise: Exercise
-    let isRest: Bool
-    let duration: Int
-}
 
 // MARK: - Import/Export Models
 

@@ -4,39 +4,17 @@
 import Combine
 import Foundation
 
-public enum FeedbackType: String, Codable {
-    case start
-    case warning
-    case end
-    case complete
-    /// Warm-up finished, first work exercise starting.
-    case enterActive
-    /// Last work exercise finished, cool-down starting.
-    case enterCoolDown
-}
+// 3.0 protocol: the iPhone sends one `sessionSync` (the whole plan and its clock anchor, see
+// Shared/Core/SessionPlan.swift) when a session starts, then `anchor` on Pause / Resume / Skip, and
+// `control` (stopped) or `workoutCompleted` at the end. Both are mirrored in the application
+// context for a Watch that wakes up late. The Watch runs the same SessionEngine, so it needs no
+// per-transition snapshots, per-second ticks or feedback messages any more — those 2.x messages are
+// gone, which is why the Watch and iPhone apps must be on the same build.
 
 public enum ControlMessage: String, Codable {
     case workoutPaused
     case workoutResumed
     case workoutStopped
-}
-
-public struct WorkoutState: Codable {
-    public let currentExerciseName: String
-    public let currentIndex: Int
-    public let totalExercises: Int
-    public let timeRemaining: Int
-    public let isRest: Bool
-    public let nextExerciseName: String?
-    public let isPlaying: Bool
-    public let isPaused: Bool
-    /// e.g. "Left Side" / "Right Side" for single-sided stretches. Optional so
-    /// old payloads still decode.
-    public var sideLabel: String? = nil
-    /// `HKWorkoutActivityType` raw value the watch should record this session as. Carried with
-    /// every state so the watch doesn't depend on the one-shot `startWatchApp` handoff arriving
-    /// first — without it, a missed handoff silently records as the watch's HIIT default.
-    public var activityTypeRaw: UInt? = nil
 }
 
 #if os(iOS)
@@ -54,10 +32,6 @@ class WorkoutConnectivityManager: ObservableObject {
     @Published var isWatchReachable = false
     @Published var watchRequestedStart = false
     @Published var watchRequestedStop = false
-    /// The watch's Pause/Resume button was tapped — the active player should toggle pause.
-    @Published var watchRequestedPause = false
-    /// The watch's Skip button was tapped — the active player should advance one slot.
-    @Published var watchRequestedSkip = false
     @Published var heartRate: Double = 0
     @Published var activeCalories: Double = 0
     @Published var isWatchWorkoutActive = false
@@ -76,9 +50,9 @@ class WorkoutConnectivityManager: ObservableObject {
     /// observes this and moves itself to match; the manager has already stored it as the latest.
     @Published var incomingWatchAnchor: ClockAnchor?
 
-    /// The plan the active player is running, with the latest anchor for it. Mirrored into the
+    /// The session the player is running, with the latest anchor for it. Mirrored into the
     /// application context so a Watch that wakes up late still gets it.
-    private(set) var latestPlanSync: PlanSync?
+    private(set) var latestSync: SessionSync?
 
     /// Whether the Apple Watch has a workout session running. This — and only this — decides
     /// whether the live overlay shows. It does NOT depend on the Watch being reachable: with the
@@ -119,62 +93,6 @@ class WorkoutConnectivityManager: ObservableObject {
         }
     }
 
-    // MARK: - Send workout state to Watch
-
-    func sendWorkoutState(_ state: WorkoutState) {
-        guard let session = session else { return }
-
-        // A new/ongoing session is sending state — any previous completion is history
-        pendingCompletionPayload = nil
-        completedZoneDurations = []
-        // (The Watch's zone thresholds are deliberately NOT cleared here. This runs on every
-        // transition, pause and skip, and the Watch only sends its thresholds when the session
-        // starts — clearing them dropped the player back to age-based zones ~20 s in.)
-
-        // Always mirror the latest state into the application context (timestamped).
-        // This way, if the watch app wakes or relaunches mid-session it immediately
-        // sees the current workout instead of a stale or empty context.
-        sendWorkoutStateViaContext(state)
-
-        guard session.isReachable else { return }
-        do {
-            let data = try JSONEncoder().encode(state)
-            let now = Date().timeIntervalSince1970
-            let message: [String: Any] = [
-                "type": "workoutState",
-                "payload": data,
-                // Carry the deadline on the transition too, so the watch starts the new slot
-                // from absolute time rather than from a value that is already in the past.
-                "deadline": now + Double(state.timeRemaining),
-                "sentAt": now
-            ]
-            session.sendMessage(message, replyHandler: nil) { error in
-                print("Failed to send workout state: \(error.localizedDescription)")
-            }
-        } catch {
-            print("Failed to encode workout state: \(error.localizedDescription)")
-        }
-    }
-
-    private func sendWorkoutStateViaContext(_ state: WorkoutState) {
-        guard let session = session else { return }
-        do {
-            let data = try JSONEncoder().encode(state)
-            var context: [String: Any] = [
-                "workoutStatePayload": data,
-                "sentAt": Date().timeIntervalSince1970
-            ]
-            // The plan and its latest anchor ride along, so a Watch that wakes mid-workout can
-            // derive the current exercise from them rather than wait for the next snapshot.
-            if let latestPlanSync, let planData = try? JSONEncoder().encode(latestPlanSync) {
-                context["planSyncPayload"] = planData
-            }
-            try session.updateApplicationContext(context)
-        } catch {
-            print("Failed to send workout state via context: \(error.localizedDescription)")
-        }
-    }
-
     /// Marks the session as ended in the application context. Using an explicit,
     /// timestamped sentinel (instead of an empty dictionary) lets the watch ignore
     /// stale end-markers from a *previous* session that get delivered late.
@@ -196,34 +114,6 @@ class WorkoutConnectivityManager: ObservableObject {
         }
     }
 
-    /// Sends the moment the current slot ends rather than how many seconds are left.
-    ///
-    /// A bare countdown value is only correct at the instant it is sent: whatever delay the
-    /// Bluetooth link adds, the watch renders a number that is already stale, and once delivery
-    /// latency exceeds the one-second send interval the messages queue and the watch falls
-    /// progressively further behind. An absolute deadline is self-correcting — a message that
-    /// arrives two seconds late still resolves to the right remaining time, because the watch
-    /// subtracts its own clock rather than trusting ours.
-    ///
-    /// `timeRemaining` is still sent so an older watch build paired with this phone keeps working.
-    func sendTimerUpdate(timeRemaining: Int) {
-        guard let session = session, session.isReachable else { return }
-        let now = Date().timeIntervalSince1970
-        let message: [String: Any] = [
-            "type": "timerUpdate",
-            "timeRemaining": timeRemaining,
-            "deadline": now + Double(timeRemaining),
-            "sentAt": now
-        ]
-        session.sendMessage(message, replyHandler: nil)
-    }
-
-    func sendFeedbackEvent(_ event: FeedbackType) {
-        guard let session = session, session.isReachable else { return }
-        let message: [String: Any] = ["type": "feedback", "event": event.rawValue]
-        session.sendMessage(message, replyHandler: nil)
-    }
-
     func sendControlMessage(_ control: ControlMessage) {
         guard let session = session else { return }
 
@@ -232,7 +122,7 @@ class WorkoutConnectivityManager: ObservableObject {
             mirroredSessionActive = false
             refreshWatchWorkoutActive()
             watchZoneIndex = nil
-            endPlan()
+            endSession()
             markSessionEndedInContext()
         }
 
@@ -255,7 +145,7 @@ class WorkoutConnectivityManager: ObservableObject {
             "completedAt": sentAt   // stable identity for de-duplication
         ]
         pendingCompletionPayload = payload
-        endPlan()
+        endSession()
 
         // Deliver the completion via the application context so it reaches the
         // watch even when it isn't reachable right now (e.g. wrist down during a
@@ -284,66 +174,72 @@ class WorkoutConnectivityManager: ObservableObject {
         session.sendMessage(message, replyHandler: nil)
     }
 
-    // MARK: - Plan and clock anchor
+    // MARK: - Session and clock anchor
 
-    /// Starts a plan: the whole routine plus the anchor it starts from. Sent live when the Watch
+    /// Starts a session: the whole plan plus the anchor it starts from. Sent live when the Watch
     /// is reachable and always mirrored into the application context.
-    func beginPlan(_ sync: PlanSync) {
-        latestPlanSync = sync
+    func beginSession(_ sync: SessionSync) {
+        latestSync = sync
         incomingWatchAnchor = nil
+        pendingCompletionPayload = nil
+        completedZoneDurations = []
+        // (The Watch's zone thresholds are deliberately kept: it sends them when its session
+        // starts, and clearing them dropped the player back to age-based zones.)
         // A stale "Watch is active" from an earlier session must not carry into this one; the next
-        // metrics message (or the mirrored session, which isn't reset) re-establishes it.
+        // metrics message (or the mirrored session) re-establishes it.
         if wcReportsActive {
             wcReportsActive = false
             refreshWatchWorkoutActive()
         }
-        pushPlanSync()
+        mirrorSessionInContext()
+        guard let session = session, session.isReachable, let data = try? JSONEncoder().encode(sync) else { return }
+        session.sendMessage(["type": "sessionSync", "payload": data, "sentAt": Date().timeIntervalSince1970], replyHandler: nil) { error in
+            print("Failed to send session: \(error.localizedDescription)")
+        }
     }
 
-    /// A new anchor from this phone (start, pause, resume, skip). Dropped if it isn't newer than
-    /// the one we already hold for the plan.
+    /// A new anchor from this phone (pause, resume, skip). Dropped if it isn't newer than the one
+    /// already held for the session.
     func sendAnchor(_ anchor: ClockAnchor) {
-        guard var sync = latestPlanSync, anchor.planID == sync.plan.id, anchor.supersedes(sync.anchor) else { return }
+        guard var sync = latestSync, anchor.planID == sync.plan.id, anchor.supersedes(sync.anchor) else { return }
         sync.anchor = anchor
-        latestPlanSync = sync
-        mirrorPlanInContext()
+        latestSync = sync
+        mirrorSessionInContext()
         guard let session = session, session.isReachable, let data = try? JSONEncoder().encode(anchor) else { return }
         session.sendMessage(["type": "anchor", "payload": data, "sentAt": anchor.updatedAt], replyHandler: nil) { error in
             print("Failed to send anchor: \(error.localizedDescription)")
         }
     }
 
-    /// The workout is over (stopped or finished): the plan is no longer anyone's to follow.
-    func endPlan() {
-        latestPlanSync = nil
+    /// Stopped early.
+    func sendSessionStopped() {
+        sendControlMessage(.workoutStopped)
+    }
+
+    /// Ran to the end.
+    func sendSessionCompleted(count: Int, totalSeconds: Int, label: String) {
+        sendWorkoutCompleted(count: count, totalSeconds: totalSeconds, label: label)
+    }
+
+    /// The session is over (stopped or finished): there's nothing for the Watch to follow.
+    private func endSession() {
+        latestSync = nil
         incomingWatchAnchor = nil
     }
 
-    /// An anchor the Watch made. Accepted only if it belongs to the current plan and is newer.
+    /// An anchor the Watch made. Accepted only if it belongs to the current session and is newer.
     func receiveAnchorFromWatch(_ anchor: ClockAnchor) {
-        guard var sync = latestPlanSync, anchor.planID == sync.plan.id, anchor.supersedes(sync.anchor) else { return }
+        guard var sync = latestSync, anchor.planID == sync.plan.id, anchor.supersedes(sync.anchor) else { return }
         sync.anchor = anchor
-        latestPlanSync = sync
+        latestSync = sync
         incomingWatchAnchor = anchor
-        mirrorPlanInContext()
+        mirrorSessionInContext()
     }
 
-    private func pushPlanSync() {
-        mirrorPlanInContext()
-        guard let session = session, session.isReachable, let sync = latestPlanSync,
-              let data = try? JSONEncoder().encode(sync) else { return }
-        session.sendMessage(["type": "planSync", "payload": data, "sentAt": Date().timeIntervalSince1970], replyHandler: nil) { error in
-            print("Failed to send plan: \(error.localizedDescription)")
-        }
-    }
-
-    /// Keeps the application context's copy of the plan current without disturbing the rest of it.
-    private func mirrorPlanInContext() {
-        guard let session = session, let sync = latestPlanSync, let planData = try? JSONEncoder().encode(sync) else { return }
-        var context = session.applicationContext
-        context["planSyncPayload"] = planData
-        context["sentAt"] = Date().timeIntervalSince1970
-        try? session.updateApplicationContext(context)
+    /// Keeps the application context's copy of the session current.
+    private func mirrorSessionInContext() {
+        guard let session = session, let sync = latestSync, let data = try? JSONEncoder().encode(sync) else { return }
+        try? session.updateApplicationContext(["sessionSync": data, "sentAt": Date().timeIntervalSince1970])
     }
 
     // MARK: - Watch handoff
@@ -475,14 +371,6 @@ private class WatchConnectivityDelegate: NSObject, WCSessionDelegate {
                     WorkoutConnectivityManager.shared.receiveAnchorFromWatch(anchor)
                 }
             }
-        case "requestPause":
-            Task { @MainActor in
-                WorkoutConnectivityManager.shared.watchRequestedPause = true
-            }
-        case "requestSkip":
-            Task { @MainActor in
-                WorkoutConnectivityManager.shared.watchRequestedSkip = true
-            }
         case "zoneData":
             if let data = message["payload"] as? Data,
                let raw = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
@@ -546,11 +434,11 @@ final class WorkoutConnectivityManager: NSObject, ObservableObject {
     static let shared = WorkoutConnectivityManager()
     private override init() {}
 
-    func sendWorkoutState(_ state: WorkoutState) { }
-    func sendTimerUpdate(timeRemaining: Int) { }
-    func sendFeedbackEvent(_ event: FeedbackType) { }
-    func sendControlMessage(_ messageType: ControlMessage) { }
-    func sendWorkoutCompleted(count: Int, totalSeconds: Int, label: String) { }
+    func beginSession(_ sync: SessionSync) { }
+    func sendAnchor(_ anchor: ClockAnchor) { }
+    func sendSessionStopped() { }
+    func sendSessionCompleted(count: Int, totalSeconds: Int, label: String) { }
+    func sendPrepareToStart(activityTypeRaw: UInt? = nil) { }
 }
 
 #endif

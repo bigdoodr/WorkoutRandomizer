@@ -93,12 +93,21 @@ struct UpNextCard: View {
     /// The next exercise's demo video, if it has one.
     var videoURL: URL? = nil
     var scale: CGFloat = 1
+    /// Play a muted loop of the next move instead of a still (3.0). Off before the session starts.
+    var loops: Bool = false
 
     var body: some View {
         HStack(spacing: 12 * scale) {
-            if videoURL != nil {
-                VideoThumbnail(url: videoURL)
-                    .frame(width: 150 * scale)
+            if let videoURL {
+                Group {
+                    if loops {
+                        LoopingVideoView(url: videoURL)
+                            .aspectRatio(16 / 9, contentMode: .fit)
+                    } else {
+                        VideoThumbnail(url: videoURL)
+                    }
+                }
+                .frame(width: 150 * scale)
             }
             VStack(alignment: .leading, spacing: 4 * scale) {
                 Text("UP NEXT")
@@ -122,6 +131,59 @@ struct UpNextCard: View {
         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Up next: \(name)\(note.map { ", \($0)" } ?? "")")
+    }
+}
+
+// MARK: - Looping preview
+
+/// A muted, looping, control-free clip — the Up Next preview of the coming move. Uses an
+/// `AVQueuePlayer` with a looper so it restarts seamlessly, and keeps its 16:9 frame so the card
+/// doesn't jump when the clip changes.
+struct LoopingVideoView: UIViewRepresentable {
+    let url: URL
+
+    func makeUIView(context: Context) -> LoopingPlayerUIView {
+        let view = LoopingPlayerUIView()
+        view.load(url)
+        return view
+    }
+
+    func updateUIView(_ view: LoopingPlayerUIView, context: Context) {
+        view.load(url)
+    }
+
+    static func dismantleUIView(_ view: LoopingPlayerUIView, coordinator: ()) {
+        view.stop()
+    }
+}
+
+final class LoopingPlayerUIView: UIView {
+    override class var layerClass: AnyClass { AVPlayerLayer.self }
+    private var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
+    private var looper: AVPlayerLooper?
+    private var queue: AVQueuePlayer?
+    private var currentURL: URL?
+
+    func load(_ url: URL) {
+        guard url != currentURL else { return }
+        currentURL = url
+        let queue = AVQueuePlayer()
+        queue.isMuted = true
+        looper = AVPlayerLooper(player: queue, templateItem: AVPlayerItem(url: url))
+        playerLayer.player = queue
+        playerLayer.videoGravity = .resizeAspectFill
+        layer.cornerRadius = 8
+        layer.masksToBounds = true
+        backgroundColor = UIColor.black.withAlphaComponent(0.1)
+        self.queue = queue
+        queue.play()
+    }
+
+    func stop() {
+        queue?.pause()
+        looper = nil
+        queue = nil
+        currentURL = nil
     }
 }
 

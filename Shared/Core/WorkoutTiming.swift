@@ -10,10 +10,15 @@
 //  timing rules had to be made in all three, in lockstep, or they would silently disagree.
 //
 //  Behaviour here is deliberately identical to what those three copies did.
+//
+//  3.0: Foundation only (it lives in Shared/Core so the tests run anywhere), and rests are
+//  `Exercise.isRest` rather than the name "Rest". The generator now asks this type for every
+//  slot's duration once, when the workout is generated, and stores the answer on the slot — so
+//  reordering or deleting in the preview no longer changes the durations of *other* slots.
 
-import SwiftUI
+import Foundation
 
-struct WorkoutTiming {
+nonisolated struct WorkoutTiming: Sendable {
     let style: TimerStyle
     let exerciseDuration: Int
     let restDuration: Int
@@ -54,7 +59,7 @@ struct WorkoutTiming {
         return ascending + ascending.reversed()
     }
 
-    struct PyramidPlan {
+    struct PyramidPlan: Equatable, Sendable {
         let pass: [Int]
         let repeats: Int
         var ladder: [Int] { Array(repeating: pass, count: repeats).flatMap { $0 } }
@@ -110,8 +115,8 @@ struct WorkoutTiming {
         // Warm-up and cool-down slots are skipped entirely. Counting them would shift every
         // Pyramid phase and Blocks index downstream — a 3-exercise warm-up with 3 exercises
         // per block would silently start the routine on Block 2.
-        let workBefore = routine[0..<upper].filter { $0.name != "Rest" && !$0.isPreparation }.count
-        let isRest = routine.indices.contains(index) && routine[index].name == "Rest"
+        let workBefore = routine[0..<upper].filter { !$0.isRest && !$0.isPreparation }.count
+        let isRest = routine.indices.contains(index) && routine[index].isRest
         return isRest ? max(0, workBefore - 1) : workBefore
     }
 
@@ -162,7 +167,7 @@ struct WorkoutTiming {
         guard routine.indices.contains(index) else { return 0 }
         // Warm-up and cool-down carry their own duration and ignore the timer style.
         if let preparation = routine[index].preparationDuration { return preparation }
-        let isRest = routine[index].name == "Rest"
+        let isRest = routine[index].isRest
 
         switch style {
         case .pyramid:

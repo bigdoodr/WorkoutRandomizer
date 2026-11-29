@@ -1,0 +1,127 @@
+# Bodyweight WorkoutRandomizer 3.0: core engine rebuild
+
+Branch: `rebuild/core-engine` (from `main` at `48499dd`, tag `v2.3-69`).
+
+## Why
+
+2.3 ran a workout three different ways:
+
+- **Generated workouts** used `WorkoutPlayerView`. It had its own inline plan/anchor clock.
+- **Saved routines** used `SavedRoutinePlayerView`, on `PlanPlayerClock`.
+- **Stretches** used `StretchPlayerView`, also on `PlanPlayerClock`.
+
+Each player had its own step list, audio graph, video handling, Watch handoff and recap stats. Together that was about 4,600 lines. The generator built routines inside a SwiftUI view. It recognised a rest by the name "Rest" and a side by a "(Left)" suffix.
+
+Bugs found in the audit and fixed here:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| With the iPhone locked, no cues played on the phone **or the Watch** | The phone's timer was suspended, there were no notifications, and Watch haptics came only from the phone's `feedback` messages | Notifications for each step change while the app is in the background; the Watch plays cues from its own engine; a Live Activity |
+| After unlocking, a burst of end and start sounds played, one pair per missed step | Catch-up advanced one step at a time, with cues for each | `SessionEngine.tick` reports one change, with `passed: n`; the player plays one cue |
+| Skipped exercises counted as completed | All players appended to "completed" on any step change | The engine logs each step as completed or skipped, with the seconds spent |
+| Pyramid could play a Left side with no Right, and played Right before Left on the way down | The half-pass pick overshot by one and was trimmed; `reversed()` flipped the pairs | `balancedUnits(exact:)` never splits a pair; the mirror reverses whole units |
+| A saved routine rested after its last exercise, and its total counted that rest | `buildSteps()` always added the rest | `PlanCompiler` drops it; `totalDurationSeconds` uses the compiled plan |
+| Reordering or deleting in the preview changed other slots' Pyramid/Blocks durations | Durations came from position, and overrides were keyed by index | Durations are resolved once at generation and stored on each `DraftSlot` |
+| A custom exercise named "Rest" was treated as a rest; saving stored "X (Left)" and "X (Right)" as two exercises | Rest and side were encoded in the name | `Exercise.isRest` and `Side`; Save merges a pair into one single-sided entry |
+| A generated single-sided move counted as two in "N of M" | The owner key was the slot index | `SessionStep.exerciseIndex` is shared by both sides |
+| Skipping while paused started the next video | `nextExercise()` always autoplayed | Video autoplays only while running |
+| Every player sent a `timerUpdate` every second, plus a snapshot on each transition | Legacy 2.x protocol | Removed (see Watch protocol) |
+
+## Architecture
+
+```
+Generator settings + pool ─▶ WorkoutGenerator ─▶ WorkoutDraft (editable slots) ─┐
+Saved routine ──────────────────────────────────────────────────────────────────┼─▶ PlanCompiler ─▶ SessionPlan
+Stretch session ────────────────────────────────────────────────────────────────┘                        │
+                                                                                                          ▼
+                                                SessionEngine (pure value; every call takes `now`; emits events)
+                                                 ├─ SessionPresentation (labels: same on iPhone, Mac, Watch)
+                                                 ├─ upcomingCues (notifications) · currentStepEndDate (Live Activity)
+                                                 └─ log → totals (recap) → WorkoutHistory
+SessionController (iPhone/Mac): ticker, FeedbackPlayer, video, Watch sync, notifications, Live Activity, history
+Watch WorkoutConnectivityManager: the same SessionEngine from a SessionSync; plays its own haptics
+```
+
+**`Shared/Core/`** is Foundation only. It's compiled by both the iPhone and Watch targets through the existing `Shared` synchronized group:
+
+- `CoreTypes.swift`: `Exercise` (now with `isRest`), `TimerStyle`, `RepeatingBlocksConfig`, `SavedMoveType`, `SavedRoutineExercise`.
+- `WorkoutTiming.swift`: the 2.x rules, moved here unchanged and no longer importing SwiftUI.
+- `WorkoutGenerator.swift`: everything that used to be in `WorkoutGeneratorView.generateWorkout`. It takes an injected random number generator.
+- `PlanCompiler.swift`: compiles generated, saved and stretch sessions into a `SessionPlan`.
+- `SessionPlan.swift`: `SessionStep`, `SessionPlan` and `SessionSync`.
+- `PlanClock.swift`: `ClockAnchor` and `PlanClock`. The 2.x math is unchanged, but it now works on durations.
+- `SessionEngine.swift`: tick, pause, skip, adopt an anchor, end; the step log; cues; totals.
+- `SessionPresentation.swift`: every label a player shows.
+- `WorkoutHistory.swift`: history entries, the week streak, this week's totals, "last time" and comparisons.
+
+**App layer, in `WorkoutRandomizer/Session/`:**
+
+- `SessionController` and `SessionPlayerView`: one player, with the 2.3 Fitness+ layout kept.
+- `FeedbackPlayer`: the main player's tones and haptics, unchanged.
+- `IntentionCoach`: the HR nudges, unchanged.
+- `SessionPreviewView`, `HistoryView`, `WorkoutHistoryStore`, `SessionNotifications`, `SessionLiveActivity`.
+
+`SavedRoutinePlayerView` and `StretchPlayerView` are now small wrappers that compile a plan and present `SessionPlayerView`.
+
+**Deleted:** `WorkoutPlayerView`, `PlanPlayerClock`, `StretchPlan`, `ExerciseNumbering`, `StretchRecapView`, and the 2.x `PlanSlot`, `WorkoutPlan` and `PlanSync` types.
+
+## Watch protocol (hard cut: the Watch and iPhone must be on the same build)
+
+- **iPhone → Watch:**
+  - `sessionSync` (a `SessionSync` with `version: 3`) when a session starts. It's also kept in the application context.
+  - `anchor` on Pause, Resume or Skip.
+  - `control` with `workoutStopped`.
+  - `workoutCompleted`.
+  - `prepareToStart`, unchanged.
+- **Watch → iPhone**, unchanged:
+  - `anchor` (also in the application context), `requestStart` and `requestStop`.
+  - Health metrics, zone data and zone thresholds.
+  - `clockPing`.
+- **Removed:**
+  - iPhone → Watch: `workoutState`, `timerUpdate`, `planSync` and `feedback`.
+  - Watch → iPhone: `requestPause` and `requestSkip`. The Watch always has a session now, so it sends anchors instead.
+- A Watch that receives a `sessionSync` with a different `version` ignores it, and logs that to the Timing category.
+
+## New in 3.0 (approved enhancements)
+
+- **Lock-screen cues.** While the app is in the background, up to 40 notifications are scheduled, one for each step change and one for the finish, using the system sound. Coming back cancels them.
+  - The interruption level is Time Sensitive. That only takes effect if the Time Sensitive Notifications capability is added; without it, it falls back to Active.
+  - Permission is asked for at the first Start.
+- **Live Activity and Dynamic Island.** `WorkoutActivityAttributes` lives in `Shared/LiveActivity`. The widget UI is in `WorkoutRandomizerWidgets/`; its target is still to be added (see that folder's README). Until then, nothing shows.
+- **Watch cues without the phone.** The Watch's engine fires `.start`, `.directionUp` and `.directionDown` at step changes, `.notification` at three seconds left, and `.success` at the end.
+- **Workout preview.** The Preview button next to Start, and Plan in the player's toolbar, which marks the current step NOW.
+  - The plan is grouped by warm-up, each round or block, and cool-down.
+  - Each move shows a video still and when you last did it.
+- **History and streaks.**
+  - The Saved tab has a History row, which opens a screen with the week streak, this week's workouts and minutes, and a session list.
+  - Sessions can be swiped to delete, or all cleared.
+  - The recap has a Your Week card comparing this session with the last one like it.
+  - History is stored in `Application Support/WorkoutHistory.json`, capped at 500 entries.
+  - Only sessions that run to the end are recorded.
+- **Looping Up Next.** On regular width, the Up Next card plays a muted loop of the next move during the session (`LoopingVideoView`, with `AVPlayerLooper`), in place of the still.
+- **Labels.** Get Ready, Warm-Up/Cool-Down, Hold/Move (stretches), side and round/block appear as capsules above the name.
+
+## Behaviour changes to know about
+
+- On a rest, Up Next names the next *exercise*, not "Rest".
+- A Pyramid run with "Shuffle Order" on now fills exactly the ladder, instead of sometimes running one slot over.
+- A session started from the Watch begins with the 3-2-1 countdown. Stretches no longer use the lead-in Get Ready for this.
+- Stopping early records nothing in History; the Stop dialog says so.
+- If the phone is locked when the session ends, the Watch shows "Finishing…" until the phone app is opened. The finish notification prompts for that.
+
+## Tests
+
+`WorkoutRandomizerTests/SessionCoreTests.swift` has 37 tests:
+
+- the generator: every style, warm-up and cool-down, shuffled times, Perform All, the rest-name case and editing;
+- side pairing across 300 Pyramid seeds and 100 Blocks seeds;
+- the compiler for all three kinds of session;
+- the engine: catch-up, warnings, pause, skip, Watch anchors, joining mid-session, cues, ending early and progress;
+- phone and Watch label parity;
+- history.
+
+These tests were run on Swift 6.1.2 (Linux) against the same source files (`swift test` in a package that symlinks `Shared/Core`). The 2.x clock, stretch-plan and numbering suites were removed from `WorkoutRandomizerTests.swift` because the new suite replaces them.
+
+## Not verified here
+
+The SwiftUI, AVFoundation, WatchConnectivity, ActivityKit and UserNotifications code has not been compiled. Build in Xcode and fix whatever it reports.
