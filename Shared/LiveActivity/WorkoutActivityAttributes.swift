@@ -9,8 +9,10 @@
 import ActivityKit
 import Foundation
 
-struct WorkoutActivityAttributes: ActivityAttributes {
-    struct ContentState: Codable, Hashable {
+// nonisolated: the app target is main-actor by default, which would isolate the ActivityAttributes
+// conformance to the main actor. These are plain values, so they're safe to use from any thread.
+nonisolated struct WorkoutActivityAttributes: ActivityAttributes {
+    nonisolated struct ContentState: Codable, Hashable {
         /// "Push-Ups", "Rest", "Get Ready".
         var title: String
         /// "Left Side" / "Right Side".

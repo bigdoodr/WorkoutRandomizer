@@ -103,19 +103,10 @@ final class FeedbackPlayer {
         }
 
         if audioEngine == nil || playerNode == nil { setupAudio() }
-        guard let engine = audioEngine else { return }
+        guard let engine = audioEngine, let node = playerNode else { return }
 
-        // Offload buffer synthesis and scheduling off the main thread
-        DispatchQueue.global(qos: .userInitiated).async {
-            let node: AVAudioPlayerNode
-            if let existing = self.playerNode { node = existing } else {
-                let newNode = AVAudioPlayerNode()
-                engine.attach(newNode)
-                engine.connect(newNode, to: engine.mainMixerNode, format: nil)
-                self.playerNode = newNode
-                node = newNode
-            }
-
+        // The tones are under a second long, so synthesising and scheduling them here is cheap.
+        do {
             if !engine.isRunning { try? engine.start() }
             engine.mainMixerNode.outputVolume = 1.0
             engine.mainMixerNode.volume = 1.0
@@ -172,7 +163,6 @@ final class FeedbackPlayer {
             case .enterCoolDown: (frequency, duration, bright, gain) = (659.25, 0.18, false, 0.85)
             }
 
-            // Prepare buffers off-main
             var buffers: [AVAudioPCMBuffer] = []
             switch event {
             case .complete:
@@ -202,13 +192,10 @@ final class FeedbackPlayer {
                 }
             }
 
-            // Schedule and play on main to interact with AVAudioEngine safely
-            DispatchQueue.main.async {
-                for buf in buffers {
-                    node.scheduleBuffer(buf, completionHandler: nil)
-                }
-                if !node.isPlaying { node.play() }
+            for buf in buffers {
+                node.scheduleBuffer(buf, completionHandler: nil)
             }
+            if !node.isPlaying { node.play() }
         }
     #endif
 #endif
