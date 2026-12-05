@@ -178,7 +178,10 @@ struct SessionPlayerView: View {
         }
 
         if p.exerciseCount > 0, !p.isFinished {
-            Text("\(options.noun) \(p.exerciseNumber) of \(p.exerciseCount)")
+            // A rest carries the number of the exercise after it; say so, so it doesn't read as one.
+            Text(p.kind == .rest
+                 ? "Rest · next: \(options.noun) \(p.exerciseNumber) of \(p.exerciseCount)"
+                 : "\(options.noun) \(p.exerciseNumber) of \(p.exerciseCount)")
                 .font(roomy ? .system(size: 14 * scale) : .caption)
                 .foregroundStyle(.secondary)
         }
@@ -224,7 +227,7 @@ struct SessionPlayerView: View {
             #endif
             HStack(spacing: 40) {
                 if controller.stage == .ready {
-                    Button { controller.start() } label: {
+                    Button { controller.startAfterCountdown() } label: {
                         controlButton(icon: "play.fill", label: "Start", color: options.tint, size: buttonSize, iconSize: iconSize)
                     }
                     .accessibilityIdentifier("session.start")

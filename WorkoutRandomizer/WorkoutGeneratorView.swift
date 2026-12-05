@@ -639,6 +639,7 @@ struct WorkoutGeneratorView: View {
                                                 HStack(spacing: 10) {
                                                     Button {
                                                         self.draft?.move(at: index, by: -1)
+                                                        self.draft?.collapseRests()
                                                     } label: {
                                                         Image(systemName: "chevron.up")
                                                     }
@@ -646,6 +647,7 @@ struct WorkoutGeneratorView: View {
 
                                                     Button {
                                                         self.draft?.move(at: index, by: 1)
+                                                        self.draft?.collapseRests()
                                                     } label: {
                                                         Image(systemName: "chevron.down")
                                                     }
@@ -653,6 +655,7 @@ struct WorkoutGeneratorView: View {
 
                                                     Button(role: .destructive) {
                                                         self.draft?.delete(at: index)
+                                                        self.draft?.collapseRests()
                                                     } label: {
                                                         Image(systemName: "trash")
                                                     }

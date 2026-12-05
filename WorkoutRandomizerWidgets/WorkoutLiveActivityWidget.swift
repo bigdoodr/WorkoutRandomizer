@@ -20,12 +20,12 @@ struct WorkoutLiveActivityWidget: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     Label {
-                        Text(context.state.isRest ? "Rest" : "Work")
+                        Text(context.state.isPaused ? "Paused" : (context.state.isRest ? "Rest" : "Work"))
                     } icon: {
                         Image(systemName: context.attributes.symbol)
                     }
                     .font(.caption)
-                    .foregroundStyle(context.state.isRest ? .blue : .green)
+                    .foregroundStyle(context.state.isPaused ? .orange : (context.state.isRest ? .blue : .green))
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     Countdown(state: context.state)
@@ -58,6 +58,16 @@ struct WorkoutLiveActivityWidget: Widget {
     private func title(_ state: WorkoutActivityAttributes.ContentState) -> String {
         guard let side = state.side else { return state.title }
         return "\(state.title) · \(side)"
+    }
+}
+
+private extension WorkoutActivityAttributes.ContentState {
+    /// The app freezes the activity by clearing `stepEnd` and sending the seconds left.
+    var isPaused: Bool { stepEnd == nil && pausedRemaining != nil }
+
+    /// A rest carries the number of the exercise after it, so say "next" rather than look like one.
+    var progressText: String {
+        isRest ? "Next · \(exerciseNumber) of \(exerciseCount)" : "\(exerciseNumber) of \(exerciseCount)"
     }
 }
 
@@ -105,8 +115,12 @@ private struct LockScreenView: View {
                 Countdown(state: state)
                     .font(.system(size: 34, weight: .semibold).monospacedDigit())
                     .frame(maxWidth: 96, alignment: .trailing)
-                if state.exerciseCount > 0 {
-                    Text("\(state.exerciseNumber) of \(state.exerciseCount)")
+                if state.isPaused {
+                    Text("Paused")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.orange)
+                } else if state.exerciseCount > 0 {
+                    Text(state.progressText)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

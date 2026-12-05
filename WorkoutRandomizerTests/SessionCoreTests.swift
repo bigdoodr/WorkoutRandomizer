@@ -196,6 +196,39 @@ struct GeneratorTests {
         #expect(draft.slots[2].override == nil)
     }
 
+    @Test func collapsingRestsDropsStrandedOnesAndKeepsTheLongerOfAPair() {
+        // E R E R E, then the middle exercise is deleted: two rests in a row (10s, 20s).
+        var draft = WorkoutDraft(slots: [
+            DraftSlot(id: 0, exercise: ex("A"), baseDuration: 30),
+            DraftSlot(id: 1, exercise: .rest(), baseDuration: 10),
+            DraftSlot(id: 2, exercise: ex("B"), baseDuration: 30),
+            DraftSlot(id: 3, exercise: .rest(), baseDuration: 20),
+            DraftSlot(id: 4, exercise: ex("C"), baseDuration: 30),
+        ], style: .standard)
+        draft.delete(at: 2)
+        draft.collapseRests()
+        #expect(draft.slots.map(\.id) == [0, 3, 4])
+        #expect(draft.slots.map(\.duration) == [30, 20, 30])
+
+        // Moving the first exercise down puts a rest first; moving the last one up puts a rest last.
+        draft.move(at: 0, by: 1)
+        #expect(draft.slots.first?.isRest == true)
+        draft.collapseRests()
+        #expect(draft.slots.map(\.id) == [0, 4])
+        var trailing = WorkoutDraft(slots: [
+            DraftSlot(id: 0, exercise: ex("A"), baseDuration: 30),
+            DraftSlot(id: 1, exercise: .rest(), baseDuration: 10),
+            DraftSlot(id: 2, exercise: ex("B"), baseDuration: 30),
+        ], style: .standard)
+        trailing.move(at: 2, by: -1)
+        trailing.collapseRests()
+        #expect(trailing.slots.map(\.id) == [0, 2])
+        // Nothing to collapse leaves the draft alone.
+        var untouched = draft
+        untouched.collapseRests()
+        #expect(untouched == draft)
+    }
+
     @Test func savingMergesASidePairIntoOneSingleSidedExercise() {
         let slots = [
             DraftSlot(id: 0, exercise: ex("Lunges", sided: true), side: .left, baseDuration: 30),

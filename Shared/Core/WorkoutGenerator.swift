@@ -118,6 +118,26 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
         slots.remove(at: index)
     }
 
+    /// Drops rests an edit has stranded: any at the very start or end of the workout, and the
+    /// shorter of two in a row (the earlier one if they match). The generator never produces
+    /// either, so the editor calls this after each move or delete rather than `move`/`delete`
+    /// doing it themselves.
+    mutating func collapseRests() {
+        var result: [DraftSlot] = []
+        for slot in slots {
+            if slot.isRest {
+                if result.isEmpty { continue }
+                if let last = result.last, last.isRest {
+                    if slot.duration > last.duration { result[result.count - 1] = slot }
+                    continue
+                }
+            }
+            result.append(slot)
+        }
+        while result.last?.isRest == true { result.removeLast() }
+        slots = result
+    }
+
     mutating func setDuration(_ seconds: Int, forSlot id: Int) {
         guard let i = slots.firstIndex(where: { $0.id == id }) else { return }
         slots[i].override = seconds == slots[i].baseDuration ? nil : seconds
