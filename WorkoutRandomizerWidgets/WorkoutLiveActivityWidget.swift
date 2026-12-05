@@ -30,10 +30,11 @@ struct WorkoutLiveActivityWidget: Widget {
                 DynamicIslandExpandedRegion(.trailing) {
                     Countdown(state: context.state)
                         .font(.title2.monospacedDigit().weight(.semibold))
+                        .frame(maxWidth: 80, alignment: .trailing)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(title(context.state)).font(.headline).lineLimit(1)
+                        Text(title(context.state)).font(.headline).lineLimit(2)
                         if let next = context.state.upNext {
                             Text("Up next: \(next)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                         }
@@ -46,7 +47,7 @@ struct WorkoutLiveActivityWidget: Widget {
             } compactTrailing: {
                 Countdown(state: context.state)
                     .monospacedDigit()
-                    .frame(maxWidth: 44)
+                    .frame(maxWidth: 44, alignment: .trailing)
             } minimal: {
                 Image(systemName: context.attributes.symbol)
                     .foregroundStyle(context.state.isRest ? .blue : .green)
@@ -90,7 +91,7 @@ private struct LockScreenView: View {
                     .foregroundStyle(.secondary)
                 Text(state.side.map { "\(state.title) · \($0)" } ?? state.title)
                     .font(.headline)
-                    .lineLimit(1)
+                    .lineLimit(2)
                 if let next = state.upNext {
                     Text("Up next: \(next)")
                         .font(.caption)
@@ -100,8 +101,10 @@ private struct LockScreenView: View {
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 3) {
+                // The timer text claims all the width it's offered, so cap it and let the title use the rest.
                 Countdown(state: state)
                     .font(.system(size: 34, weight: .semibold).monospacedDigit())
+                    .frame(maxWidth: 96, alignment: .trailing)
                 if state.exerciseCount > 0 {
                     Text("\(state.exerciseNumber) of \(state.exerciseCount)")
                         .font(.caption)

@@ -8,6 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		CAD959EB2F413F0600AA3617 /* WorkoutRandomizer for Watch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = CAD959E12F413F0500AA3617 /* WorkoutRandomizer for Watch.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CAF3D81630C37F76006EEAC7 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CAF3D81530C37F76006EEAC7 /* WidgetKit.framework */; };
+		CAF3D81830C37F76006EEAC7 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CAF3D81730C37F76006EEAC7 /* SwiftUI.framework */; };
+		CAF3D82330C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CAF3D81330C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -32,6 +35,13 @@
 			remoteGlobalIDString = CAD959E02F413F0500AA3617;
 			remoteInfo = "WorkoutRandomizer Watch App Watch App";
 		};
+		CAF3D82130C37F76006EEAC7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2DF9E2702EF58FD200331F12 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CAF3D81230C37F76006EEAC7;
+			remoteInfo = WorkoutRandomizerWidgetsExtension;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -46,6 +56,17 @@
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CAF3D82430C37F76006EEAC7 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CAF3D82330C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -53,6 +74,9 @@
 		2DF9E2852EF58FD500331F12 /* WorkoutRandomizerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WorkoutRandomizerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2DF9E28F2EF58FD500331F12 /* WorkoutRandomizerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WorkoutRandomizerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CAD959E12F413F0500AA3617 /* WorkoutRandomizer for Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "WorkoutRandomizer for Watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAF3D81330C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WorkoutRandomizerWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAF3D81530C37F76006EEAC7 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		CAF3D81730C37F76006EEAC7 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -70,6 +94,20 @@
 				Info.plist,
 			);
 			target = 2DF9E2772EF58FD200331F12 /* WorkoutRandomizer */;
+		};
+		CAF3D82830C37F76006EEAC7 /* Exceptions for "WorkoutRandomizerWidgets" folder in "WorkoutRandomizerWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CAF3D81230C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension */;
+		};
+		CAF3D82E30C381F8006EEAC7 /* Exceptions for "Shared" folder in "WorkoutRandomizerWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				LiveActivity/WorkoutActivityAttributes.swift,
+			);
+			target = CAF3D81230C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -94,6 +132,9 @@
 		};
 		CA5A4E012F5A000100A1B2C3 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CAF3D82E30C381F8006EEAC7 /* Exceptions for "Shared" folder in "WorkoutRandomizerWidgetsExtension" target */,
+			);
 			path = Shared;
 			sourceTree = "<group>";
 		};
@@ -103,6 +144,14 @@
 				CAD959F02F413F5000AA3617 /* Exceptions for "WorkoutRandomizer for Watch" folder in "WorkoutRandomizer" target */,
 			);
 			path = "WorkoutRandomizer for Watch";
+			sourceTree = "<group>";
+		};
+		CAF3D81930C37F76006EEAC7 /* WorkoutRandomizerWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CAF3D82830C37F76006EEAC7 /* Exceptions for "WorkoutRandomizerWidgets" folder in "WorkoutRandomizerWidgetsExtension" target */,
+			);
+			path = WorkoutRandomizerWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -136,6 +185,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CAF3D81030C37F76006EEAC7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CAF3D81830C37F76006EEAC7 /* SwiftUI.framework in Frameworks */,
+				CAF3D81630C37F76006EEAC7 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -147,6 +205,8 @@
 				2DF9E2922EF58FD500331F12 /* WorkoutRandomizerUITests */,
 				CAD959E22F413F0500AA3617 /* WorkoutRandomizer for Watch */,
 				CA5A4E012F5A000100A1B2C3 /* Shared */,
+				CAF3D81930C37F76006EEAC7 /* WorkoutRandomizerWidgets */,
+				CAF3D81430C37F76006EEAC7 /* Frameworks */,
 				2DF9E2792EF58FD200331F12 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -158,8 +218,18 @@
 				2DF9E2852EF58FD500331F12 /* WorkoutRandomizerTests.xctest */,
 				2DF9E28F2EF58FD500331F12 /* WorkoutRandomizerUITests.xctest */,
 				CAD959E12F413F0500AA3617 /* WorkoutRandomizer for Watch.app */,
+				CAF3D81330C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		CAF3D81430C37F76006EEAC7 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CAF3D81530C37F76006EEAC7 /* WidgetKit.framework */,
+				CAF3D81730C37F76006EEAC7 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -173,11 +243,13 @@
 				2DF9E2752EF58FD200331F12 /* Frameworks */,
 				2DF9E2762EF58FD200331F12 /* Resources */,
 				CAD959EF2F413F0600AA3617 /* Embed Watch Content */,
+				CAF3D82430C37F76006EEAC7 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				CAD959EA2F413F0600AA3617 /* PBXTargetDependency */,
+				CAF3D82230C37F76006EEAC7 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				2DF9E27A2EF58FD200331F12 /* WorkoutRandomizer */,
@@ -259,6 +331,28 @@
 			productReference = CAD959E12F413F0500AA3617 /* WorkoutRandomizer for Watch.app */;
 			productType = "com.apple.product-type.application";
 		};
+		CAF3D81230C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAF3D82730C37F76006EEAC7 /* Build configuration list for PBXNativeTarget "WorkoutRandomizerWidgetsExtension" */;
+			buildPhases = (
+				CAF3D80F30C37F76006EEAC7 /* Sources */,
+				CAF3D81030C37F76006EEAC7 /* Frameworks */,
+				CAF3D81130C37F76006EEAC7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CAF3D81930C37F76006EEAC7 /* WorkoutRandomizerWidgets */,
+			);
+			name = WorkoutRandomizerWidgetsExtension;
+			packageProductDependencies = (
+			);
+			productName = WorkoutRandomizerWidgetsExtension;
+			productReference = CAF3D81330C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -266,7 +360,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2630;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2630;
 				TargetAttributes = {
 					2DF9E2772EF58FD200331F12 = {
@@ -282,6 +376,9 @@
 					};
 					CAD959E02F413F0500AA3617 = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					CAF3D81230C37F76006EEAC7 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -303,6 +400,7 @@
 				2DF9E2842EF58FD500331F12 /* WorkoutRandomizerTests */,
 				2DF9E28E2EF58FD500331F12 /* WorkoutRandomizerUITests */,
 				CAD959E02F413F0500AA3617 /* WorkoutRandomizer for Watch */,
+				CAF3D81230C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -330,6 +428,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		CAD959DF2F413F0500AA3617 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAF3D81130C37F76006EEAC7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -367,6 +472,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CAF3D80F30C37F76006EEAC7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -385,6 +497,12 @@
 			platformFilter = ios;
 			target = CAD959E02F413F0500AA3617 /* WorkoutRandomizer for Watch */;
 			targetProxy = CAD959E92F413F0600AA3617 /* PBXContainerItemProxy */;
+		};
+		CAF3D82230C37F76006EEAC7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = CAF3D81230C37F76006EEAC7 /* WorkoutRandomizerWidgetsExtension */;
+			targetProxy = CAF3D82130C37F76006EEAC7 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -516,7 +634,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = WorkoutRandomizer/WorkoutRandomizer.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 69;
+				CURRENT_PROJECT_VERSION = 70;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = C7ZFPH2CB5;
 				ENABLE_APP_SANDBOX = YES;
@@ -579,7 +697,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = WorkoutRandomizer/WorkoutRandomizer.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 69;
+				CURRENT_PROJECT_VERSION = 70;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = C7ZFPH2CB5;
 				ENABLE_APP_SANDBOX = YES;
@@ -748,7 +866,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "WorkoutRandomizer for Watch/WorkoutRandomizer for Watch.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 69;
+				CURRENT_PROJECT_VERSION = 70;
 				DEVELOPMENT_TEAM = C7ZFPH2CB5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -785,7 +903,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "WorkoutRandomizer for Watch/WorkoutRandomizer for Watch.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 69;
+				CURRENT_PROJECT_VERSION = 70;
 				DEVELOPMENT_TEAM = C7ZFPH2CB5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -813,6 +931,88 @@
 				TARGETED_DEVICE_FAMILY = 4;
 				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Release;
+		};
+		CAF3D82530C37F76006EEAC7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 70;
+				DEVELOPMENT_TEAM = C7ZFPH2CB5;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WorkoutRandomizerWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WorkoutRandomizerWidgets;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = rocks.scruggsfam.productions.WorkoutRandomizer.WorkoutRandomizerWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Debug;
+		};
+		CAF3D82630C37F76006EEAC7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 70;
+				DEVELOPMENT_TEAM = C7ZFPH2CB5;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WorkoutRandomizerWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WorkoutRandomizerWidgets;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = rocks.scruggsfam.productions.WorkoutRandomizer.WorkoutRandomizerWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.2;
 			};
 			name = Release;
 		};
@@ -860,6 +1060,15 @@
 			buildConfigurations = (
 				CAD959ED2F413F0600AA3617 /* Debug */,
 				CAD959EE2F413F0600AA3617 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAF3D82730C37F76006EEAC7 /* Build configuration list for PBXNativeTarget "WorkoutRandomizerWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAF3D82530C37F76006EEAC7 /* Debug */,
+				CAF3D82630C37F76006EEAC7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
