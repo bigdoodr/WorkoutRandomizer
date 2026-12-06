@@ -72,6 +72,10 @@ final class SessionController {
     private var playerEndObserver: Any?
 
     private var ticker: Timer?
+    /// When the ticker last ran. A long gap means the app was suspended (phone locked), so the next
+    /// tick is a catch-up and plays one cue rather than one per thing that happened in the gap.
+    private var lastTickAt: TimeInterval = 0
+    private static let catchUpGap: TimeInterval = 1.5
     private var heartRateSamples: [Double] = []
     private var peakHeartRate: Double = 0
     private var lastSampledSecond: Int = -1
@@ -151,6 +155,7 @@ final class SessionController {
         // first step actually begins here.
         let engine = SessionEngine(plan: plan, now: now, source: .phone)
         self.engine = engine
+        lastTickAt = now
         stage = .running
         refresh()
         feedback.play(.start)
@@ -212,6 +217,8 @@ final class SessionController {
         guard stage == .running, let engine else { return }
         if active {
             SessionNotifications.cancelAll()
+            // Anything still queued from before the lock is stale; the catch-up plays its own cue.
+            feedback.flush()
             tick()
         } else {
             SessionNotifications.schedule(for: engine, now: now)
@@ -232,9 +239,12 @@ final class SessionController {
 
     private func tick() {
         guard stage == .running, var engine else { return }
-        let events = engine.tick(now: now)
+        let current = now
+        let catchingUp = current - lastTickAt > Self.catchUpGap
+        lastTickAt = current
+        let events = engine.tick(now: current)
         self.engine = engine
-        handle(events)
+        handle(events, catchingUp: catchingUp)
         sampleHeartRateIfDue()
     }
 
@@ -245,18 +255,20 @@ final class SessionController {
 
     // MARK: - Events → cues, video, Watch, Live Activity
 
-    private func handle(_ events: [SessionEvent]) {
+    /// `catchingUp` is the first tick after the app was suspended: the end-of-step and countdown
+    /// tones are for a moment that has already gone by, so only the cue for where you are now plays.
+    private func handle(_ events: [SessionEvent], catchingUp: Bool = false) {
         for event in events {
             switch event {
             case let .advanced(from, to, reason, passed):
-                if reason == .natural && passed == 1, plan.steps[from].isWork { feedback.play(.end) }
+                if !catchingUp, reason == .natural && passed == 1, plan.steps[from].isWork { feedback.play(.end) }
                 if reason == .skipped { feedback.play(.warning) }
                 feedback.play(cue(entering: to))
                 refresh()
                 loadVideo(autoplay: !isPaused)
                 updateLiveActivity()
             case .warning:
-                feedback.play(.warning)
+                if !catchingUp { feedback.play(.warning) }
             case .paused:
                 feedback.play(.warning)
                 player?.pause()
@@ -268,7 +280,7 @@ final class SessionController {
                 refresh()
                 updateLiveActivity()
             case let .finished(reason):
-                if reason == .natural { feedback.play(.end) }
+                if reason == .natural, !catchingUp { feedback.play(.end) }
                 finish()
                 return
             }

@@ -42,6 +42,14 @@ final class FeedbackPlayer {
 #endif
     }
 
+    /// Drops any tones still queued, e.g. ones scheduled just before the phone locked that would
+    /// otherwise play late, all at once, when the app comes back.
+    func flush() {
+#if canImport(AVFoundation)
+        playerNode?.stop()
+#endif
+    }
+
     func setupAudio() {
 #if canImport(AVFoundation)
     #if os(iOS) || os(tvOS) || os(visionOS)
