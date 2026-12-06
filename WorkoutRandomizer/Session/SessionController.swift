@@ -76,6 +76,8 @@ final class SessionController {
     /// tick is a catch-up and plays one cue rather than one per thing that happened in the gap.
     private var lastTickAt: TimeInterval = 0
     private static let catchUpGap: TimeInterval = 1.5
+    /// False while the app is backgrounded (it keeps running then; see `FeedbackPlayer.beginKeepAlive`).
+    private var sceneIsActive = true
     private var heartRateSamples: [Double] = []
     private var peakHeartRate: Double = 0
     private var lastSampledSecond: Int = -1
@@ -158,6 +160,8 @@ final class SessionController {
         lastTickAt = now
         stage = .running
         refresh()
+        // Keeps the app running (and the cues on time) while the phone is locked.
+        feedback.beginKeepAlive()
         feedback.play(.start)
         loadVideo(autoplay: true)
         #if os(iOS)
@@ -216,6 +220,7 @@ final class SessionController {
 
     /// The app moved between foreground and background.
     func scenePhaseChanged(active: Bool) {
+        sceneIsActive = active
         guard stage == .running, let engine else { return }
         if active {
             SessionNotifications.cancelAll()
@@ -260,9 +265,20 @@ final class SessionController {
     /// `catchingUp` is the first tick after the app was suspended: the end-of-step and countdown
     /// tones are for a moment that has already gone by, so only the cue for where you are now plays.
     private func handle(_ events: [SessionEvent], catchingUp: Bool = false) {
+        // A pause, resume or skip while backgrounded (from the Watch) changes when everything lands,
+        // so the fallback notifications are rebuilt from the engine's new state.
+        var reschedule = false
+        defer {
+            if reschedule, !sceneIsActive, stage == .running, let engine {
+                SessionNotifications.schedule(for: engine, now: now)
+            }
+        }
         for event in events {
             switch event {
             case let .advanced(from, to, reason, passed):
+                // The app is awake and handling this step, so its fallback notification isn't needed.
+                SessionNotifications.cancelCues(upTo: to)
+                if reason != .natural { reschedule = true }
                 if !catchingUp, reason == .natural && passed == 1, plan.steps[from].isWork { feedback.play(.end) }
                 if reason == .skipped { feedback.play(.warning) }
                 feedback.play(cue(entering: to))
@@ -272,11 +288,13 @@ final class SessionController {
             case .warning:
                 if !catchingUp { feedback.play(.warning) }
             case .paused:
+                reschedule = true
                 feedback.play(.warning)
                 player?.pause()
                 refresh()
                 updateLiveActivity()
             case .resumed:
+                reschedule = true
                 feedback.play(.warning)
                 player?.play()
                 refresh()
@@ -361,6 +379,7 @@ final class SessionController {
         bannerTask?.cancel()
         intentionBanner = nil
         SessionNotifications.cancelAll()
+        feedback.endKeepAlive()
         liveActivity.end()
         setIdleTimer(disabled: false)
         player?.pause()

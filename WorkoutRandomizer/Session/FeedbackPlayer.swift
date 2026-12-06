@@ -50,6 +50,98 @@ final class FeedbackPlayer {
 #endif
     }
 
+    // MARK: Keeping the app alive while the phone is locked (3.0)
+    //
+    // With the "audio" background mode the app isn't suspended while it has audio running, so the
+    // ticker keeps going and the cues play on time with the screen locked. The audio is a silent
+    // loop on its own node (so `flush()` and the cue tones never touch it), mixed with whatever
+    // else is playing. Begin when a session starts; end when it stops or finishes.
+
+    #if canImport(AVFoundation) && (os(iOS) || os(tvOS) || os(visionOS))
+    private var keepAliveNode: AVAudioPlayerNode?
+    private var keepAliveObservers: [NSObjectProtocol] = []
+    /// Bumped by `beginKeepAlive` so a delayed release from an earlier session can tell it's stale.
+    private var keepAliveGeneration = 0
+    #endif
+
+    func beginKeepAlive() {
+        #if canImport(AVFoundation) && (os(iOS) || os(tvOS) || os(visionOS))
+        guard UserDefaults.standard.object(forKey: "enableSound_iOS_tv_vision") as? Bool ?? true else { return }
+        keepAliveGeneration += 1
+        setupAudio()
+        let session = AVAudioSession.sharedInstance()
+        _ = try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        _ = try? session.setActive(true, options: [])
+        startKeepAliveLoop()
+
+        guard keepAliveObservers.isEmpty else { return }
+        let center = NotificationCenter.default
+        // A call, Siri or an alarm stops the engine; pick the silence back up when it's over.
+        keepAliveObservers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+            let ended = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt)
+                .flatMap(AVAudioSession.InterruptionType.init(rawValue:)) == .ended
+            guard ended else { return }
+            MainActor.assumeIsolated {
+                _ = try? AVAudioSession.sharedInstance().setActive(true, options: [])
+                self?.startKeepAliveLoop()
+            }
+        })
+        // The route changed (headphones, Bluetooth) and the engine stopped itself.
+        keepAliveObservers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.startKeepAliveLoop() }
+        })
+        #endif
+    }
+
+    func endKeepAlive() {
+        #if canImport(AVFoundation) && (os(iOS) || os(tvOS) || os(visionOS))
+        for observer in keepAliveObservers { NotificationCenter.default.removeObserver(observer) }
+        keepAliveObservers = []
+        guard keepAliveNode != nil else { return }
+        keepAliveNode?.stop()
+        // The session's last tone (the finish chime) may still be playing, so the engine and the
+        // audio session are released a moment later, unless a new session has begun by then.
+        let generation = keepAliveGeneration
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            guard let self, generation == self.keepAliveGeneration else { return }
+            self.audioEngine?.stop()
+            // Off the main thread: deactivating can block while other audio winds down.
+            DispatchQueue.global(qos: .utility).async {
+                _ = try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            }
+        }
+        #endif
+    }
+
+    #if canImport(AVFoundation) && (os(iOS) || os(tvOS) || os(visionOS))
+    /// (Re)starts the engine and a one-second silent buffer looping on its own node.
+    private func startKeepAliveLoop() {
+        guard let engine = audioEngine else { return }
+        let format = engine.mainMixerNode.outputFormat(forBus: 0)
+        guard format.sampleRate > 0, format.channelCount > 0 else { return }
+        if keepAliveNode == nil {
+            let node = AVAudioPlayerNode()
+            engine.attach(node)
+            engine.connect(node, to: engine.mainMixerNode, format: format)
+            keepAliveNode = node
+        }
+        guard let node = keepAliveNode else { return }
+        if !engine.isRunning { try? engine.start() }
+        let frames = AVAudioFrameCount(format.sampleRate)
+        guard let silence = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return }
+        silence.frameLength = frames
+        for channel in 0..<Int(format.channelCount) {
+            if let data = silence.floatChannelData?[channel] {
+                for i in 0..<Int(frames) { data[i] = 0 }
+            }
+        }
+        node.stop()
+        node.scheduleBuffer(silence, at: nil, options: .loops, completionHandler: nil)
+        node.play()
+    }
+    #endif
+
     func setupAudio() {
 #if canImport(AVFoundation)
     #if os(iOS) || os(tvOS) || os(visionOS)

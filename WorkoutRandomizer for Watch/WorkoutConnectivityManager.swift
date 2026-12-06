@@ -242,6 +242,12 @@ extension WorkoutConnectivityManager: WCSessionDelegate {
             }
             isReadyToStart = false
             isAwaitingSessionStart = false
+            // A stop (nothing completed came with it) may reach a Watch that wasn't reachable for
+            // the live message. End its workout too; otherwise the screen says "No Active Workout"
+            // while the HealthKit session keeps running.
+            if context["workoutCompleted"] == nil {
+                WorkoutSessionManager.shared.endWorkout()
+            }
             WorkoutSessionManager.shared.clearPreparedConfiguration()
         }
         // Empty/unknown contexts are ignored — they carry no information and
