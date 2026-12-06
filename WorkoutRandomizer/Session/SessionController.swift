@@ -193,11 +193,13 @@ final class SessionController {
         #endif
     }
 
-    /// Stop early: nothing is recorded. (The Stop dialog says so.)
+    /// Stop early. The time spent and the exercises actually completed go to History, provided at
+    /// least one exercise was finished; skipped ones and the ones never reached don't count.
     func stop() {
         guard stage == .running || isCountingDown else { stage = .finished; return }
         engine?.end(now: now)
         stage = .finished
+        recordStoppedSession()
         tearDownSession()
         #if os(iOS)
         watch.sendSessionStopped()
@@ -312,20 +314,10 @@ final class SessionController {
         let totals = engine.totals(now: now)
         let average = heartRateSamples.isEmpty ? 0 : heartRateSamples.reduce(0, +) / Double(heartRateSamples.count)
         #if os(iOS)
-        let calories = watch.activeCalories
         watch.sendSessionCompleted(count: totals.completedExercises.count, totalSeconds: totals.totalSeconds, label: plan.title)
-        #else
-        let calories = 0.0
         #endif
 
-        let entry = WorkoutHistoryEntry(
-            date: Date(), title: plan.title, kind: plan.kind,
-            workSeconds: totals.workSeconds, restSeconds: totals.restSeconds,
-            exercises: totals.completedExercises, skippedSteps: totals.skippedSteps,
-            averageHeartRate: average > 0 ? average : nil,
-            peakHeartRate: peakHeartRate > 0 ? peakHeartRate : nil,
-            activeCalories: calories > 0 ? calories : nil,
-            intention: plan.kind == .generated ? options.intention?.rawValue : nil)
+        let entry = historyEntry(totals: totals, stoppedEarly: false)
         let history = WorkoutHistoryStore.shared
         history.add(entry)
         let trends = RecapTrends(streakWeeks: history.streakWeeks, thisWeek: history.thisWeek,
@@ -333,6 +325,34 @@ final class SessionController {
 
         recap = Recap(totals: totals, averageHeartRate: average, peakHeartRate: peakHeartRate, trends: trends)
         tearDownSession()
+    }
+
+    /// The History row for this session. `totals` come from the engine's log, so a stopped session
+    /// reports the time actually spent and only the exercises that were completed.
+    private func historyEntry(totals: SessionTotals, stoppedEarly: Bool) -> WorkoutHistoryEntry {
+        let average = heartRateSamples.isEmpty ? 0 : heartRateSamples.reduce(0, +) / Double(heartRateSamples.count)
+        #if os(iOS)
+        let calories = watch.activeCalories
+        #else
+        let calories = 0.0
+        #endif
+        return WorkoutHistoryEntry(
+            date: Date(), title: plan.title, kind: plan.kind,
+            workSeconds: totals.workSeconds, restSeconds: totals.restSeconds,
+            exercises: totals.completedExercises, skippedSteps: totals.skippedSteps,
+            averageHeartRate: average > 0 ? average : nil,
+            peakHeartRate: peakHeartRate > 0 ? peakHeartRate : nil,
+            activeCalories: calories > 0 ? calories : nil,
+            intention: plan.kind == .generated ? options.intention?.rawValue : nil,
+            stoppedEarly: stoppedEarly ? true : nil)
+    }
+
+    private func recordStoppedSession() {
+        guard let engine else { return }
+        let totals = engine.totals(now: now)
+        // Stopping before finishing a single exercise (an accidental Start) isn't a workout.
+        guard !totals.completedExercises.isEmpty else { return }
+        WorkoutHistoryStore.shared.add(historyEntry(totals: totals, stoppedEarly: true))
     }
 
     private func tearDownSession() {

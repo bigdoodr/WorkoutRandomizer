@@ -329,7 +329,7 @@ struct SessionPlayerView: View {
                 }
                 Button("Keep Going", role: .cancel) { }
             } message: {
-                Text("Your progress won't be saved to the recap or history.")
+                Text("The time you've spent and the exercises you've completed will be saved to History.")
             }
             .animation(.spring(response: 0.45, dampingFraction: 0.58), value: controller.intentionBanner)
             #if os(macOS)

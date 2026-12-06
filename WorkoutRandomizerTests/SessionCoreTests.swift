@@ -432,6 +432,30 @@ struct SessionEngineTests {
         #expect(engine.totals(now: 25).totalSeconds == 25)
     }
 
+    @Test func aStoppedSessionReportsTimeSpentAndOnlyTheExercisesCompleted() {
+        // Work E0 (0-20), rest, E2 (30-50), rest (50-60), E4 (60-80), rest, E6.
+        let p = plan([20, 10, 20, 10, 20, 10, 20])
+        var late = SessionEngine(plan: p, now: 0)
+        late.end(now: 55)                       // 5 s into the second rest
+        let a = late.totals(now: 55)
+        #expect(a.completedExercises == ["E0", "E2"])
+        #expect(a.workSeconds == 40 && a.restSeconds == 15 && a.totalSeconds == 55)
+        #expect(a.skippedSteps == 0)            // a rest that was cut off isn't a skipped exercise
+
+        // Stopped 10 s into E2: E2 was started, not completed, so it isn't listed or counted done.
+        var mid = SessionEngine(plan: p, now: 0)
+        mid.end(now: 40)
+        let b = mid.totals(now: 40)
+        #expect(b.completedExercises == ["E0"])
+        #expect(b.workSeconds == 30 && b.skippedSteps == 1)
+
+        // Skipped exercises don't count as done either.
+        var skipper = SessionEngine(plan: p, now: 0)
+        _ = skipper.skip(now: 5)                // E0 skipped
+        skipper.end(now: 30)
+        #expect(skipper.totals(now: 30).completedExercises.isEmpty)
+    }
+
     @Test func progressRunsFromZeroToOne() {
         var engine = SessionEngine(plan: plan([20, 20]), now: 0)
         #expect(engine.overallProgress(at: 0) == 0)
@@ -561,6 +585,20 @@ struct HistoryTests {
         let current = entry(daysAgo: 0, from: now, title: "Core", seconds: 600, exercises: ["A", "B"], hr: 131)
         let c = try #require(WorkoutHistory.comparison(for: current, in: [old, unrelated, current]))
         #expect(c.durationDelta == 100 && c.exerciseDelta == 1 && c.averageHeartRateDelta == 11)
+    }
+
+    @Test func stoppedEarlyRoundTripsAndOlderEntriesStillLoad() throws {
+        var stopped = entry(daysAgo: 0, from: now)
+        stopped.stoppedEarly = true
+        let finished = entry(daysAgo: 1, from: now)
+        #expect(finished.stoppedEarly == nil)
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathComponent("h.json")
+        try WorkoutHistory.save([stopped, finished], to: url)
+        let loaded = WorkoutHistory.load(from: url)
+        #expect(loaded.map(\.stoppedEarly) == [true, nil])
+        // A stopped session counts toward the week like any other.
+        #expect(WorkoutHistory.thisWeek(loaded, now: now, calendar: calendar).workouts == 2)
+        #expect(WorkoutHistory.weekStreak(loaded, now: now, calendar: calendar) == 1)
     }
 
     @Test func historyIsCappedAndRoundTripsThroughAFile() throws {

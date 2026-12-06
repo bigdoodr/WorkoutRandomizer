@@ -26,7 +26,7 @@ struct HistoryView: View {
                 }
                 .padding(.vertical, 6)
             } footer: {
-                Text("A streak counts the weeks in a row with at least one finished workout.")
+                Text("A streak counts the weeks in a row with at least one workout. One you stop early counts if you finished at least one exercise.")
             }
 
             if history.entries.isEmpty {
@@ -88,7 +88,8 @@ private struct HistoryRow: View {
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(entry.title).font(.body.weight(.medium)).lineLimit(1)
-                Text(entry.date.formatted(date: .abbreviated, time: .shortened))
+                Text(entry.date.formatted(date: .abbreviated, time: .shortened)
+                     + (entry.stoppedEarly == true ? " · Stopped early" : ""))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

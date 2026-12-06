@@ -1,8 +1,9 @@
 //  WorkoutHistoryStore.swift
 //  Bodyweight WorkoutRandomizer
 //
-//  On-device workout history (3.0). Every session that runs to the end — generated, saved or
-//  stretch — is recorded here; one that's stopped early isn't (the Stop dialog says so). The
+//  On-device workout history (3.0). Every session — generated, saved or stretch — is recorded
+//  here when it runs to the end, and when it's stopped early with at least one exercise
+//  completed (that row is marked "Stopped early" and holds only what was done). The
 //  arithmetic (streaks, this week, comparisons) is in Shared/Core/WorkoutHistory.swift.
 
 import Foundation

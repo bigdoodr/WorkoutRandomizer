@@ -23,6 +23,9 @@ nonisolated struct WorkoutHistoryEntry: Codable, Equatable, Identifiable, Sendab
     var activeCalories: Double? = nil
     /// The Intention's raw value, for generated workouts.
     var intention: String? = nil
+    /// True when the session was stopped before the end. Optional so history files written before
+    /// this existed still decode; nil means it ran to the end.
+    var stoppedEarly: Bool? = nil
 
     var totalSeconds: Int { workSeconds + restSeconds }
 }
