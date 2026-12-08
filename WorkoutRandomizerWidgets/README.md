@@ -1,17 +1,13 @@
 # WorkoutRandomizerWidgets (Live Activity)
 
-These files aren't in any target yet. A widget extension is a new target, and a target can't be
-added safely by hand-editing `project.pbxproj`, so it's done once in Xcode:
+The Lock Screen and Dynamic Island presentation of a running session. It's the
+`WorkoutRandomizerWidgetsExtension` target, embedded in the iPhone app (iOS only; the embed and
+the target dependency have an iOS platform filter so the Mac build still works).
 
-1. File ▸ New ▸ Target ▸ **Widget Extension**. Name: `WorkoutRandomizerWidgets`.
-   Check **Include Live Activity**; leave Configuration App Intent unchecked.
-   Embed in: **WorkoutRandomizer**. iOS deployment target 18.6 (same as the app).
-2. Xcode creates its own `WorkoutRandomizerWidgets` folder with template files. Delete the
-   template Swift files and keep this folder's two Swift files instead (the bundle and
-   `WorkoutLiveActivityWidget.swift`). Keep the generated `Info.plist` and asset catalog.
-3. Add the `Shared/LiveActivity` folder to the widget target's membership
-   (it holds `WorkoutActivityAttributes`, which the app target already compiles).
-4. The app's Info.plist needs `NSSupportsLiveActivities = YES` (already added in 3.0).
-
-Until the target exists the app builds and runs normally; `SessionLiveActivity` requests an
-activity, and with no extension to draw it nothing appears.
+- `WorkoutLiveActivityWidget.swift` draws the activity; `WorkoutRandomizerWidgetsBundle.swift` is the entry point.
+- `WorkoutActivityAttributes` lives in `Shared/LiveActivity` and is compiled by the app and by this
+  extension (set in the file's Target Membership).
+- The app's `Info.plist` has `NSSupportsLiveActivities = YES`, and `SessionLiveActivity` starts and
+  updates the activity.
+- The extension's version and build number must match the app's, or App Store validation complains.
+  Xcode Cloud overwrites the build number itself.

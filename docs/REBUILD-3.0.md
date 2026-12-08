@@ -16,7 +16,7 @@ Bugs found in the audit and fixed here:
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| With the iPhone locked, no cues played on the phone **or the Watch** | The phone's timer was suspended, there were no notifications, and Watch haptics came only from the phone's `feedback` messages | Notifications for each step change while the app is in the background; the Watch plays cues from its own engine; a Live Activity |
+| With the iPhone locked, no cues played on the phone **or the Watch** | The phone's timer was suspended, there were no notifications, and Watch haptics came only from the phone's `feedback` messages | The "audio" background mode keeps the app running while locked, so it plays its own cues on time; fallback notifications for when it can't; the Watch plays cues from its own engine; a Live Activity |
 | After unlocking, a burst of end and start sounds played, one pair per missed step | Catch-up advanced one step at a time, with cues for each | `SessionEngine.tick` reports one change, with `passed: n`; the player plays one cue |
 | Skipped exercises counted as completed | All players appended to "completed" on any step change | The engine logs each step as completed or skipped, with the seconds spent |
 | Pyramid could play a Left side with no Right, and played Right before Left on the way down | The half-pass pick overshot by one and was trimmed; `reversed()` flipped the pairs | `balancedUnits(exact:)` never splits a pair; the mirror reverses whole units |
@@ -84,10 +84,12 @@ Watch WorkoutConnectivityManager: the same SessionEngine from a SessionSync; pla
 
 ## New in 3.0 (approved enhancements)
 
-- **Lock-screen cues.** While the app is in the background, up to 40 notifications are scheduled, one for each step change and one for the finish, using the system sound. Coming back cancels them.
-  - The interruption level is Time Sensitive. That only takes effect if the Time Sensitive Notifications capability is added; without it, it falls back to Active.
+- **Lock-screen cues.** The app has the `audio` background mode. While a session runs, `FeedbackPlayer` loops silent audio on its own node (`beginKeepAlive` / `endKeepAlive`), so the app isn't suspended when the phone locks and the ticker, the tones and the Live Activity keep going on time. It restarts the loop after an audio interruption or a route change, and doesn't start it if Sound is off.
+  - **Fallback notifications.** Just before the app goes to the background, up to 40 notifications are scheduled, one for each step change and one for the finish, using the system sound. Each is set 1.5 s *after* its cue is due, and the running app cancels it as it handles that step, so none is shown while the app is alive. If the app was suspended after all (for example an interruption), they fire. A Pause, Resume or Skip from the Watch while backgrounded rebuilds them. Coming back cancels the rest.
+  - The interruption level is Time Sensitive, and the app has the Time Sensitive Notifications entitlement.
+  - **Catching up.** A tick that follows a gap of 1.5 s or more (the app was suspended) plays only the cue for the current step, and queued tones are dropped when the app becomes active.
   - Permission is asked for at the first Start.
-- **Live Activity and Dynamic Island.** `WorkoutActivityAttributes` lives in `Shared/LiveActivity`. The widget UI is in `WorkoutRandomizerWidgets/`; its target is still to be added (see that folder's README). Until then, nothing shows.
+- **Live Activity and Dynamic Island.** `WorkoutActivityAttributes` lives in `Shared/LiveActivity`. The widget UI is in `WorkoutRandomizerWidgets/` (target `WorkoutRandomizerWidgetsExtension`, iOS only, embedded in the iPhone app). The Lock Screen card wraps the title to two lines, shows Rest and Paused states, and labels a rest's number as "Next".
 - **Watch cues without the phone.** The Watch's engine fires `.start`, `.directionUp` and `.directionDown` at step changes, `.notification` at three seconds left, and `.success` at the end.
 - **Workout preview.** The Preview button next to Start, and Plan in the player's toolbar, which marks the current step NOW.
   - The plan is grouped by warm-up, each round or block, and cool-down.
@@ -97,7 +99,7 @@ Watch WorkoutConnectivityManager: the same SessionEngine from a SessionSync; pla
   - Sessions can be swiped to delete, or all cleared.
   - The recap has a Your Week card comparing this session with the last one like it.
   - History is stored in `Application Support/WorkoutHistory.json`, capped at 500 entries.
-  - Only sessions that run to the end are recorded.
+  - A session that runs to the end is recorded. So is one stopped early, provided at least one exercise was completed: it keeps the time actually spent and only the completed exercises, is marked "Stopped early", and counts toward the streak and this week's totals.
 - **Looping Up Next.** On regular width, the Up Next card plays a muted loop of the next move during the session (`LoopingVideoView`, with `AVPlayerLooper`), in place of the still.
 - **Labels.** Get Ready, Warm-Up/Cool-Down, Hold/Move (stretches), side and round/block appear as capsules above the name.
 
@@ -105,13 +107,16 @@ Watch WorkoutConnectivityManager: the same SessionEngine from a SessionSync; pla
 
 - On a rest, Up Next names the next *exercise*, not "Rest".
 - A Pyramid run with "Shuffle Order" on now fills exactly the ladder, instead of sometimes running one slot over.
-- A session started from the Watch begins with the 3-2-1 countdown. Stretches no longer use the lead-in Get Ready for this.
-- Stopping early records nothing in History; the Stop dialog says so.
+- Every session begins with the 3-2-1 countdown, whether it's started from the iPhone or the Watch. Stretches no longer use the lead-in Get Ready for this.
+- Stopping early records what was done (see History above); the Stop dialog says so. Stopping before finishing any exercise records nothing.
+- Editing a generated workout drops a stranded or doubled Rest (`WorkoutDraft.collapseRests()`, called by the editor after each move or delete).
+- A Rest reads "Rest · next: Exercise N of M" in the player, since it carries the next exercise's number.
+- A stop that reaches the Watch only through the application context now ends the Watch's HealthKit workout too.
 - If the phone is locked when the session ends, the Watch shows "Finishing…" until the phone app is opened. The finish notification prompts for that.
 
 ## Tests
 
-`WorkoutRandomizerTests/SessionCoreTests.swift` has 37 tests:
+`WorkoutRandomizerTests/SessionCoreTests.swift` has 40 tests:
 
 - the generator: every style, warm-up and cool-down, shuffled times, Perform All, the rest-name case and editing;
 - side pairing across 300 Pyramid seeds and 100 Blocks seeds;
@@ -122,6 +127,8 @@ Watch WorkoutConnectivityManager: the same SessionEngine from a SessionSync; pla
 
 These tests were run on Swift 6.1.2 (Linux) against the same source files (`swift test` in a package that symlinks `Shared/Core`). The 2.x clock, stretch-plan and numbering suites were removed from `WorkoutRandomizerTests.swift` because the new suite replaces them.
 
-## Not verified here
+## Verification
 
-The SwiftUI, AVFoundation, WatchConnectivity, ActivityKit and UserNotifications code has not been compiled. Build in Xcode and fix whatever it reports.
+Built and run in Xcode for iPhone, Apple Watch and Mac, and tested on a device with a paired Watch (TestFlight): generated workouts, stretches, locking the phone mid-rest, finishing and stopping early. The one path not seen on a device is the fallback notifications taking over when the app is suspended.
+
+Xcode Cloud numbers its own builds. It ignores the project's build number, and its next number is set in App Store Connect.
