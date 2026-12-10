@@ -65,6 +65,13 @@
           "additionalCategories": [
             "Cardio"
           ]
+        },
+        {
+          "name": "Push-Up to Row to Side Bend",
+          "videoPath": "/resources/Pushup2Row2SideBend.mp4",
+          "equipment": [
+            "None"
+          ]
         }
       ],
       "Expert/Advanced": [
@@ -208,6 +215,56 @@
         {
           "name": "Lateral Leaps and Tuck Jumps",
           "videoPath": "/resources/LateralLeapsAndTuckJumps.mp4",
+          "equipment": [
+            "None"
+          ],
+          "additionalCategories": [
+            "Cardio"
+          ]
+        },
+        {
+          "name": "Alternating Reverse Lunge to High Knee Pop",
+          "videoPath": "/resources/AltRevLunge2HighKneePop.mp4",
+          "equipment": [
+            "None"
+          ],
+          "additionalCategories": [
+            "Cardio"
+          ]
+        },
+        {
+          "name": "Alternating Lunge Slams to Center Pop",
+          "videoPath": "/resources/AltLungSlams2CenterPop.mp4",
+          "equipment": [
+            "None"
+          ],
+          "additionalCategories": [
+            "Cardio"
+          ]
+        },
+        {
+          "name": "Broad Jump to High Knees Back",
+          "videoPath": "/resources/BroadJump2HighKneesBack.mp4",
+          "equipment": [
+            "None"
+          ],
+          "additionalCategories": [
+            "Cardio"
+          ]
+        },
+        {
+          "name": "Lateral Leap to Hip Switch",
+          "videoPath": "/resources/LateralLeap2HipSwitch.mp4",
+          "equipment": [
+            "None"
+          ],
+          "additionalCategories": [
+            "Cardio"
+          ]
+        },
+        {
+          "name": "Sprinter Plyo Lunges",
+          "videoPath": "/resources/SprinterPlyoLunges.mp4",
           "equipment": [
             "None"
           ],
@@ -367,15 +424,6 @@
       ]
     },
     "Shoulders": {
-      "Beginner": [
-        {
-          "name": "Wall Pike Push-Ups",
-          "videoPath": null,
-          "equipment": [
-            "None"
-          ]
-        }
-      ],
       "Medium": [
         {
           "name": "Pike Push-Ups",
@@ -424,7 +472,7 @@
       "Medium": [
         {
           "name": "Close-Grip Push-Ups",
-          "videoPath": null,
+          "videoPath": "/resources/CloseGripPushup.mp4",
           "equipment": [
             "None"
           ]
@@ -533,16 +581,33 @@
           "equipment": [
             "None"
           ]
-        }
-      ],
-      "Hard": [
+        },
         {
           "name": "Bicycle Crunches",
-          "videoPath": "/resources/bicycleCrunchesAngle2.mp4",
+          "videoPath": "/resources/BicycleCrunchUprightLegFocusMedium.mp4",
           "equipment": [
             "None"
           ]
         },
+        {
+          "name": "90/90 Crunches",
+          "videoPath": "/resources/9090Crunches.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Bear Crawls",
+          "videoPath": "/resources/BearCrawls.mp4",
+          "equipment": [
+            "None"
+          ],
+          "additionalCategories": [
+            "Cardio"
+          ]
+        }
+      ],
+      "Hard": [
         {
           "name": "Jackknives - Level 2",
           "videoPath": "/resources/jackknivesLevel2.mp4",
@@ -591,6 +656,44 @@
         {
           "name": "Alpine Climbers",
           "videoPath": "/resources/AlpineClimbers.mp4",
+          "equipment": [
+            "None"
+          ],
+          "additionalCategories": [
+            "Cardio"
+          ]
+        },
+        {
+          "name": "Bicycle Crunches: Low, Core Focus",
+          "videoPath": "/resources/BicycleCrunchLowCoreFocusHard.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Triple Bicycle Crunches",
+          "videoPath": "/resources/BicycleCrunchTriple.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Rainbow Wipers",
+          "videoPath": "/resources/RainbowWipers.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Starfish Crunches",
+          "videoPath": "/resources/StarfishCrunch.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Mountain Mules",
+          "videoPath": "/resources/MountainMules.mp4",
           "equipment": [
             "None"
           ],
@@ -721,6 +824,14 @@
           "equipment": [
             "None"
           ]
+        },
+        {
+          "name": "Side Plank to Side Crunch",
+          "videoPath": "/resources/SidePlank2SideCrunch.mp4",
+          "equipment": [
+            "None"
+          ],
+          "singleSided": true
         }
       ]
     },
@@ -821,6 +932,27 @@
           "additionalCategories": [
             "Legs"
           ]
+        },
+        {
+          "name": "Fast Feet Punches",
+          "videoPath": "/resources/FastFeetPunches.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Twisting Pogos",
+          "videoPath": "/resources/TwistingPogos.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Punching Skaters: Punch Across",
+          "videoPath": "/resources/PunchingSkatersPunchAcross.mp4",
+          "equipment": [
+            "None"
+          ]
         }
       ],
       "Hard": [
@@ -841,6 +973,34 @@
         {
           "name": "Burpees - Level 2",
           "videoPath": "/resources/BurpeeLvl2-UpDownOutJumps.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Punching Skaters: Punch Up, Punch Down",
+          "videoPath": "/resources/PunchingSkatersAltPunchUpPunchDown.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Punching Skaters: 4 Corners",
+          "videoPath": "/resources/PunchingSkaters4Corners.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Butt Kick Jump and Push Out",
+          "videoPath": "/resources/ButtKickJumpAndPushOut.mp4",
+          "equipment": [
+            "None"
+          ]
+        },
+        {
+          "name": "Jumping Jacks to Alternating Lunge Slams",
+          "videoPath": "/resources/JumpJacks2AltLungeSlams.mp4",
           "equipment": [
             "None"
           ]
@@ -1529,7 +1689,7 @@
         },
         {
           "name": "Diagonal Hip Hinge to Tip Toe Reach",
-          "videoPath": "/resources/DiagHipHinge2TipToeReach.mp4",
+          "videoPath": "/resources/AltDiagHinge2TipToeReach.mp4",
           "equipment": [
             "None"
           ],
