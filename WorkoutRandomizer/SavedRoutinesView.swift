@@ -296,7 +296,7 @@ enum PreloadedRoutines {
         source: "Athlean-X",
         sourceURL: "https://youtu.be/0JeQlfQ5iCg?si=_xYp3xxabq-H0omR",
         exercises: [
-            SavedRoutineExercise(name: "Calf & Hamstring Wall Stretch", duration: 30, singleSided: true,  moveType: .hold),
+            SavedRoutineExercise(name: "Standing Calf Stretch",         duration: 30, singleSided: true,  moveType: .hold),
             SavedRoutineExercise(name: "Child's Pose",                  duration: 30, singleSided: false, moveType: .hold),
             SavedRoutineExercise(name: "Raised Forearms Child's Pose",   duration: 30, singleSided: false, moveType: .hold),
             SavedRoutineExercise(name: "Modified Pigeon Pose",          duration: 30, singleSided: true,  moveType: .hold),

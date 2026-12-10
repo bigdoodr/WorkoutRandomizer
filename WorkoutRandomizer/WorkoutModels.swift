@@ -149,7 +149,9 @@ final class FavoritesStore {
     private init() {
         if let data = UserDefaults.standard.data(forKey: Self.storageKey),
            let decoded = try? JSONDecoder().decode(Set<String>.self, from: data) {
-            names = decoded
+            // Carry favorites over from exercise names that were retired from the catalog.
+            names = Set(decoded.map(RenamedExercises.canonical))
+            if names != decoded { persist() }
         }
     }
 

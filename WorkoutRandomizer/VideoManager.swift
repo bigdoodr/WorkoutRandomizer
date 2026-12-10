@@ -28,12 +28,13 @@ final class VideoManager: ObservableObject {
     // Resolve a relative path for a given key (exercise name/ID)
     @MainActor
     func path(for key: String) -> String? {
-        if let direct = videoPaths[key] { return direct }
+        if let direct = videoPaths[key] ?? videoPaths[RenamedExercises.canonical(key)] { return direct }
         // Generated routines split a single-sided exercise into "<Name> (Left)" and
         // "<Name> (Right)" steps; a saved copy only has those names, but both sides share the
         // base exercise's demo video.
         for suffix in [" (Left)", " (Right)"] where key.hasSuffix(suffix) {
-            return videoPaths[String(key.dropLast(suffix.count))]
+            let base = String(key.dropLast(suffix.count))
+            return videoPaths[base] ?? videoPaths[RenamedExercises.canonical(base)]
         }
         return nil
     }

@@ -339,6 +339,25 @@ struct ActivityTypeTests {
         #expect(videos.path(for: "Definitely Not An Exercise (Left)") == nil)
     }
 
+    @Test func retiredExerciseNamesResolveToCatalogEntries() {
+        let catalogNames = Set(ExerciseCatalog.shared.videoPaths.keys)
+        for (old, current) in RenamedExercises.currentName {
+            #expect(catalogNames.contains(current), "\(old) maps to \(current), which isn't in the catalog")
+            #expect(VideoManager.shared.path(for: old) != nil)
+            #expect(VideoManager.shared.path(for: "\(old) (Left)") != nil)
+        }
+        #expect(RenamedExercises.canonical("Push-Ups") == "Push-Ups")
+    }
+
+    @Test func preloadedRoutinesNameOnlyCatalogExercises() {
+        let catalogNames = Set(ExerciseCatalog.shared.videoPaths.keys)
+        for routine in PreloadedRoutines.all {
+            for exercise in routine.exercises {
+                #expect(catalogNames.contains(exercise.name), "\(routine.name) uses \(exercise.name)")
+            }
+        }
+    }
+
     @Test func preloadedRoutinesAreRecordedAsDescribed() {
         #expect(PreloadedRoutines.morningStretches.resolvedActivityType(intention: .hiit) == .flexibility)
         #expect(PreloadedRoutines.bedtimeStretches.resolvedActivityType(intention: .hiit) == .flexibility)

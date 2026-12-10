@@ -268,7 +268,8 @@ struct BuildYourOwnRoutineView: View {
 
     /// The difficulty level the exercise is cataloged under, checked against both the bundled
     /// catalog and the user's own "My Exercises", or nil for an unrecognized name.
-    private func difficulty(for exerciseName: String) -> String? {
+    private func difficulty(for name: String) -> String? {
+        let exerciseName = RenamedExercises.canonical(name)
         if let custom = customExerciseStore.exercises.first(where: { $0.name == exerciseName }) {
             return custom.difficulty
         }
