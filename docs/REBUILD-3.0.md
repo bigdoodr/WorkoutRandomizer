@@ -132,3 +132,11 @@ These tests were run on Swift 6.1.2 (Linux) against the same source files (`swif
 Built and run in Xcode for iPhone, Apple Watch and Mac, and tested on a device with a paired Watch (TestFlight): generated workouts, stretches, locking the phone mid-rest, finishing and stopping early. The one path not seen on a device is the fallback notifications taking over when the app is suspended.
 
 Xcode Cloud numbers its own builds. It ignores the project's build number, and its next number is set in App Store Connect.
+
+## Exercise catalog
+
+The catalog's source of truth is `exercises.json` in the website repo (bigdoodr/bigdoodr.github.io), served at `https://bigdoodr.github.io/exercises.json`. The app downloads it at launch. `WorkoutRandomizer/exercises.json` is the bundled fallback: the app can't start without it when offline, and it supplies per-exercise flags that a downloaded copy lacks.
+
+Don't edit the bundled copy by hand. `ci_scripts/ci_post_clone.sh` replaces it with the site's copy at the start of every Xcode Cloud build, and keeps the repo copy if the download or its check fails. For a local Xcode build, refresh it with `ci_scripts/ci_post_clone.sh` first.
+
+Videos are looked up by exercise name, so renaming or removing an exercise on the site takes its video away from routines that use the old name, in every installed version.
