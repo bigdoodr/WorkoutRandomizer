@@ -203,6 +203,10 @@ struct WorkoutWatchView: View {
     // quiet for more than 1.5 s, so it doesn't fight the incoming updates.
     private func refreshLocalTicker() {
         localTicker?.invalidate()
+        #if DEBUG
+        // Screenshot mode: the countdown holds still.
+        if WatchScreenshotMode.isActive { localTicker = nil; return }
+        #endif
         guard let state = workoutState, state.isPlaying, !state.isPaused else {
             localTicker = nil
             return
