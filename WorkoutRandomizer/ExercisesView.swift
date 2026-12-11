@@ -58,7 +58,12 @@ struct ExercisesView: View {
     // We will receive the same nested dictionary used in WorkoutGeneratorView
     let exercisesByArea: [String: [String: [Exercise]]]
 
+    #if DEBUG
+    // Screenshot mode opens the library filtered to Cardio, where the newer moves show.
+    @State private var selectedArea: String = ScreenshotMode.scene == "exercises" ? "Cardio" : "All"
+    #else
     @State private var selectedArea: String = "All"
+    #endif
     @State private var selectedDifficulty: String = "All"
     @StateObject private var videoManager = VideoManager.shared
 

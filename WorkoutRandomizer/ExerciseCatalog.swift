@@ -127,7 +127,13 @@ final class ExerciseCatalog {
         // Load the best available data synchronously so the UI is never empty:
         // 1. Try disk cache (may be newer than bundle)
         // 2. Fall back to bundled exercises.json
-        if let cached = Self.loadFromDiskCache() {
+        #if DEBUG
+        // Screenshot mode never uses a downloaded or cached copy, so a capture is repeatable.
+        let pinnedToBundle = ScreenshotMode.isActive
+        #else
+        let pinnedToBundle = false
+        #endif
+        if !pinnedToBundle, let cached = Self.loadFromDiskCache() {
             data = Self.backfillMetadata(cached)
         } else {
             data = Self.loadBundled()
@@ -136,6 +142,9 @@ final class ExerciseCatalog {
 
     /// Fetch the latest catalog from the remote server. Call this on app launch.
     func refresh() async {
+        #if DEBUG
+        if ScreenshotMode.isActive { return }
+        #endif
         isLoading = true
         lastError = nil
 

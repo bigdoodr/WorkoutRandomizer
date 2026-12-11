@@ -73,6 +73,10 @@ enum FeedbackEvent {
 @main
 struct WorkoutGeneratorApp: App {
     init() {
+#if DEBUG
+        // -screenshotMode: seeded data, no prompts, fixed workouts (see Screenshot/ScreenshotMode.swift).
+        ScreenshotMode.prepare()
+#endif
 #if canImport(AVFoundation)
     #if os(iOS) || os(tvOS) || os(visionOS)
         Task.detached {

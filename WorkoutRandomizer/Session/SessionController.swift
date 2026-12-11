@@ -108,6 +108,9 @@ final class SessionController {
     /// The player appeared: get audio ready, tell the Watch a session is about to start (its Ready
     /// screen comes up), and show the first exercise's video paused.
     func appear() {
+        #if DEBUG
+        if ScreenshotMode.isActive { screenshotAppear(); return }
+        #endif
         feedback.setupAudio()
         loadVideo(autoplay: false)
         #if canImport(HealthKit)
@@ -342,6 +345,10 @@ final class SessionController {
                                  comparison: WorkoutHistory.comparison(for: entry, in: history.entries))
 
         recap = Recap(totals: totals, averageHeartRate: average, peakHeartRate: peakHeartRate, trends: trends)
+        #if DEBUG
+        // The recap opens a moment after this; wait for it before saying the scene is ready.
+        if ScreenshotMode.isActive { ScreenshotMode.shared.markReady(after: 1.8) }
+        #endif
         tearDownSession()
     }
 
@@ -385,6 +392,49 @@ final class SessionController {
         player?.pause()
         refresh()
     }
+
+    #if DEBUG
+    // MARK: - Screenshot mode
+
+    /// Starts the session at a fixed moment with no ticker, so the screen holds still.
+    private func screenshotAppear() {
+        ScreenshotMode.applyLiveMetrics()
+        switch ScreenshotMode.scene {
+        case "recap":
+            // Run the whole plan in one catch-up so the totals are the plan's own, then finish.
+            heartRateSamples = [128, 138, 142, 151, 147, 139]
+            peakHeartRate = 168
+            engine = SessionEngine(plan: plan, now: now - Double(plan.totalSeconds) + 0.3)
+            lastTickAt = now
+            stage = .running
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 700_000_000)
+                tick()
+            }
+        case "rest":
+            screenshotHold(step: 3, elapsed: 5)
+            ScreenshotMode.shared.markReady(after: 1.8)
+        default:
+            // "player", and "liveActivity", which also starts the activity for the Lock Screen.
+            screenshotHold(step: 2, elapsed: 12)
+            if ScreenshotMode.scene == "liveActivity" {
+                liveActivity.start(title: plan.title, symbol: options.symbol, presentation: presentation,
+                                   stepEnd: engine?.currentStepEndDate(now: now))
+            }
+        }
+    }
+
+    private func screenshotHold(step: Int, elapsed: Double) {
+        let t = now
+        let anchor = PlanClock.anchor(planID: plan.id, slotIndex: step, secondsIntoSlot: elapsed,
+                                      isRunning: true, now: t, source: .phone)
+        engine = SessionEngine(plan: plan, anchor: anchor, now: t)
+        lastTickAt = t
+        stage = .running
+        refresh()
+        loadVideo(autoplay: false)
+    }
+    #endif
 
     // MARK: - Heart rate and the intention banner
 
@@ -464,6 +514,10 @@ final class SessionController {
                     player?.play()
                 }
                 self.player = player
+                #if DEBUG
+                // Screenshot mode: show a real frame about a second in, paused, and say so.
+                if ScreenshotMode.isActive { ScreenshotMode.shared.settle(player: player, item: item) }
+                #endif
                 if autoplay && !self.isPaused { player.play() }
             }
         }
