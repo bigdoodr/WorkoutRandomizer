@@ -1004,7 +1004,9 @@ struct WorkoutGeneratorView: View {
             }
         }
         return queue.items.map { item in
-            byName[item.name] ?? Exercise(name: item.name, videoPath: nil, equipment: ["None"])
+            byName[item.name]
+                ?? byName[RenamedExercises.canonical(item.name)]
+                ?? Exercise(name: item.name, videoPath: nil, equipment: ["None"])
         }
     }
 
