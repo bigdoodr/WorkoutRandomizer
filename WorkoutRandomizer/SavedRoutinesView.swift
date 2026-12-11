@@ -219,7 +219,7 @@ final class SavedRoutineStore {
     private(set) var routines: [SavedWorkoutRoutine] = []
 
     private init() {
-        if let data = UserDefaults.standard.data(forKey: Self.storageKey),
+        if let data = UserDefaults.appData.data(forKey: Self.storageKey),
            let decoded = try? JSONDecoder().decode([SavedWorkoutRoutine].self, from: data) {
             routines = decoded
         }
@@ -262,7 +262,7 @@ final class SavedRoutineStore {
 
     private func persist() {
         if let data = try? JSONEncoder().encode(routines) {
-            UserDefaults.standard.set(data, forKey: Self.storageKey)
+            UserDefaults.appData.set(data, forKey: Self.storageKey)
         }
     }
 }

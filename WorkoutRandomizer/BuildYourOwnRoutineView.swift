@@ -23,7 +23,7 @@ final class RoutineBuilderQueue {
     }
 
     private init() {
-        if let data = UserDefaults.standard.data(forKey: Self.storageKey),
+        if let data = UserDefaults.appData.data(forKey: Self.storageKey),
            let decoded = try? JSONDecoder().decode([SavedRoutineExercise].self, from: data) {
             items = decoded
         }
@@ -48,7 +48,7 @@ final class RoutineBuilderQueue {
 
     private func persist() {
         if let data = try? JSONEncoder().encode(items) {
-            UserDefaults.standard.set(data, forKey: Self.storageKey)
+            UserDefaults.appData.set(data, forKey: Self.storageKey)
         }
     }
 }

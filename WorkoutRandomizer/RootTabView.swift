@@ -13,7 +13,7 @@
 import SwiftUI
 
 struct RootTabView: View {
-    @State private var selection: AppTab = .generator
+    @State private var selection: AppTab = RootTabView.firstTab
     // Regular width means an iPad-sized layout, or the inner display of a dual-screen iPhone —
     // both want the sidebar. iPhone's outer display and a folded dual-screen iPhone are compact
     // and keep the familiar bottom tab bar.
@@ -29,6 +29,14 @@ struct RootTabView: View {
 
     enum AppTab: Hashable {
         case generator, timer, exercises, saved, settings
+    }
+
+    /// The tab shown at launch: always the generator, except in a DEBUG screenshot run.
+    private static var firstTab: AppTab {
+        #if DEBUG
+        if ScreenshotMode.isActive, let tab = ScreenshotMode.initialTab { return tab }
+        #endif
+        return .generator
     }
 
     var body: some View {
@@ -90,6 +98,15 @@ struct RootTabView: View {
         .sheet(isPresented: $showingBuilder) {
             BuildYourOwnRoutineView()
         }
+        #if DEBUG
+        .screenshotModeChrome()
+        .onAppear {
+            // Scenes that are just a tab need nothing else; the rest mark themselves ready.
+            if ["timer", "exercises", "saved", "history"].contains(ScreenshotMode.scene ?? "") {
+                ScreenshotMode.shared.markReady(after: 2.0)
+            }
+        }
+        #endif
     }
 }
 
@@ -110,7 +127,11 @@ private struct GenerateHubView: View {
     /// Opens the Build Your Own sheet (the My List source's "Edit List").
     var onEditList: () -> Void = {}
 
+    #if DEBUG
+    @State private var segment: Segment = ScreenshotMode.scene == "stretch" ? .stretch : .workout
+    #else
     @State private var segment: Segment = .workout
+    #endif
 
     var body: some View {
         VStack(spacing: 0) {

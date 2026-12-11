@@ -379,6 +379,15 @@ struct StretchRoutineView: View {
             if selectedCategories.isEmpty, let first = stretchCategories.first {
                 selectedCategories = [first]
             }
+            #if DEBUG
+            // Screenshot mode: a fixed stretch routine, not a shuffled one.
+            if ScreenshotMode.isActive && ScreenshotMode.scene == "stretch" {
+                holdDuration = 20
+                bothSidesMode = true
+                generatedStretches = ScreenshotMode.stretches()
+                ScreenshotMode.shared.markReady(after: 2.0)
+            }
+            #endif
         }
     }
 
