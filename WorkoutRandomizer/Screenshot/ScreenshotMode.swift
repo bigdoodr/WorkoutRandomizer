@@ -26,6 +26,11 @@ import Observation
 #if canImport(UIKit)
 import UIKit
 #endif
+#if os(macOS)
+import AppKit
+import Network
+import ScreenCaptureKit
+#endif
 
 @MainActor
 @Observable
@@ -65,6 +70,11 @@ final class ScreenshotMode {
     /// `WorkoutHistoryStore.shared` reads this in place of Application Support.
     static var historyURL: URL { directory.appendingPathComponent("WorkoutHistory.json") }
 
+    /// Unbuffered, so progress shows up when the output is redirected to a file.
+    nonisolated static func log(_ message: String) {
+        FileHandle.standardError.write(Data((message + "\n").utf8))
+    }
+
     // MARK: Readiness
 
     /// Every video a scene might show is on disk.
@@ -78,9 +88,11 @@ final class ScreenshotMode {
 
     /// Marks the scene ready after `delay` seconds, so views that load a still or two have time to.
     func markReady(after delay: Double = 1.0) {
+        ScreenshotMode.log("[screenshot] markReady(after: \(delay))")
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
             sceneReady = true
+            ScreenshotMode.log("[screenshot] scene ready")
         }
     }
 
@@ -235,6 +247,7 @@ final class ScreenshotMode {
         }
         #endif
         videosCached = true
+        ScreenshotMode.log("[screenshot] videos cached; missing: \(missingVideos.count)")
     }
 
     /// Gives a loaded clip a real frame: wait until it's ready, show about a second in, and pause.
@@ -252,6 +265,79 @@ final class ScreenshotMode {
             sceneReady = true
         }
     }
+
+    // MARK: Mac window
+
+    #if os(macOS)
+    /// The App Store's Mac size is 2880 x 1800, which is a 1440 x 900 pt window at 2x.
+    static func sizeMacWindow() {
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 500_000_000)
+            guard let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) else { return }
+            window.setFrame(NSRect(x: 60, y: 40, width: 1440, height: 900), display: true)
+            NSApp.activate(ignoringOtherApps: true)
+        }
+    }
+
+    /// The loopback port the capture script is listening on (`-screenshotPort <n>`).
+    private static let capturePort: UInt16? = {
+        let args = CommandLine.arguments
+        guard let index = args.firstIndex(of: "-screenshotPort"), args.indices.contains(index + 1) else { return nil }
+        return UInt16(args[index + 1])
+    }()
+
+    /// Captures the window (with any sheet on it) with ScreenCaptureKit and sends the PNG to the
+    /// script over loopback. (A sandboxed app can't write where the script can read, but it can
+    /// connect out.) On failure it sends a line starting "ERR" instead.
+    static func captureMacWindow() {
+        ScreenshotMode.log("[screenshot] capturing the window")
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 800_000_000)
+            do {
+                guard let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) else {
+                    throw CaptureError.noWindow
+                }
+                let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
+                let ids = Set(([window] + window.sheets).map { CGWindowID($0.windowNumber) })
+                let windows = content.windows.filter { ids.contains($0.windowID) }
+                guard let display = content.displays.first(where: { $0.frame.intersects(window.frame) }) ?? content.displays.first,
+                      !windows.isEmpty else { throw CaptureError.noWindow }
+                let filter = SCContentFilter(display: display, including: windows)
+                let configuration = SCStreamConfiguration()
+                let scale = Int(window.backingScaleFactor)
+                configuration.width = Int(window.frame.width) * scale
+                configuration.height = Int(window.frame.height) * scale
+                // The window's frame in the display's own coordinates (origin at its top left).
+                configuration.sourceRect = CGRect(x: window.frame.minX - display.frame.minX,
+                                                  y: display.frame.maxY - window.frame.maxY,
+                                                  width: window.frame.width, height: window.frame.height)
+                configuration.showsCursor = false
+                configuration.capturesAudio = false
+                let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: configuration)
+                guard let data = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else {
+                    throw CaptureError.encoding
+                }
+                ScreenshotMode.log("[screenshot] captured \(image.width)x\(image.height)")
+                send(data)
+            } catch {
+                ScreenshotMode.log("[screenshot] capture failed: \(error)")
+                send(Data("ERR \(error.localizedDescription)\n".utf8))
+            }
+        }
+    }
+
+    private enum CaptureError: LocalizedError {
+        case noWindow, encoding
+        var errorDescription: String? { self == .noWindow ? "no window to capture" : "could not encode the image" }
+    }
+
+    private static func send(_ data: Data) {
+        guard let port = capturePort, let endpoint = NWEndpoint.Port(rawValue: port) else { return }
+        let connection = NWConnection(host: "127.0.0.1", port: endpoint, using: .tcp)
+        connection.start(queue: .main)
+        connection.send(content: data, completion: .contentProcessed { _ in connection.cancel() })
+    }
+    #endif
 
     // MARK: Live stats
 
@@ -281,7 +367,11 @@ final class ScreenshotMode {
         defaults.set(true, forKey: "addCoolDown")
 
         // Favourites.
-        let favourites: Set<String> = ["Squat Jumps", "Push-Ups", "Mountain Climbers", "Child's Pose", "Cat-Cow Stretch"]
+        let favourites: Set<String> = [
+            "Punching Skaters: Punch Across", "Punching Skaters: Punch Up, Punch Down", "Punching Skaters: 4 Corners",
+            "Fast Feet Punches", "Squat Jumps", "Push-Ups",
+            "Mountain Climbers", "Child's Pose", "Cat-Cow Stretch",
+        ]
         if let data = try? encoder.encode(favourites) { defaults.set(data, forKey: "favoriteExerciseNames_v1") }
 
         // Two of the user's own routines, in a folder.
@@ -329,8 +419,16 @@ final class ScreenshotMode {
             return calendar.date(bySettingHour: hour, minute: 15, second: 0, of: base) ?? base
         }
         // This week's sessions are placed before now whatever day it is.
-        let recent = min(now.addingTimeInterval(-2 * 3_600), now)
-        let earlier = max(weekStart.addingTimeInterval(3_600), now.addingTimeInterval(-26 * 3_600))
+        // Sensible times of day where the clock allows: this morning or midday, and the day before.
+        let hour = calendar.component(.hour, from: now)
+        let recent: Date = {
+            let morning = calendar.date(bySettingHour: hour >= 14 ? 12 : 7, minute: 30, second: 0, of: now) ?? now
+            return (hour >= 9 && morning < now.addingTimeInterval(-1_800)) ? morning : now.addingTimeInterval(-2 * 3_600)
+        }()
+        let earlier: Date = {
+            let before = calendar.date(byAdding: .day, value: -1, to: recent) ?? recent.addingTimeInterval(-86_400)
+            return before >= weekStart ? before : max(weekStart.addingTimeInterval(1_800), recent.addingTimeInterval(-10_800))
+        }()
 
         func entry(_ date: Date, _ title: String, _ kind: SessionKind, work: Int, rest: Int, _ exercises: [String],
                    hr: Double? = nil, stopped: Bool = false) -> WorkoutHistoryEntry {
@@ -342,7 +440,7 @@ final class ScreenshotMode {
         let stretch = ["Cat-Cow Stretch", "World's Greatest Stretch", "Thread the Needle", "Seated Forward Fold"]
         return [
             entry(recent, fullTitle, .generated, work: 600, rest: 180, cardio + ["Arm Circles", "Leg Swings"], hr: 141),
-            entry(min(earlier, recent.addingTimeInterval(-3_600)), "Morning Stretches", .stretch, work: 480, rest: 60, stretch, hr: 96),
+            entry(earlier, "Morning Stretches", .stretch, work: 480, rest: 60, stretch, hr: 96),
             entry(day(1, 5, hour: 18), fullTitle, .generated, work: 540, rest: 170, cardio, hr: 138),
             entry(day(1, 3, hour: 7), "5 Stretches Every Morning", .stretch, work: 300, rest: 30, Array(stretch.prefix(3)), hr: 92),
             entry(day(1, 2, hour: 17), "10 Minute Ab Workout", .routine, work: 240, rest: 90, ["Crescent Tucks", "Swipers", "Side Cycles"], hr: 129, stopped: true),
@@ -351,6 +449,21 @@ final class ScreenshotMode {
             entry(day(2, 3, hour: 8), "Morning Stretches", .stretch, work: 420, rest: 60, stretch, hr: 94),
             entry(day(2, 1, hour: 18), "Cardio & Legs Workout", .generated, work: 720, rest: 200, cardio, hr: 146),
         ]
+    }
+}
+
+// MARK: - Opening History directly
+
+/// The Saved tab's stack, opened onto History for the `history` scene (so no tap is needed, on
+/// iOS or the Mac).
+struct ScreenshotSavedStack<Root: View>: View {
+    @State private var path: [String] = ScreenshotMode.scene == "history" ? ["history"] : []
+    @ViewBuilder let root: () -> Root
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            root().navigationDestination(for: String.self) { _ in HistoryView() }
+        }
     }
 }
 
@@ -382,6 +495,13 @@ extension View {
         self
             .transaction { if ScreenshotMode.isActive { $0.animation = nil } }
             .overlay(alignment: .topLeading) { if ScreenshotMode.isActive { ScreenshotReadyMarker() } }
+            #if os(macOS)
+            .onAppear { ScreenshotMode.log("[screenshot] root appeared, active=\(ScreenshotMode.isActive) scene=\(ScreenshotMode.scene ?? "nil")"); if ScreenshotMode.isActive { ScreenshotMode.sizeMacWindow() } }
+            .onChange(of: ScreenshotMode.shared.isReady) { _, ready in
+                if ready && ScreenshotMode.isActive { ScreenshotMode.captureMacWindow() }
+            }
+            #endif
     }
 }
+
 #endif

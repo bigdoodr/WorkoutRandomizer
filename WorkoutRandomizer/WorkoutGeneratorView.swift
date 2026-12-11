@@ -728,6 +728,13 @@ struct WorkoutGeneratorView: View {
                     }
                     .padding()
                 }
+                #if DEBUG && os(macOS)
+                // Screenshot mode on the Mac has no UI test to scroll for it.
+                .onChange(of: scrollToGeneratedToken) { _, token in
+                    guard ScreenshotMode.isActive else { return }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { proxy.scrollTo(token, anchor: .top) }
+                }
+                #endif
             }
         }
         // Compact width keeps the familiar sheet. Regular width (the inner display of a

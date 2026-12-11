@@ -68,10 +68,15 @@ struct RootTabView: View {
             }
 
             Tab("Saved", systemImage: "folder.fill", value: AppTab.saved) {
+                #if DEBUG
+                ScreenshotSavedStack { SavedRoutinesView() }
+                    .applyingQueueBarFallback(queue: queue, showingBuilder: $showingBuilder)
+                #else
                 NavigationStack {
                     SavedRoutinesView()
                 }
                 .applyingQueueBarFallback(queue: queue, showingBuilder: $showingBuilder)
+                #endif
             }
 
             Tab("Settings", systemImage: "gearshape", value: AppTab.settings) {
