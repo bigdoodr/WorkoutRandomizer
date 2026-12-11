@@ -108,6 +108,34 @@ PY
   done
 done
 
+# ---- Apple Watch ------------------------------------------------------------------------------
+# The Watch app has its own screenshot mode (WatchScreenshotMode.swift): fixed state, set directly,
+# so nothing depends on a paired iPhone simulator. Its clock can't be overridden, so it shows the
+# simulator's real time.
+WATCH_TAG="watch49"; WATCH_NAME="Apple Watch Ultra 4 (49mm)"; WATCH_RUNTIME="27.2"
+WATCH_BUNDLE="rocks.scruggsfam.productions.WorkoutRandomizer.watchkitapp"
+if [[ -z "${ONLY:-}" || ",${ONLY}," == *",${WATCH_TAG},"* ]]; then
+  if W_UDID=$(udid_for "$WATCH_NAME" "$WATCH_RUNTIME"); then
+    echo "▶︎ $WATCH_TAG ($WATCH_NAME, watchOS $WATCH_RUNTIME)"
+    WATCH_DD="$WORK_DIR/watch-build"
+    xcodebuild build "${PROJECT_ARGS[@]}" -scheme "WorkoutRandomizer for Watch" \
+      -destination "platform=watchOS Simulator,id=$W_UDID" -derivedDataPath "$WATCH_DD" -quiet
+    W_APP=$(ls -d "$WATCH_DD"/Build/Products/Debug-watchsimulator/*.app | head -1)
+    xcrun simctl boot "$W_UDID" 2>/dev/null || true
+    sleep 8
+    xcrun simctl install "$W_UDID" "$W_APP"
+    for entry in "01 workout watchWorkout" "02 rest watchRest" "03 done watchDone"; do
+      read -r NUM NAME SCENE <<<"$entry"
+      xcrun simctl launch --terminate-running-process "$W_UDID" "$WATCH_BUNDLE" -screenshotMode -screenshotScene "$SCENE" >/dev/null
+      sleep 7
+      OUT="$OUT_DIR/${WATCH_TAG}_en_${NUM}_${NAME}.png"
+      xcrun simctl io "$W_UDID" screenshot "$OUT" >/dev/null 2>&1 && echo "  saved $(basename "$OUT")"
+    done
+  else
+    echo "✗ no simulator named '$WATCH_NAME' on watchOS $WATCH_RUNTIME"
+  fi
+fi
+
 echo
 echo "Files in $OUT_DIR:"
 for f in "$OUT_DIR"/*.png; do [[ -e "$f" ]] && printf "  %-48s %s\n" "$(basename "$f")" "$(pixel_size "$f")"; done
