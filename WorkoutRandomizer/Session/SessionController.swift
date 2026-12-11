@@ -416,10 +416,15 @@ final class SessionController {
             ScreenshotMode.shared.markReady(after: 1.8)
         default:
             // "player", and "liveActivity", which also starts the activity for the Lock Screen.
-            screenshotHold(step: 2, elapsed: 12)
-            if ScreenshotMode.scene == "liveActivity" {
-                liveActivity.start(title: plan.title, symbol: options.symbol, presentation: presentation,
-                                   stepEnd: engine?.currentStepEndDate(now: now))
+            let isLiveActivity = ScreenshotMode.scene == "liveActivity"
+            // The Live Activity scene has to outlast locking the phone, so it starts early in the step.
+            screenshotHold(step: 2, elapsed: isLiveActivity ? 4 : 12)
+            if isLiveActivity {
+                Task { @MainActor in
+                    await SessionLiveActivity.endAllForScreenshots()
+                    liveActivity.start(title: plan.title, symbol: options.symbol, presentation: presentation,
+                                       stepEnd: engine?.currentStepEndDate(now: now))
+                }
             }
         }
     }

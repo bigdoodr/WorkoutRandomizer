@@ -16,6 +16,17 @@ final class SessionLiveActivity {
     private var activity: Activity<WorkoutActivityAttributes>?
     #endif
 
+    #if DEBUG
+    /// Screenshot mode: ends any activity left over from an earlier launch, so only one shows.
+    static func endAllForScreenshots() async {
+        #if os(iOS) && canImport(ActivityKit)
+        for activity in Activity<WorkoutActivityAttributes>.activities {
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+        #endif
+    }
+    #endif
+
     func start(title: String, symbol: String, presentation: SessionPresentation, stepEnd: TimeInterval?) {
         #if os(iOS) && canImport(ActivityKit)
         guard ActivityAuthorizationInfo().areActivitiesEnabled, activity == nil else { return }
