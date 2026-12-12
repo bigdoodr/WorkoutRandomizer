@@ -113,6 +113,10 @@ struct SessionPreviewView: View {
                 }
             }
         }
+        #if os(macOS)
+        // A sheet on the Mac takes its size from its content, and a List has none.
+        .frame(minWidth: 560, idealWidth: 640, minHeight: 640, idealHeight: 760)
+        #endif
     }
 
     private func stat(_ value: String, label: String) -> some View {
