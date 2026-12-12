@@ -51,7 +51,7 @@ case "$PREFIX" in
   duo_inner) DEVICE_NAME=${DEVICE_NAME:-"iPhone Duo"};             EXPECT="";          DISPLAY_NUM=${DISPLAY_NUM:-3}
              DEFAULT_SCENES="$COMMON_SCENES" ;;   # unfolded: the inner display (landscape)
   mac)       DEVICE_NAME="";                                       EXPECT="2880x1800"
-             DEFAULT_SCENES="01:generate 02:preview 03:player 05:recap 06:history 07:exercises" ;;
+             DEFAULT_SCENES="01:generate 02:preview 03:player 04:rest 05:recap 06:history 07:exercises" ;;
   watch49)   DEVICE_NAME=${DEVICE_NAME:-"Apple Watch Ultra 4 (49mm)"}; EXPECT="422x514"
              DEFAULT_SCENES="01:workout=watchWorkout 02:rest=watchRest 03:done=watchDone" ;;
   *)         DEVICE_NAME=${DEVICE_NAME:?Set DEVICE_NAME for a custom PREFIX}; EXPECT=""
@@ -210,9 +210,9 @@ for entry in "${SCENE_ARRAY[@]}"; do
   # until the app exits, so it runs in the background and is stopped after the capture.
   xcrun simctl launch --console "$UDID" "$APP_BUNDLE" -screenshotMode -screenshotScene "$appscene" > "$log" 2>&1 &
   launcher=$!
-  if [[ "$PREFIX" == watch49 ]]; then
-    sleep 7   # the Watch app has nothing to wait for; its state is set at launch
-  elif ! wait_for_line "$log" "^WORKOUTRANDOMIZER_READY=1"; then
+  # The Watch app reports ready too, once its screen is set, so a Watch that is still booting
+  # (the Apple logo) isn't captured.
+  if ! wait_for_line "$log" "^WORKOUTRANDOMIZER_READY=1"; then
     echo "✗ $name: not ready after ${TIMEOUT}s (a demo video may not have downloaded). Check the network and rerun."
     kill $launcher 2>/dev/null; failed=1; continue
   fi

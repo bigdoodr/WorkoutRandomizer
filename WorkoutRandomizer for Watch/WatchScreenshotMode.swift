@@ -42,6 +42,12 @@ enum WatchScreenshotMode {
                 isRest: false, nextExerciseName: "Mountain Climbers", isPlaying: true, isPaused: false)
             showLiveStats(on: session)
         }
+        // Tell the capture script the screen is set. (The delay lets the first frame draw.)
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            print("WORKOUTRANDOMIZER_READY=1")
+            fflush(stdout)
+        }
     }
 
     /// 142 bpm in zone 3 with 186 active calories.
