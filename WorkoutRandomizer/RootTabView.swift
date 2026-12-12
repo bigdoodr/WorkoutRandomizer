@@ -13,7 +13,7 @@
 import SwiftUI
 
 struct RootTabView: View {
-    @State private var selection: AppTab = RootTabView.firstTab
+    @State private var selection: AppTab = .generator
     // Regular width means an iPad-sized layout, or the inner display of a dual-screen iPhone —
     // both want the sidebar. iPhone's outer display and a folded dual-screen iPhone are compact
     // and keep the familiar bottom tab bar.
@@ -29,14 +29,6 @@ struct RootTabView: View {
 
     enum AppTab: Hashable {
         case generator, timer, exercises, saved, settings
-    }
-
-    /// The tab shown at launch: always the generator, except in a DEBUG screenshot run.
-    private static var firstTab: AppTab {
-        #if DEBUG
-        if ScreenshotMode.isActive, let tab = ScreenshotMode.initialTab { return tab }
-        #endif
-        return .generator
     }
 
     var body: some View {
@@ -106,9 +98,17 @@ struct RootTabView: View {
         #if DEBUG
         .screenshotModeChrome()
         .onAppear {
+            guard ScreenshotMode.isActive else { return }
+            // Always launch on the default tab and move afterwards: opening straight onto another
+            // tab (or onto a pushed screen) left the Mac without a window.
+            if let tab = ScreenshotMode.initialTab, tab != .generator {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { selection = tab }
+            }
             // Scenes that are just a tab need nothing else; the rest mark themselves ready.
-            if ["timer", "exercises", "saved", "history"].contains(ScreenshotMode.scene ?? "") {
-                ScreenshotMode.shared.markReady(after: 2.0)
+            if ["timer", "exercises", "saved"].contains(ScreenshotMode.scene ?? "") {
+                ScreenshotMode.shared.markReady(after: 2.5)
+            } else if ScreenshotMode.scene == "history" {
+                ScreenshotMode.shared.markReady(after: 3.5)
             }
         }
         #endif

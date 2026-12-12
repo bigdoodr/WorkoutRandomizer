@@ -728,11 +728,13 @@ struct WorkoutGeneratorView: View {
                     }
                     .padding()
                 }
-                #if DEBUG && os(macOS)
-                // Screenshot mode on the Mac has no UI test to scroll for it.
+                #if DEBUG
+                // Screenshot mode: scroll to the generated list, with its heading a little below the top.
                 .onChange(of: scrollToGeneratedToken) { _, token in
                     guard ScreenshotMode.isActive else { return }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { proxy.scrollTo(token, anchor: .top) }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                        proxy.scrollTo(token, anchor: UnitPoint(x: 0.5, y: 0.1))
+                    }
                 }
                 #endif
             }
@@ -864,7 +866,12 @@ struct WorkoutGeneratorView: View {
         case "generate":
             chooseScreenshotFilters()
             draft = ScreenshotMode.fullDraft()
-            scrollToGeneratedToken = UUID()
+            scrollToGeneratedToken = UUID()   // the onChange below scrolls to the list
+            shot.markReady(after: 2.5)
+        case "generate_filters":
+            // The same page, left at the top: the goal, focus areas and difficulty.
+            chooseScreenshotFilters()
+            draft = ScreenshotMode.fullDraft()
             shot.markReady(after: 1.5)
         case "preview":
             chooseScreenshotFilters()
@@ -874,7 +881,7 @@ struct WorkoutGeneratorView: View {
                 showingPreview = true
                 shot.markReady(after: 2.0)
             }
-        case "player", "rest", "recap", "liveActivity":
+        case "player", "rest", "recap", "liveActivity", "lockscreen", "dynamicisland":
             chooseScreenshotFilters()
             runningPlan = ScreenshotMode.sessionPlan()
             Task { @MainActor in

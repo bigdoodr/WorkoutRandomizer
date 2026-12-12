@@ -415,10 +415,10 @@ final class SessionController {
             screenshotHold(step: 3, elapsed: 5)
             ScreenshotMode.shared.markReady(after: 1.8)
         default:
-            // "player", and "liveActivity", which also starts the activity for the Lock Screen.
-            let isLiveActivity = ScreenshotMode.scene == "liveActivity"
-            // The Live Activity scene has to outlast locking the phone, so it starts early in the step.
-            screenshotHold(step: 2, elapsed: isLiveActivity ? 4 : 12)
+            // "player", and the Lock Screen and Dynamic Island scenes, which also start the activity.
+            let isLiveActivity = ["liveActivity", "lockscreen", "dynamicisland"].contains(ScreenshotMode.scene ?? "")
+            // Those have to outlast a trip to the Home or Lock Screen, so they start early in the step.
+            screenshotHold(step: 2, elapsed: isLiveActivity ? 2 : 12)
             if isLiveActivity {
                 Task { @MainActor in
                     await SessionLiveActivity.endAllForScreenshots()

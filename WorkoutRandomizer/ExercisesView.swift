@@ -181,6 +181,23 @@ struct ExercisesView: View {
     }
 
     var body: some View {
+        #if DEBUG
+        ScrollViewReader { proxy in
+            listBody
+                .onAppear {
+                    // Screenshot mode: the Punching Skaters moves, a quarter of the way down.
+                    guard ScreenshotMode.isActive, ScreenshotMode.scene == "exercises" else { return }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                        proxy.scrollTo("Punching Skaters: 4 Corners", anchor: UnitPoint(x: 0.5, y: 0.22))
+                    }
+                }
+        }
+        #else
+        listBody
+        #endif
+    }
+
+    private var listBody: some View {
         List {
             // Banner: distinguish mode-disabled vs. no recordings for this selection
             if !videoModeIsEnabled {

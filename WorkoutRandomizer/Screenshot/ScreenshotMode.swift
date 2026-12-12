@@ -28,8 +28,6 @@ import UIKit
 #endif
 #if os(macOS)
 import AppKit
-import Network
-import ScreenCaptureKit
 #endif
 
 @MainActor
@@ -138,7 +136,8 @@ final class ScreenshotMode {
         case "timer": return .timer
         case "exercises": return .exercises
         case "saved", "history": return .saved
-        case "generate", "preview", "player", "rest", "recap", "liveActivity", "stretch": return .generator
+        case "generate", "generate_filters", "preview", "player", "rest", "recap", "stretch",
+             "liveActivity", "lockscreen", "dynamicisland": return .generator
         default: return nil
         }
     }
@@ -266,78 +265,52 @@ final class ScreenshotMode {
         }
     }
 
-    // MARK: Mac window
+    // MARK: Reporting to the capture script
+
+    /// A line the capture script reads from the app's output; flushed so it arrives at once.
+    nonisolated static func emit(_ line: String) {
+        print(line)
+        fflush(stdout)
+    }
 
     #if os(macOS)
-    /// The App Store's Mac size is 2880 x 1800, which is a 1440 x 900 pt window at 2x.
+    /// The Mac window: 1440 x 900 pt, which is 2880 x 1800 px on a Retina display (16:10, so it
+    /// fills the App Store frame), at the top left of the visible screen.
     static func sizeMacWindow() {
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 500_000_000)
             guard let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) else { return }
-            window.setFrame(NSRect(x: 60, y: 40, width: 1440, height: 900), display: true)
+            let visible = (window.screen ?? NSScreen.main)?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1512, height: 944)
+            window.setFrame(NSRect(x: visible.minX + 40, y: visible.maxY - 900 - 10, width: 1440, height: 900), display: true)
             NSApp.activate(ignoringOtherApps: true)
         }
     }
 
-    /// The loopback port the capture script is listening on (`-screenshotPort <n>`).
-    private static let capturePort: UInt16? = {
-        let args = CommandLine.arguments
-        guard let index = args.firstIndex(of: "-screenshotPort"), args.indices.contains(index + 1) else { return nil }
-        return UInt16(args[index + 1])
-    }()
-
-    /// Captures the window (with any sheet on it) with ScreenCaptureKit and sends the PNG to the
-    /// script over loopback. (A sandboxed app can't write where the script can read, but it can
-    /// connect out.) On failure it sends a line starting "ERR" instead.
-    static func captureMacWindow() {
-        ScreenshotMode.log("[screenshot] capturing the window")
-        Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 800_000_000)
-            do {
-                guard let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) else {
-                    throw CaptureError.noWindow
-                }
-                let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
-                let ids = Set(([window] + window.sheets).map { CGWindowID($0.windowNumber) })
-                let windows = content.windows.filter { ids.contains($0.windowID) }
-                guard let display = content.displays.first(where: { $0.frame.intersects(window.frame) }) ?? content.displays.first,
-                      !windows.isEmpty else { throw CaptureError.noWindow }
-                let filter = SCContentFilter(display: display, including: windows)
-                let configuration = SCStreamConfiguration()
-                let scale = Int(window.backingScaleFactor)
-                configuration.width = Int(window.frame.width) * scale
-                configuration.height = Int(window.frame.height) * scale
-                // The window's frame in the display's own coordinates (origin at its top left).
-                configuration.sourceRect = CGRect(x: window.frame.minX - display.frame.minX,
-                                                  y: display.frame.maxY - window.frame.maxY,
-                                                  width: window.frame.width, height: window.frame.height)
-                configuration.showsCursor = false
-                configuration.capturesAudio = false
-                let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: configuration)
-                guard let data = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else {
-                    throw CaptureError.encoding
-                }
-                ScreenshotMode.log("[screenshot] captured \(image.width)x\(image.height)")
-                send(data)
-            } catch {
-                ScreenshotMode.log("[screenshot] capture failed: \(error)")
-                send(Data("ERR \(error.localizedDescription)\n".utf8))
-            }
-        }
-    }
-
-    private enum CaptureError: LocalizedError {
-        case noWindow, encoding
-        var errorDescription: String? { self == .noWindow ? "no window to capture" : "could not encode the image" }
-    }
-
-    private static func send(_ data: Data) {
-        guard let port = capturePort, let endpoint = NWEndpoint.Port(rawValue: port) else { return }
-        let connection = NWConnection(host: "127.0.0.1", port: endpoint, using: .tcp)
-        connection.start(queue: .main)
-        connection.send(content: data, completion: .contentProcessed { _ in connection.cancel() })
+    /// The window as `screencapture -R x,y,w,h` wants it: points, origin at the top left of the main screen.
+    private static func captureRect() -> String? {
+        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }),
+              let mainScreen = NSScreen.screens.first else { return nil }
+        let f = window.frame
+        return "\(Int(f.minX)),\(Int(mainScreen.frame.maxY - f.maxY)),\(Int(f.width)),\(Int(f.height))"
     }
     #endif
+
+    /// Called once when the scene is ready: tells the script (and on the Mac, where the window is).
+    static func reportReady() {
+        #if os(macOS)
+        if let rect = captureRect() { emit("WORKOUTRANDOMIZER_CAPTURE_RECT=\(rect)") }
+        #endif
+        emit("WORKOUTRANDOMIZER_READY=1")
+        #if os(iOS)
+        // The Dynamic Island shows over the Home Screen, so once it has reported the app steps aside.
+        if scene == "dynamicisland" {
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 800_000_000)
+                UIControl().sendAction(#selector(URLSessionTask.suspend), to: UIApplication.shared, for: nil)
+            }
+        }
+        #endif
+    }
 
     // MARK: Live stats
 
@@ -457,12 +430,18 @@ final class ScreenshotMode {
 /// The Saved tab's stack, opened onto History for the `history` scene (so no tap is needed, on
 /// iOS or the Mac).
 struct ScreenshotSavedStack<Root: View>: View {
-    @State private var path: [String] = ScreenshotMode.scene == "history" ? ["history"] : []
+    @State private var path: [String] = []
     @ViewBuilder let root: () -> Root
 
     var body: some View {
         NavigationStack(path: $path) {
             root().navigationDestination(for: String.self) { _ in HistoryView() }
+        }
+        // Pushed once the tab is up, not at creation: a path filled in at launch left the Mac
+        // without a window.
+        .onAppear {
+            guard ScreenshotMode.isActive, ScreenshotMode.scene == "history" else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { path = ["history"] }
         }
     }
 }
@@ -490,17 +469,18 @@ struct ScreenshotReadyMarker: View {
 }
 
 extension View {
-    /// Screenshot mode's root treatment: no animation, and the readiness marker.
+    /// Screenshot mode's root treatment: no animation, the readiness marker, and telling the capture
+    /// script when the scene is ready.
     func screenshotModeChrome() -> some View {
         self
             .transaction { if ScreenshotMode.isActive { $0.animation = nil } }
             .overlay(alignment: .topLeading) { if ScreenshotMode.isActive { ScreenshotReadyMarker() } }
             #if os(macOS)
-            .onAppear { ScreenshotMode.log("[screenshot] root appeared, active=\(ScreenshotMode.isActive) scene=\(ScreenshotMode.scene ?? "nil")"); if ScreenshotMode.isActive { ScreenshotMode.sizeMacWindow() } }
-            .onChange(of: ScreenshotMode.shared.isReady) { _, ready in
-                if ready && ScreenshotMode.isActive { ScreenshotMode.captureMacWindow() }
-            }
+            .onAppear { if ScreenshotMode.isActive { ScreenshotMode.sizeMacWindow() } }
             #endif
+            .onChange(of: ScreenshotMode.shared.isReady) { _, ready in
+                if ready && ScreenshotMode.isActive { ScreenshotMode.reportReady() }
+            }
     }
 }
 

@@ -1,141 +1,241 @@
-#!/usr/bin/env bash
-# App Store captures for 3.0.
+#!/bin/zsh
+# App Store screenshots for Bodyweight WorkoutRandomizer 3.0, without UI tests.
 #
-# Runs the scene tests in WorkoutRandomizerUITests/ScreenshotTests.swift on each simulator below,
-# pulls the attachments out of the .xcresult with xcresulttool, and names them
-# <device>_<lang>_<NN>_<scene>.png in raw-3.0. The app runs in screenshot mode (DEBUG only,
-# `-screenshotMode`): seeded data, a fixed workout, no prompts. Nothing here changes the app.
+# Builds a Debug copy (screenshot mode is Debug-only), then launches each scene with
+# -screenshotMode -screenshotScene <scene>. In that mode the app uses seeded demo data and a fixed
+# workout, shows no prompts, scrolls itself where a scene needs it, and prints
+# WORKOUTRANDOMIZER_READY=1 once the scene is on screen with a real video frame (it downloads the
+# demo videos first, so the first run is slower). The script waits for that line, then captures.
 #
-# Usage:
-#   ./capture.sh                      all iPhone/iPad devices below
-#   ONLY=iphone69,ipad13 ./capture.sh just those tags
-#   SKIP_FOLD_PROMPT=1 ./capture.sh   don't stop to ask for the Duo's fold state
-#   LANGS="en" ./capture.sh
+# Run from the WorkoutRandomizer repo:
+#   iPhone 6.9":   zsh appstore/capture.sh
+#   iPad 13":      PREFIX=ipad13 zsh appstore/capture.sh
+#   iPhone Duo:    PREFIX=duo_outer zsh appstore/capture.sh   (folded; DISPLAY_NUM picks the display)
+#                  PREFIX=duo_inner zsh appstore/capture.sh   (unfolded)
+#   Mac:           PREFIX=mac zsh appstore/capture.sh
+#   Apple Watch:   PREFIX=watch49 zsh appstore/capture.sh
+#   Some scenes:   SCENES="12:dynamicisland 03:player" zsh appstore/capture.sh
+#   Other device:  DEVICE_NAME="iPhone 17 Pro Max" zsh appstore/capture.sh
+# A scene is NUM:name, written to <prefix>_en_<NUM>_<name>.png. Scenes: generate, generate_filters,
+# preview, player, rest, recap, history, exercises, timer, stretch, saved, dynamicisland, and
+# lockscreen (optional, see below). The Watch uses NUM:name=appScene (workout=watchWorkout, ...).
 #
-# The Duo's outer and inner displays are chosen in Device Hub (there's no simctl command for it),
-# so the script pauses before each Duo pass for you to set that.
+# Lock Screen (11:lockscreen) locks the Simulator with Cmd+L through System Events, so your terminal
+# needs Accessibility permission (System Settings > Privacy & Security > Accessibility). It isn't in
+# the default list: SCENES="11:lockscreen" zsh appstore/capture.sh
+#
+# Mac captures use screencapture, so the first run asks for Screen Recording permission for your
+# terminal app (System Settings > Privacy & Security > Screen & System Audio Recording). Grant it and
+# rerun. The app sizes its window to 1440 x 900 points (2880 x 1800 pixels on a Retina display).
 set -euo pipefail
 
-# ---------------- CONFIG ----------------
-REPO="${REPO:-$HOME/Library/Mobile Documents/com~apple~CloudDocs/Documents/GitHub/WorkoutRandomizer}"
-PROJECT_ARGS=(-project "$REPO/Bodyweight WorkoutRandomizer.xcodeproj")
-SCHEME="WorkoutRandomizer"
-TEST_CLASS="WorkoutRandomizerUITests/ScreenshotTests"
-OUT_DIR="${OUT_DIR:-$HOME/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCoWork/Personal-App-Development/BWWR/raw-3.0}"
-WORK_DIR="${WORK_DIR:-$HOME/Library/Caches/bwwr-captures}"
-LANGS="${LANGS:-en}"
+REPO=${REPO:-$PWD}
+PREFIX=${PREFIX:-iphone69}
+BUNDLE="rocks.scruggsfam.productions.WorkoutRandomizer"
+WATCH_BUNDLE="$BUNDLE.watchkitapp"
+PROJECT="$REPO/Bodyweight WorkoutRandomizer.xcodeproj"
+OUT=${OUT:-"$HOME/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCoWork/Personal-App-Development/BWWR/raw-3.0"}
+DD=/tmp/workoutrandomizer-capture-dd
+DISPLAY_NUM=${DISPLAY_NUM:-}
+WAIT=${WAIT:-3}          # seconds after the app says it's ready, before each capture
+TIMEOUT=${TIMEOUT:-300}  # seconds to wait for a scene to be ready (the first run downloads videos)
 
-# tag | simulator name | runtime | orientation | scenes | fold state the Duo must be in ("-" = n/a)
-DEVICES=(
-  "iphone69|iPhone 18 Pro Max|27.2|portrait|01,02,03,04,05,06,07,08,09,10,11,12|-"
-  "duo_outer|iPhone Duo|27.2|portrait|01,02,03,04,05,06|closed (outer display)"
-  "duo_inner|iPhone Duo|27.2|landscape|01,02,03,04,05,06|open (inner display)"
-  "ipad13|iPad Pro 13-inch (M5)|27.2|portrait|01,02,03,05,06,07|-"
-)
-# ----------------------------------------
+COMMON_SCENES="01:generate 01:generate_filters 02:preview 03:player 04:rest 05:recap 06:history"
+case "$PREFIX" in
+  iphone69)  DEVICE_NAME=${DEVICE_NAME:-"iPhone 18 Pro Max"};      EXPECT="1320x2868"
+             DEFAULT_SCENES="$COMMON_SCENES 07:exercises 08:timer 09:stretch 10:saved 12:dynamicisland" ;;
+  ipad13)    DEVICE_NAME=${DEVICE_NAME:-"iPad Pro 13-inch (M5)"};  EXPECT="2064x2752"
+             DEFAULT_SCENES="$COMMON_SCENES 07:exercises" ;;
+  duo_outer) DEVICE_NAME=${DEVICE_NAME:-"iPhone Duo"};             EXPECT="1398x2034"; DISPLAY_NUM=${DISPLAY_NUM:-1}
+             DEFAULT_SCENES="$COMMON_SCENES" ;;   # folded: the outer display
+  duo_inner) DEVICE_NAME=${DEVICE_NAME:-"iPhone Duo"};             EXPECT="";          DISPLAY_NUM=${DISPLAY_NUM:-3}
+             DEFAULT_SCENES="$COMMON_SCENES" ;;   # unfolded: the inner display (landscape)
+  mac)       DEVICE_NAME="";                                       EXPECT="2880x1800"
+             DEFAULT_SCENES="01:generate 02:preview 03:player 05:recap 06:history 07:exercises" ;;
+  watch49)   DEVICE_NAME=${DEVICE_NAME:-"Apple Watch Ultra 4 (49mm)"}; EXPECT="422x514"
+             DEFAULT_SCENES="01:workout=watchWorkout 02:rest=watchRest 03:done=watchDone" ;;
+  *)         DEVICE_NAME=${DEVICE_NAME:?Set DEVICE_NAME for a custom PREFIX}; EXPECT=""
+             DEFAULT_SCENES="$COMMON_SCENES" ;;
+esac
+SCENE_ARRAY=(${=${SCENES:-$DEFAULT_SCENES}})
 
-mkdir -p "$OUT_DIR" "$WORK_DIR"
+[[ -d "$PROJECT" ]] || { echo "Run this from the WorkoutRandomizer repo (or set REPO=...)."; exit 1; }
+mkdir -p "$OUT"
 
-udid_for() {  # name, runtime version
-  xcrun simctl list devices available -j | python3 -c '
-import json, sys
-name, version = sys.argv[1], sys.argv[2]
-data = json.load(sys.stdin)["devices"]
-for runtime, devices in data.items():
-    if version in runtime.replace("-", "."):
-        for d in devices:
-            if d["name"] == name:
-                print(d["udid"]); sys.exit(0)
-sys.exit(1)' "$1" "$2"
+check() {   # file scene
+  local file=$1 scene=$2 dims size
+  dims=$(sips -g pixelWidth -g pixelHeight "$file" | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w"x"h}')
+  size=$(stat -f%z "$file")
+  if (( size < 20000 )); then
+    echo "⚠️  $scene: $(basename "$file") is only $size bytes. Probably blank."
+  elif [[ -n "$EXPECT" && "$dims" != "$EXPECT" ]]; then
+    echo "⚠️  $scene: $(basename "$file") is $dims, expected $EXPECT."
+  else
+    echo "✓ $scene → $(basename "$file") ($dims)"
+  fi
 }
 
-pixel_size() { sips -g pixelWidth -g pixelHeight "$1" 2>/dev/null | awk "/pixelWidth/{w=\$2} /pixelHeight/{h=\$2} END{print w\"x\"h}"; }
+# Splits "NUM:name[=appScene]" into num, name and the scene the app is launched with.
+parse() {
+  num=${1%%:*}; local rest=${1#*:}
+  name=${rest%%=*}; appscene=${rest#*=}
+}
 
-for entry in "${DEVICES[@]}"; do
-  IFS='|' read -r TAG NAME RUNTIME ORIENT SCENES FOLD <<<"$entry"
-  if [[ -n "${ONLY:-}" && ",$ONLY," != *",$TAG,"* ]]; then continue; fi
-
-  UDID=$(udid_for "$NAME" "$RUNTIME") || { echo "✗ no simulator named '$NAME' on iOS $RUNTIME"; continue; }
-  xcrun simctl boot "$UDID" 2>/dev/null || true
-  xcrun simctl ui "$UDID" appearance light 2>/dev/null || true
-  # A clean status bar: 9:41, full battery and signal.
-  xcrun simctl status_bar "$UDID" override --time "9:41" \
-    --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 --operatorName " " 2>/dev/null \
-    || echo "note: status bar override not available for $NAME"
-
-  if [[ "$FOLD" != "-" && "${SKIP_FOLD_PROMPT:-0}" != "1" ]]; then
-    read -r -p "Set '$NAME' to: $FOLD, in Device Hub, then press Return… " _
-  fi
-
-  for LANG_CODE in $LANGS; do
-    RESULT="$WORK_DIR/${TAG}_${LANG_CODE}.xcresult"
-    EXPORT="$WORK_DIR/${TAG}_${LANG_CODE}_export"
-    rm -rf "$RESULT" "$EXPORT"; mkdir -p "$EXPORT"
-    echo "▶︎ $TAG ($NAME, iOS $RUNTIME) [$LANG_CODE] $ORIENT scenes: $SCENES"
-
-    # Failed scenes shouldn't stop the others; the summary below says what's missing.
-    set +e
-    TEST_RUNNER_SCREENSHOT_DEVICE="$TAG" \
-    TEST_RUNNER_SCREENSHOT_LANG="$LANG_CODE" \
-    TEST_RUNNER_SCREENSHOT_ORIENTATIONS="$ORIENT" \
-    TEST_RUNNER_SCREENSHOT_SCENES="$SCENES" \
-    xcodebuild test "${PROJECT_ARGS[@]}" -scheme "$SCHEME" \
-      -destination "platform=iOS Simulator,id=$UDID" \
-      -only-testing:"$TEST_CLASS" \
-      -skip-testing:"$TEST_CLASS/testWorkoutPass" \
-      -resultBundlePath "$RESULT" -quiet
-    STATUS=$?
-    set -e
-    [[ $STATUS -ne 0 ]] && echo "  (some scenes failed on $TAG; see $RESULT)"
-
-    xcrun xcresulttool export attachments --path "$RESULT" --output-path "$EXPORT" >/dev/null
-
-    python3 - "$EXPORT" "$OUT_DIR" "$TAG" "$LANG_CODE" <<'PY'
-import json, re, shutil, sys, pathlib
-src, dst, tag, lang = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3], sys.argv[4]
-manifest = json.loads((src / "manifest.json").read_text())
-for test in manifest:
-    for a in test.get("attachments", []):
-        name = a.get("suggestedHumanReadableName", a["exportedFileName"])
-        name = re.sub(r"_\d+_[0-9A-Fa-f-]{36}(?=\.\w+$)", "", name)   # strip index/UUID suffix
-        if not re.match(r"\d\d_", name):                              # only the scene attachments
-            continue
-        out = dst / f"{tag}_{lang}_{name}"
-        if out.suffix != ".png": out = out.with_suffix(".png")
-        shutil.copy(src / a["exportedFileName"], out)
-        print("  saved", out.name)
-PY
+# Waits for a line in the log. Prints nothing; returns 1 on timeout.
+wait_for_line() {   # log pattern
+  local log=$1 pattern=$2 tries=$(( TIMEOUT * 4 ))
+  for (( i = 0; i < tries; i++ )); do
+    grep -q "$pattern" "$log" 2>/dev/null && return 0
+    sleep 0.25
   done
-done
+  return 1
+}
 
-# ---- Apple Watch ------------------------------------------------------------------------------
-# The Watch app has its own screenshot mode (WatchScreenshotMode.swift): fixed state, set directly,
-# so nothing depends on a paired iPhone simulator. Its clock can't be overridden, so it shows the
-# simulator's real time.
-WATCH_TAG="watch49"; WATCH_NAME="Apple Watch Ultra 4 (49mm)"; WATCH_RUNTIME="27.2"
-WATCH_BUNDLE="rocks.scruggsfam.productions.WorkoutRandomizer.watchkitapp"
-if [[ -z "${ONLY:-}" || ",${ONLY}," == *",${WATCH_TAG},"* ]]; then
-  if W_UDID=$(udid_for "$WATCH_NAME" "$WATCH_RUNTIME"); then
-    echo "▶︎ $WATCH_TAG ($WATCH_NAME, watchOS $WATCH_RUNTIME)"
-    WATCH_DD="$WORK_DIR/watch-build"
-    xcodebuild build "${PROJECT_ARGS[@]}" -scheme "WorkoutRandomizer for Watch" \
-      -destination "platform=watchOS Simulator,id=$W_UDID" -derivedDataPath "$WATCH_DD" -quiet
-    W_APP=$(ls -d "$WATCH_DD"/Build/Products/Debug-watchsimulator/*.app | head -1)
-    xcrun simctl boot "$W_UDID" 2>/dev/null || true
-    sleep 8
-    xcrun simctl install "$W_UDID" "$W_APP"
-    for entry in "01 workout watchWorkout" "02 rest watchRest" "03 done watchDone"; do
-      read -r NUM NAME SCENE <<<"$entry"
-      xcrun simctl launch --terminate-running-process "$W_UDID" "$WATCH_BUNDLE" -screenshotMode -screenshotScene "$SCENE" >/dev/null
-      sleep 7
-      OUT="$OUT_DIR/${WATCH_TAG}_en_${NUM}_${NAME}.png"
-      xcrun simctl io "$W_UDID" screenshot "$OUT" >/dev/null 2>&1 && echo "  saved $(basename "$OUT")"
-    done
-  else
-    echo "✗ no simulator named '$WATCH_NAME' on watchOS $WATCH_RUNTIME"
-  fi
+# ─── Mac ────────────────────────────────────────────────────────────────────────
+if [[ "$PREFIX" == mac ]]; then
+  echo "▶︎ Building for macOS (Debug)…"
+  xcodebuild -project "$PROJECT" -scheme WorkoutRandomizer -configuration Debug \
+    -destination "platform=macOS" -derivedDataPath "$DD" build -quiet
+  APP="$DD/Build/Products/Debug/WorkoutRandomizer.app"
+  [[ -d "$APP" ]] || { echo "Built app not found at $APP."; exit 1; }
+  osascript -e "quit app id \"$BUNDLE\"" >/dev/null 2>&1 || true
+
+  set +e
+  failed=0
+  for entry in "${SCENE_ARRAY[@]}"; do
+    parse "$entry"
+    file="$OUT/${PREFIX}_en_${num}_${name}.png"
+    log="/tmp/workoutrandomizer_capture_$$.log"; : > "$log"
+    "$APP/Contents/MacOS/WorkoutRandomizer" -screenshotMode -screenshotScene "$appscene" \
+      -ApplePersistenceIgnoreState YES > "$log" 2>/dev/null &
+    pid=$!
+    if ! wait_for_line "$log" "^WORKOUTRANDOMIZER_CAPTURE_RECT="; then
+      echo "✗ $name: the app didn't report its window within ${TIMEOUT}s."; kill $pid 2>/dev/null; failed=1; continue
+    fi
+    rect=$(sed -n 's/^WORKOUTRANDOMIZER_CAPTURE_RECT=//p' "$log" | tail -n 1)
+    osascript -e "tell application id \"$BUNDLE\" to activate" >/dev/null 2>&1
+    sleep "$WAIT"
+    tmp="/tmp/workoutrandomizer_capture_$$.png"; rm -f "$tmp"
+    if ! screencapture -x -R "$rect" "$tmp"; then
+      echo "✗ $name: screencapture failed. Check Screen Recording permission for your terminal."
+      kill $pid 2>/dev/null; failed=1; continue
+    fi
+    kill $pid 2>/dev/null; wait $pid 2>/dev/null
+    mv -f "$tmp" "$file" || { echo "✗ $name: couldn't write $(basename "$file")."; failed=1; continue; }
+    check "$file" "$name"
+  done
+  (( failed )) && echo "Some scenes failed. Copy everything above into the chat."
+  echo "Done. Files are in $OUT"
+  exit 0
 fi
 
-echo
-echo "Files in $OUT_DIR:"
-for f in "$OUT_DIR"/*.png; do [[ -e "$f" ]] && printf "  %-48s %s\n" "$(basename "$f")" "$(pixel_size "$f")"; done
+# ─── Simulator (iPhone, iPad, Duo, Apple Watch) ────────────────────────────────
+find_udid() {   # name state(Booted|any)
+  xcrun simctl list devices available -j | /usr/bin/python3 -c '
+import json, sys
+name, state = sys.argv[1], sys.argv[2]
+for runtime, devices in sorted(json.load(sys.stdin)["devices"].items(), reverse=True):
+    for d in devices:
+        if d["name"] == name and (state == "any" or d["state"] == state):
+            print(d["udid"]); raise SystemExit
+' "$1" "$2"
+}
+
+UDID=$(find_udid "$DEVICE_NAME" Booted)
+if [[ -z "$UDID" ]]; then
+  UDID=$(find_udid "$DEVICE_NAME" any)
+  if [[ -z "$UDID" ]]; then
+    echo "No simulator named '$DEVICE_NAME'. Available ones:"
+    xcrun simctl list devices available | grep -v "^==" | sed 's/^/  /'
+    echo "Rerun with DEVICE_NAME=\"<exact name>\"."
+    exit 1
+  fi
+  echo "▶︎ Booting $DEVICE_NAME…"
+  xcrun simctl boot "$UDID" 2>/dev/null || true
+  # Simulator.app lives inside Xcode, so open it by path (open -a can miss it).
+  open "$(xcode-select -p)/Applications/Simulator.app" 2>/dev/null || open -a Simulator 2>/dev/null || \
+    echo "  (Couldn't open the Simulator app; capturing from the headless simulator.)"
+  xcrun simctl bootstatus "$UDID" -b >/dev/null
+fi
+echo "▶︎ $PREFIX on $DEVICE_NAME ($UDID)"
+
+if [[ "$PREFIX" == watch49 ]]; then
+  SCHEME="WorkoutRandomizer for Watch"; APP_BUNDLE="$WATCH_BUNDLE"
+  APP_DIR="$DD/Build/Products/Debug-watchsimulator"
+else
+  SCHEME="WorkoutRandomizer"; APP_BUNDLE="$BUNDLE"
+  APP_DIR="$DD/Build/Products/Debug-iphonesimulator"
+fi
+
+echo "▶︎ Building (Debug, so screenshot mode is included)…"
+xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Debug \
+  -destination "id=$UDID" -derivedDataPath "$DD" build -quiet
+APP=$(ls -d "$APP_DIR"/*.app 2>/dev/null | grep -v "UITests" | head -n 1)
+[[ -d "$APP" ]] || { echo "Built app not found in $APP_DIR."; exit 1; }
+xcrun simctl install "$UDID" "$APP"
+
+if [[ "$PREFIX" != watch49 ]]; then
+  # 9:41 today as a UTC ISO-8601 string, so iPad (which also shows the date) reads 9:41.
+  EPOCH=$(date -j -f "%Y-%m-%d %H:%M:%S" "$(date +%Y-%m-%d) 09:41:00" +%s)
+  ISO_TIME=$(date -u -r "$EPOCH" +%Y-%m-%dT%H:%M:%SZ)
+  SB_ARGS=(--batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 --operatorName " ")
+  if ! xcrun simctl status_bar "$UDID" override --time "$ISO_TIME" "${SB_ARGS[@]}" 2>/dev/null; then
+    echo "  (ISO time rejected; using plain 9:41)"
+    xcrun simctl status_bar "$UDID" override --time "9:41" "${SB_ARGS[@]}" || true
+  fi
+else
+  echo "  (A Watch simulator's status bar can't be overridden; its clock shows the real time.)"
+fi
+
+DISPLAY_ARG=(); [[ -n "$DISPLAY_NUM" ]] && DISPLAY_ARG=(--display="$DISPLAY_NUM")
+
+if [[ -z "${NO_PROMPT:-}" ]]; then
+  echo
+  case "$PREFIX" in
+    duo_outer) read "?Fold the Duo so the OUTER display is on (Device Hub), then press Return… " ;;
+    duo_inner) read "?Unfold the Duo so the INNER display is on (Device Hub), then press Return… " ;;
+    watch49)   : ;;
+    *)         read "?Make sure the simulator is in PORTRAIT, then press Return… " ;;
+  esac
+fi
+
+set +e
+failed=0
+for entry in "${SCENE_ARRAY[@]}"; do
+  parse "$entry"
+  file="$OUT/${PREFIX}_en_${num}_${name}.png"
+  log="/tmp/workoutrandomizer_capture_$$.log"; : > "$log"
+  xcrun simctl terminate "$UDID" "$APP_BUNDLE" >/dev/null 2>&1
+  # --console prints the app's output into the log, which is how it says it's ready. It blocks
+  # until the app exits, so it runs in the background and is stopped after the capture.
+  xcrun simctl launch --console "$UDID" "$APP_BUNDLE" -screenshotMode -screenshotScene "$appscene" > "$log" 2>&1 &
+  launcher=$!
+  if [[ "$PREFIX" == watch49 ]]; then
+    sleep 7   # the Watch app has nothing to wait for; its state is set at launch
+  elif ! wait_for_line "$log" "^WORKOUTRANDOMIZER_READY=1"; then
+    echo "✗ $name: not ready after ${TIMEOUT}s (a demo video may not have downloaded). Check the network and rerun."
+    kill $launcher 2>/dev/null; failed=1; continue
+  fi
+  if [[ "$name" == lockscreen ]]; then
+    # Lock the Simulator (Cmd+L). Needs Accessibility permission for the terminal.
+    if ! osascript -e 'tell application "Simulator" to activate' \
+         -e 'tell application "System Events" to keystroke "l" using command down' >/dev/null 2>&1; then
+      echo "✗ $name: couldn't lock the Simulator. Give your terminal Accessibility permission, or lock it yourself (Cmd+L) and rerun with NO_PROMPT=1."
+      failed=1; continue
+    fi
+    sleep 2
+  fi
+  sleep "$WAIT"
+  # Capture to /tmp first, then move into place from this shell (the simulator can't always
+  # overwrite files in iCloud Drive folders).
+  tmp="/tmp/workoutrandomizer_capture_$$.png"; rm -f "$tmp"
+  if ! xcrun simctl io "$UDID" screenshot --type=png "${DISPLAY_ARG[@]}" "$tmp" >/dev/null; then
+    echo "✗ $name: screenshot failed (see the error above). On a two-display device, rerun with DISPLAY_NUM=<number>."; kill $launcher 2>/dev/null; failed=1; continue
+  fi
+  kill $launcher 2>/dev/null
+  mv -f "$tmp" "$file" || { echo "✗ $name: couldn't replace $(basename "$file"). Move the old file out and rerun."; failed=1; continue; }
+  check "$file" "$name"
+done
+xcrun simctl terminate "$UDID" "$APP_BUNDLE" >/dev/null 2>&1
+(( failed )) && echo "Some scenes failed. Copy everything above into the chat."
+echo "Done. Files are in $OUT"
