@@ -333,7 +333,7 @@ struct SessionPlayerView: View {
             }
             .animation(.spring(response: 0.45, dampingFraction: 0.58), value: controller.intentionBanner)
             #if os(macOS)
-            .frame(minWidth: 800, minHeight: 600)
+            .frame(minWidth: 1000, minHeight: 720)
             #endif
         }
         .onAppear { controller.appear() }
@@ -386,10 +386,18 @@ struct SessionPlayerView: View {
                                currentStep: isRunning ? controller.engine?.current : nil,
                                tint: options.tint)
         }
+        #if os(macOS)
+        // The player is already a sheet here, and a second sheet on top of it isn't dependable on
+        // the Mac, so the recap takes over the player's own content instead.
+        .overlay {
+            if showingRecap {
+                recapView.background(.background)
+            }
+        }
+        #else
         .sheet(isPresented: Binding(get: { showingRecap && !recapIsFullScreen }, set: { showingRecap = $0 })) {
             recapView
         }
-        #if os(iOS)
         .fullScreenCover(isPresented: Binding(get: { showingRecap && recapIsFullScreen }, set: { showingRecap = $0 })) {
             recapView
         }

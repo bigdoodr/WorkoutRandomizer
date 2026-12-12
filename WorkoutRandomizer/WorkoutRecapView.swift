@@ -260,6 +260,10 @@ struct WorkoutRecapView: View {
             }
 #endif
         }
+        #if os(macOS)
+        // A sheet on the Mac takes its size from its content.
+        .frame(minWidth: 560, idealWidth: 640, minHeight: 640, idealHeight: 760)
+        #endif
     }
 
     private func formatted(_ seconds: Int) -> String {
