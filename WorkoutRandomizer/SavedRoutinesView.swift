@@ -64,6 +64,10 @@ nonisolated struct SavedWorkoutRoutine: Identifiable, Codable {
     /// earlier versions still decode: nil reads as Uncategorized.
     var category: String? = nil
     var kind: SavedRoutineKind? = nil
+    /// For a routine that came from the site's routine file: its id and revision there.
+    /// Nil for routines the person made or the app ships.
+    var feedID: String? = nil
+    var feedRevision: Int? = nil
 
     var accentColor: Color {
         switch accentColorName {
@@ -235,11 +239,13 @@ final class SavedRoutineStore {
     }
 
     func delete(at offsets: IndexSet) {
+        offsets.forEach { RoutineFeed.shared.noteDeleted(routines[$0]) }
         routines.remove(atOffsets: offsets)
         persist()
     }
 
     func delete(id: UUID) {
+        routines.filter { $0.id == id }.forEach { RoutineFeed.shared.noteDeleted($0) }
         routines.removeAll { $0.id == id }
         persist()
     }

@@ -1,0 +1,1942 @@
+{
+  "format": 1,
+  "minFormat": 1,
+  "revision": "2026-12-13.1",
+  "about": "Routines for Bodyweight WorkoutRandomizer (bwwr) and ExpandableExerciseTimer (eet). Edit by hand, bump the routine's revision when its steps change, then run fitness/_src/check_routines.py.",
+  "routines": [
+    {
+      "id": "5-stretches-every-morning",
+      "revision": 1,
+      "name": "5 Stretches Every Morning",
+      "apps": [
+        "bwwr"
+      ],
+      "style": "timed",
+      "kind": "stretch",
+      "category": "Stretches",
+      "description": "A full-body morning stretch sequence to loosen up your hips, back, and lower body. Do this before you start your day.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://youtu.be/eU2y-i7mt5Q",
+        "label": "Watch on YouTube"
+      },
+      "accent": "yellow",
+      "icon": "sunrise.fill",
+      "steps": [
+        {
+          "exercise": "squat-fold",
+          "name": "Squat Fold",
+          "seconds": 60,
+          "rest": 0,
+          "sides": 1,
+          "move": "hold"
+        },
+        {
+          "exercise": "side-bridge-and-reach",
+          "name": "Side Bridge & Reach",
+          "seconds": 30,
+          "rest": 0,
+          "sides": 2,
+          "move": "hold"
+        },
+        {
+          "exercise": "ql-pull-through",
+          "name": "QL Pull Through",
+          "seconds": 30,
+          "rest": 0,
+          "sides": 2,
+          "move": "hold"
+        },
+        {
+          "exercise": "hip-switch-and-lean",
+          "name": "Hip Switch & Lean",
+          "seconds": 30,
+          "rest": 0,
+          "sides": 2,
+          "move": "hold"
+        },
+        {
+          "exercise": "london-bridge",
+          "name": "London Bridge",
+          "seconds": 30,
+          "rest": 0,
+          "sides": 2,
+          "move": "move"
+        }
+      ],
+      "builtIn": {
+        "bwwr": "morningStretches"
+      }
+    },
+    {
+      "id": "do-this-right-before-bed",
+      "revision": 1,
+      "name": "Do This Right Before Bed",
+      "apps": [
+        "bwwr"
+      ],
+      "style": "timed",
+      "kind": "stretch",
+      "category": "Stretches",
+      "description": "A calming evening stretch routine to release tension and prepare your body for sleep.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://youtu.be/0JeQlfQ5iCg",
+        "label": "Watch on YouTube"
+      },
+      "accent": "indigo",
+      "icon": "moon.stars.fill",
+      "steps": [
+        {
+          "exercise": "standing-calf-stretch",
+          "name": "Standing Calf Stretch",
+          "seconds": 30,
+          "rest": 0,
+          "sides": 2,
+          "move": "hold"
+        },
+        {
+          "exercise": "childs-pose",
+          "name": "Child's Pose",
+          "seconds": 30,
+          "rest": 0,
+          "sides": 1,
+          "move": "hold"
+        },
+        {
+          "exercise": "raised-forearms-childs-pose",
+          "name": "Raised Forearms Child's Pose",
+          "seconds": 30,
+          "rest": 0,
+          "sides": 1,
+          "move": "hold"
+        },
+        {
+          "exercise": "modified-pigeon-pose",
+          "name": "Modified Pigeon Pose",
+          "seconds": 30,
+          "rest": 0,
+          "sides": 2,
+          "move": "hold"
+        },
+        {
+          "exercise": "supine-spinal-twist",
+          "name": "Supine Spinal Twist",
+          "seconds": 30,
+          "rest": 0,
+          "sides": 2,
+          "move": "hold"
+        }
+      ],
+      "builtIn": {
+        "bwwr": "bedtimeStretches"
+      }
+    },
+    {
+      "id": "10-minute-ab-workout",
+      "revision": 1,
+      "name": "10 Minute Ab Workout",
+      "apps": [
+        "bwwr"
+      ],
+      "style": "timed",
+      "kind": "core",
+      "category": "Core",
+      "description": "A complete core circuit hitting every angle of your abs. 45 seconds on, 15 seconds rest. No equipment needed.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://youtu.be/i27K2ry9jEo",
+        "label": "Watch on YouTube"
+      },
+      "accent": "orange",
+      "icon": "figure.core.training",
+      "steps": [
+        {
+          "exercise": "crescent-tucks",
+          "name": "Crescent Tucks",
+          "seconds": 45,
+          "rest": 15,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "exercise": "backward-7s",
+          "name": "Backward 7s",
+          "seconds": 45,
+          "rest": 15,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "exercise": "swipers",
+          "name": "Swipers",
+          "seconds": 45,
+          "rest": 15,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "exercise": "side-cycles",
+          "name": "Side Cycles",
+          "seconds": 45,
+          "rest": 15,
+          "sides": 2,
+          "restEachSide": true,
+          "move": "move"
+        },
+        {
+          "exercise": "mountain-hip-dips",
+          "name": "Mountain Hip Dips",
+          "seconds": 45,
+          "rest": 15,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "exercise": "frog-v-ups",
+          "name": "Frog V-Ups",
+          "seconds": 45,
+          "rest": 15,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "exercise": "side-scissor-crunches",
+          "name": "Side Scissor Crunches",
+          "seconds": 45,
+          "rest": 15,
+          "sides": 2,
+          "restEachSide": true,
+          "move": "move"
+        },
+        {
+          "exercise": "corpse-crunch",
+          "name": "Corpse Crunch",
+          "seconds": 45,
+          "rest": 0,
+          "sides": 1,
+          "move": "move"
+        }
+      ],
+      "builtIn": {
+        "bwwr": "absWorkout"
+      }
+    },
+    {
+      "id": "pull-1",
+      "revision": 1,
+      "name": "Pull 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Perfect PPL Split",
+      "description": "The first pull day of Athlean-X's Perfect PPL Split, built around a heavy deadlift and back-width work.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://youtu.be/IOl42YpK_Es",
+        "label": "Watch on YouTube"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "builtIn": {
+        "eet": "58D888B5-11DD-4D8E-8343-FC0A07114744"
+      },
+      "steps": [
+        {
+          "name": "Barbell Deadlifts",
+          "sets": 1,
+          "reps": 5,
+          "rest": 10,
+          "notes": "Use 80% of your 1RM. Perform 4 warmup/ramp-up sets first."
+        },
+        {
+          "name": "Chest Supported Rows",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 10
+        },
+        {
+          "name": "DB Lat Pullovers",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10
+        },
+        {
+          "name": "DB High Pulls",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10
+        },
+        {
+          "name": "Biceps Chin Curls",
+          "sets": 1,
+          "rest": 10,
+          "rounds": 3,
+          "notes": "To failure."
+        },
+        {
+          "name": "Overhead Triceps Extensions",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10,
+          "link": true,
+          "notes": "Superset with Biceps Chin Curls."
+        },
+        {
+          "exercise": "angels-and-devils",
+          "name": "Angels and Devils",
+          "sets": 3,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 10
+        }
+      ]
+    },
+    {
+      "id": "pull-2",
+      "revision": 1,
+      "name": "Pull 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Perfect PPL Split",
+      "description": "The second pull day of Athlean-X's Perfect PPL Split, emphasizing pullups and grip-intensive rowing.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://youtu.be/IOl42YpK_Es",
+        "label": "Watch on YouTube"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "builtIn": {
+        "eet": "8B5A946C-18B0-4682-890B-996FC4320E84"
+      },
+      "steps": [
+        {
+          "name": "Snatch Grip Deadlifts",
+          "sets": 3,
+          "reps": 5,
+          "rest": 10,
+          "notes": "Use a weight you could do for 8 reps."
+        },
+        {
+          "name": "Weighted Pullups",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 10,
+          "notes": "Switch order with Snatch Grip Deadlifts if grip is compromised."
+        },
+        {
+          "name": "Alternating DB Gorilla Rows",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10,
+          "notes": "Each arm."
+        },
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Straight Arm Pushdowns",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 10
+        },
+        {
+          "name": "Barbell/EZ Curls",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 10,
+          "rounds": 3
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdowns",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10,
+          "link": true,
+          "notes": "Superset with Barbell/EZ Curls."
+        },
+        {
+          "name": "Face Pulls",
+          "sets": 3,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 10,
+          "notes": "Shown with an optional trap raise."
+        }
+      ]
+    },
+    {
+      "id": "push-1",
+      "revision": 1,
+      "name": "Push 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Perfect PPL Split",
+      "description": "The first push day of Athlean-X's Perfect PPL Split, led by a heavy bench press.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://youtu.be/HE45jVN7XKM",
+        "label": "Watch on YouTube"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "builtIn": {
+        "eet": "BC9F821B-CF49-475B-817F-753E7978CFBE"
+      },
+      "steps": [
+        {
+          "name": "Barbell Bench Press",
+          "sets": 4,
+          "reps": 4,
+          "repsMax": 6,
+          "rest": 10,
+          "notes": "Leave 1–2 reps in the tank."
+        },
+        {
+          "name": "Hi-to-Low Crossovers",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10
+        },
+        {
+          "name": "DB Shoulder Press",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 10
+        },
+        {
+          "name": "1½ Side Lateral Raises",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 10
+        },
+        {
+          "name": "Lying Tricep Extensions",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10,
+          "rounds": 3
+        },
+        {
+          "name": "DB Waiter's Curls",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10,
+          "link": true,
+          "notes": "Superset with Lying Tricep Extensions."
+        },
+        {
+          "name": "Rotator Cuff External Rotation",
+          "sets": 3,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 10
+        }
+      ]
+    },
+    {
+      "id": "push-2",
+      "revision": 1,
+      "name": "Push 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Perfect PPL Split",
+      "description": "The second push day of Athlean-X's Perfect PPL Split, led by a heavy overhead press.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://youtu.be/HE45jVN7XKM",
+        "label": "Watch on YouTube"
+      },
+      "accent": "orange",
+      "icon": "dumbbell.fill",
+      "builtIn": {
+        "eet": "AF8EB7C6-90F1-44E6-A88D-B7FE9EA2ECA9"
+      },
+      "steps": [
+        {
+          "name": "Barbell OHP",
+          "sets": 4,
+          "reps": 4,
+          "repsMax": 6,
+          "rest": 10,
+          "notes": "Leave 1–2 reps in the tank."
+        },
+        {
+          "name": "Underhand DB Bench Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 10
+        },
+        {
+          "name": "DB Abduction Rows",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 10,
+          "notes": "Each arm."
+        },
+        {
+          "exercise": "db-floor-flys",
+          "name": "DB Floor Flys",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10
+        },
+        {
+          "name": "Close Grip Bench Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 10,
+          "rounds": 3
+        },
+        {
+          "name": "DB Curl of Choice",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10,
+          "link": true,
+          "notes": "Superset with Close Grip Bench Press."
+        },
+        {
+          "name": "Pushup Plus",
+          "sets": 3,
+          "rest": 10,
+          "notes": "To failure."
+        }
+      ]
+    },
+    {
+      "id": "legs-1",
+      "revision": 1,
+      "name": "Legs 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Perfect PPL Split",
+      "description": "The first leg day of Athlean-X's Perfect PPL Split, led by a heavy squat.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://youtu.be/X6H4l9R3DnY",
+        "label": "Watch on YouTube"
+      },
+      "accent": "green",
+      "icon": "figure.strengthtraining.traditional",
+      "builtIn": {
+        "eet": "CA697F59-630E-4CDD-BED5-CBD5C8F9DF8D"
+      },
+      "steps": [
+        {
+          "name": "Barbell Squats",
+          "sets": 4,
+          "reps": 4,
+          "repsMax": 6,
+          "rest": 10,
+          "notes": "Leave 1–2 reps in the tank; increase weight as able."
+        },
+        {
+          "name": "Barbell Hip Thrusts",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 10
+        },
+        {
+          "name": "Barbell or DB Alternating Reverse Lunges",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10,
+          "notes": "Each leg."
+        },
+        {
+          "name": "DB Single Leg RDLs",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10,
+          "notes": "Each leg."
+        },
+        {
+          "name": "Standing DB Calf Raises",
+          "sets": 3,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 10,
+          "notes": "Perform one leg at a time if time allows."
+        }
+      ]
+    },
+    {
+      "id": "legs-2",
+      "revision": 1,
+      "name": "Legs 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Perfect PPL Split",
+      "description": "The second leg day of Athlean-X's Perfect PPL Split. Shares its squat, hip thrust, and lunge work with Legs 1.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://youtu.be/X6H4l9R3DnY",
+        "label": "Watch on YouTube"
+      },
+      "accent": "teal",
+      "icon": "figure.strengthtraining.traditional",
+      "builtIn": {
+        "eet": "DB9C223F-8A13-42EF-A1F5-31C8E3126CD0"
+      },
+      "steps": [
+        {
+          "name": "Barbell Squats",
+          "sets": 4,
+          "reps": 4,
+          "repsMax": 6,
+          "rest": 10,
+          "notes": "Leave 1–2 reps in the tank; increase weight as able."
+        },
+        {
+          "name": "Barbell Hip Thrusts",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 10
+        },
+        {
+          "name": "Barbell or DB Alternating Reverse Lunges",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 10,
+          "notes": "Each leg."
+        },
+        {
+          "name": "Slick Floor Bridge Curls",
+          "sets": 3,
+          "rest": 10,
+          "notes": "To failure."
+        },
+        {
+          "name": "Seated DB Calf Raises",
+          "sets": 3,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 10,
+          "notes": "Perform one leg at a time if time allows."
+        }
+      ]
+    },
+    {
+      "id": "perfect-chest-workout",
+      "revision": 1,
+      "name": "Perfect Chest Workout",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Athlean-X Perfect Workouts",
+      "description": "Upper, middle and lower chest, each pressed heavy and then taken through midline with a crossover drop set, plus a pushup finisher.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://learn.athleanx.com/articles/the-perfect-chest-workout",
+        "label": "View Article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "builtIn": {
+        "eet": "EA65CA6D-67ED-40C0-8582-3327A92D9845"
+      },
+      "steps": [
+        {
+          "name": "Barbell Bench Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 4,
+          "notes": "4 sets: 6, 8, 10, then 12 reps. Drop straight into the crossovers."
+        },
+        {
+          "name": "Horizontal Cable or Band Crossovers",
+          "sets": 1,
+          "reps": 15,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "name": "Incline Bench Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 4,
+          "notes": "4 sets: 6, 8, 10, then 12 reps."
+        },
+        {
+          "name": "Low-to-High Cable or Band Crossovers",
+          "sets": 1,
+          "reps": 15,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "name": "Weighted Dips",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 4,
+          "notes": "4 sets: 6, 8, 10, then 12 reps."
+        },
+        {
+          "name": "High-to-Low Cable or Band Crossovers",
+          "sets": 1,
+          "reps": 15,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "name": "Weighted Pushups",
+          "sets": 1,
+          "rest": 0,
+          "rounds": 3,
+          "notes": "To failure."
+        },
+        {
+          "name": "Band Crossover Pushups",
+          "sets": 1,
+          "reps": 15,
+          "rest": 90,
+          "link": true,
+          "notes": "Each side."
+        }
+      ]
+    },
+    {
+      "id": "perfect-back-workout",
+      "revision": 1,
+      "name": "Perfect Back Workout",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Athlean-X Perfect Workouts",
+      "description": "Deadlifts paired with chin-up and pull-up grips, an explosive row, focused lat work, then rotator cuff and trap finishers.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://learn.athleanx.com/articles/back-for-men/the-perfect-back-workout",
+        "label": "View Article"
+      },
+      "accent": "indigo",
+      "icon": "figure.strengthtraining.traditional",
+      "builtIn": {
+        "eet": "4B813093-4603-4037-8CA8-DBEF8695110E"
+      },
+      "steps": [
+        {
+          "name": "Deadlifts",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "rounds": 2,
+          "notes": "Set 1: 8RM, set 2: 6RM. Do a set of Straight Arm Pushdowns with each warm-up set. Rest 2 min after each set."
+        },
+        {
+          "name": "Weighted Chin-Ups",
+          "sets": 1,
+          "reps": 4,
+          "repsMax": 10,
+          "rest": 0,
+          "link": true,
+          "notes": "Set 1: 4RM weight. Set 2: half the weight for 8–10."
+        },
+        {
+          "name": "Deadlifts (Heavy)",
+          "sets": 1,
+          "reps": 4,
+          "rest": 30,
+          "rounds": 2,
+          "notes": "4RM. Rest 30 sec after each set."
+        },
+        {
+          "name": "Wide Grip Pull-Ups",
+          "sets": 1,
+          "rest": 90,
+          "link": true,
+          "notes": "Bodyweight, to failure."
+        },
+        {
+          "name": "Barbell Dead Rows",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Use a 10–12RM weight and move explosively — not to failure."
+        },
+        {
+          "name": "Alternating High Pulley Rows or Rocking Pulldowns",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Choose one. 10–12RM, to failure."
+        },
+        {
+          "name": "Hyper Y-W Combo",
+          "sets": 2,
+          "reps": 14,
+          "repsMax": 20,
+          "rest": 60,
+          "notes": "Alternate Ys and Ws every rep."
+        },
+        {
+          "name": "Barbell Shrug Ladder",
+          "sets": 1,
+          "rest": 10,
+          "notes": "Ladder 1 → 10 reps, holding the top for as many seconds as reps."
+        }
+      ]
+    },
+    {
+      "id": "perfect-shoulder-workout",
+      "revision": 1,
+      "name": "Perfect Shoulder Workout",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Athlean-X Perfect Workouts",
+      "description": "Every head of the delts through full range of motion: heavy pressing, a stretch-focused tri-set, explosive work and face pulls.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://learn.athleanx.com/articles/shoulders-for-men/the-perfect-shoulder-workout",
+        "label": "View Article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "builtIn": {
+        "eet": "83E1D441-CAA5-48AE-90D5-CFB9BC73920F"
+      },
+      "steps": [
+        {
+          "name": "Overhead Band Press (Warm-Up)",
+          "sets": 2,
+          "reps": 15,
+          "rest": 30,
+          "notes": "3-second hold each rep."
+        },
+        {
+          "name": "Overhead Press or Handstand Pushups",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "10, 8, 6, 6RM. Finish with 1 set of banded overhead DB press × 15."
+        },
+        {
+          "name": "Delt Stretch Tri-Set (21s)",
+          "sets": 3,
+          "reps": 21,
+          "rest": 90,
+          "notes": "7 reps each: front, middle, rear. 2–3 sets."
+        },
+        {
+          "name": "DB Cheat Laterals",
+          "sets": 1,
+          "rest": 0,
+          "rounds": 3,
+          "notes": "To failure, one arm at a time."
+        },
+        {
+          "exercise": "db-push-press",
+          "name": "DB Push Press",
+          "sets": 1,
+          "rest": 90,
+          "link": true,
+          "notes": "To failure, one arm at a time."
+        },
+        {
+          "name": "Cable or Band Face Pulls",
+          "sets": 3,
+          "reps": 15,
+          "rest": 60,
+          "notes": "Use the \"15 sets of 1\" concept."
+        }
+      ]
+    },
+    {
+      "id": "perfect-leg-workout",
+      "revision": 1,
+      "name": "Perfect Leg Workout",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Athlean-X Perfect Workouts",
+      "description": "Heavy squats, a posterior chain compound, split squats and lunges, adductors, and a hip band finisher.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://learn.athleanx.com/articles/legs-for-men/the-perfect-leg-workout",
+        "label": "View Article"
+      },
+      "accent": "green",
+      "icon": "figure.strengthtraining.traditional",
+      "builtIn": {
+        "eet": "2CBEAE48-2D7D-4653-80D2-F7B979218463"
+      },
+      "steps": [
+        {
+          "name": "Barbell Squats",
+          "sets": 4,
+          "reps": 5,
+          "repsMax": 25,
+          "rest": 150,
+          "notes": "5RM, 5RM, 10RM, 25RM. First a box squat touch-up set (5RM + 10%); hang from a bar 30 sec between sets."
+        },
+        {
+          "name": "Barbell Hip Thrusts or Glute-Ham Raises",
+          "sets": 4,
+          "reps": 5,
+          "repsMax": 25,
+          "rest": 120,
+          "notes": "25, 10, 5, 5."
+        },
+        {
+          "name": "DB Bulgarian Hi/Low Split Squats",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each leg. 2 sets alternating hi/low torso, then 1 bodyweight set of plyo hops to failure."
+        },
+        {
+          "name": "DB TKE Drop Lunges",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each leg."
+        },
+        {
+          "name": "DB Adductor Goblet Squats",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Each leg."
+        },
+        {
+          "name": "Hip Band Ladder Finisher",
+          "sets": 2,
+          "rest": 10,
+          "notes": "Ladder up to 10 reps. 1 or 2 rounds."
+        }
+      ]
+    },
+    {
+      "id": "perfect-biceps-workout",
+      "revision": 1,
+      "name": "Perfect Biceps Workout",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Athlean-X Perfect Workouts",
+      "description": "Overload with cheat curls and weighted chin-ups, each dropped into a second move, then stretch, band and position work.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://learn.athleanx.com/articles/the-perfect-biceps-workout",
+        "label": "View Article"
+      },
+      "accent": "purple",
+      "icon": "figure.strengthtraining.traditional",
+      "builtIn": {
+        "eet": "F1A460E7-0BD1-4208-94B1-F55A18A70CC9"
+      },
+      "steps": [
+        {
+          "name": "Barbell Cheat Curls",
+          "sets": 1,
+          "rest": 0,
+          "rounds": 3,
+          "notes": "To failure, then drop straight into drag curls."
+        },
+        {
+          "name": "Barbell Drag Curls",
+          "sets": 1,
+          "rest": 90,
+          "link": true,
+          "notes": "To failure."
+        },
+        {
+          "name": "Weighted Chin-Ups",
+          "sets": 1,
+          "rest": 0,
+          "rounds": 3,
+          "notes": "To failure, then drop into chin curls."
+        },
+        {
+          "name": "Peak Contraction Chin Curls",
+          "sets": 1,
+          "rest": 90,
+          "link": true,
+          "notes": "To failure."
+        },
+        {
+          "name": "Banded DB Curls",
+          "sets": 3,
+          "rest": 60,
+          "notes": "To failure."
+        },
+        {
+          "name": "DB Incline Curls",
+          "sets": 2,
+          "rest": 60,
+          "notes": "To failure, using the stretch reflex."
+        },
+        {
+          "name": "DB Curl Trifecta",
+          "sets": 2,
+          "reps": 24,
+          "rest": 60,
+          "notes": "Alternate positions: 8 reps in each, each arm."
+        }
+      ]
+    },
+    {
+      "id": "home-workout-a-beginner",
+      "revision": 1,
+      "name": "Home Workout A · Beginner",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Perfect Home Workout (4 Weeks)",
+      "description": "No equipment needed. Lower and upper body alternate so you never rest: one minute per exercise, straight through. Alternate A and B three days a week for a month — or start it as a 4-week plan from the Plan tab.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://learn.athleanx.com/articles/the-perfect-home-workout-one-month-plan",
+        "label": "View Article"
+      },
+      "accent": "teal",
+      "icon": "house.fill",
+      "builtIn": {
+        "eet": "4CC69940-75B6-472F-A19B-DB53C9795F52"
+      },
+      "steps": [
+        {
+          "name": "Alt. Single Leg High Box Squats",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "rounds": 2,
+          "notes": "One minute per exercise, no rest — rest/pause inside the minute if you need to."
+        },
+        {
+          "name": "1½ Bottomed Out Squats",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "jump-squats",
+          "name": "Jump Squats",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Power Pushaways",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Knee Rotational Pushups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Knee Cobra Pushups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Alt. Kickstand Heel Touch Squats",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Alt. Sprinter Lunges",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "High Plyo Sprinter Lunges",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Seated Pullups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Bodyweight Sliding Pulldowns",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "inverted-chin-curls",
+          "name": "Inverted Chin Curls",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "reverse-corkscrews",
+          "name": "Reverse Corkscrews",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Black Widow Knee Slides",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Levitation Crunches",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "angels-and-devils",
+          "name": "Angels and Devils",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 60,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "home-workout-b-beginner",
+      "revision": 1,
+      "name": "Home Workout B · Beginner",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Perfect Home Workout (4 Weeks)",
+      "description": "No equipment needed. Lower and upper body alternate so you never rest: one minute per exercise, straight through. Alternate A and B three days a week for a month — or start it as a 4-week plan from the Plan tab.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://learn.athleanx.com/articles/the-perfect-home-workout-one-month-plan",
+        "label": "View Article"
+      },
+      "accent": "teal",
+      "icon": "house.fill",
+      "builtIn": {
+        "eet": "66F9EA22-8727-44EB-98B8-E372BFABF227"
+      },
+      "steps": [
+        {
+          "name": "Slick Floor Bridge Curls",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "rounds": 2,
+          "notes": "One minute per exercise, no rest — rest/pause inside the minute if you need to."
+        },
+        {
+          "name": "Long Leg Marches",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "high-hip-bucks",
+          "name": "High Hip Bucks",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Knee Decline to Flat Pushups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Knee Bodyweight Side Lateral Raises",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Bodyweight Triceps Extensions",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Alt. Crossover Step Ups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Alt. Reverse Lunges",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Split Squat Jumps",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Seated Chinups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Inverted Rows",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Back Widows",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "ab-halos",
+          "name": "Ab Halos",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "V-Up Tucks",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Sit Up Elbow Thrusts",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Reverse Hyperextensions",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 60,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "home-workout-a-advanced",
+      "revision": 1,
+      "name": "Home Workout A · Advanced",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Perfect Home Workout (4 Weeks)",
+      "description": "No equipment needed. Lower and upper body alternate so you never rest: one minute per exercise, straight through. Alternate A and B three days a week for a month — or start it as a 4-week plan from the Plan tab.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://learn.athleanx.com/articles/the-perfect-home-workout-one-month-plan",
+        "label": "View Article"
+      },
+      "accent": "blue",
+      "icon": "house.fill",
+      "builtIn": {
+        "eet": "39FF7FCD-D503-4D41-B15D-508A440D584E"
+      },
+      "steps": [
+        {
+          "name": "Alt. Single Leg Low Box Squats",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "rounds": 3,
+          "notes": "One minute per exercise, no rest — rest/pause inside the minute if you need to."
+        },
+        {
+          "name": "1½ Bottomed Out Squats",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "jump-squats",
+          "name": "Jump Squats",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Handstand Pushups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Rotational Pushups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Cobra Pushups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Alt. Single Leg Heel Touch Squats",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Alt. Sprinter Lunges",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Low Plyo Sprinter Lunges",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "pullups",
+          "name": "Pullups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Human Pullovers",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "inverted-chin-curls",
+          "name": "Inverted Chin Curls",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "reverse-corkscrews",
+          "name": "Reverse Corkscrews",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Black Widow Knee Slides",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Levitation Crunches",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "angels-and-devils",
+          "name": "Angels and Devils",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 60,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "home-workout-b-advanced",
+      "revision": 1,
+      "name": "Home Workout B · Advanced",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Perfect Home Workout (4 Weeks)",
+      "description": "No equipment needed. Lower and upper body alternate so you never rest: one minute per exercise, straight through. Alternate A and B three days a week for a month — or start it as a 4-week plan from the Plan tab.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://learn.athleanx.com/articles/the-perfect-home-workout-one-month-plan",
+        "label": "View Article"
+      },
+      "accent": "blue",
+      "icon": "house.fill",
+      "builtIn": {
+        "eet": "481AF889-2582-47F2-A713-BB9981F7EE2B"
+      },
+      "steps": [
+        {
+          "name": "Slick Floor Bridge Curls",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "rounds": 3,
+          "notes": "One minute per exercise, no rest — rest/pause inside the minute if you need to."
+        },
+        {
+          "name": "Long Leg Marches",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "high-hip-bucks",
+          "name": "High Hip Bucks",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Variable Wall Pushups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Alt. Bodyweight Side Lateral Raises",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Bodyweight Triceps Extensions",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Alt. Crossover Step Ups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Alt. Reverse Lunges",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Split Squat Jumps",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Chinups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Inverted Rows",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Back Widows",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "ab-halos",
+          "name": "Ab Halos",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "V-Up Tucks",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Sit Up Elbow Thrusts",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Reverse Hyperextensions",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 60,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "5x5-workout-a",
+      "revision": 1,
+      "name": "5×5 Workout A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Classic 5×5",
+      "description": "The classic beginner barbell program: alternate A and B three days a week and add weight every session you complete all your reps — the app suggests the next weight for you.",
+      "credit": {
+        "name": "StrongLifts 5×5",
+        "url": "https://stronglifts.com/stronglifts-5x5/workout-program/",
+        "label": "View Article"
+      },
+      "accent": "yellow",
+      "icon": "scalemass.fill",
+      "builtIn": {
+        "eet": "74A98382-36D8-44CA-8292-13DC141A5707"
+      },
+      "steps": [
+        {
+          "name": "Barbell Squat",
+          "sets": 5,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "name": "Barbell Bench Press",
+          "sets": 5,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "name": "Barbell Row",
+          "sets": 5,
+          "reps": 5,
+          "rest": 180
+        }
+      ]
+    },
+    {
+      "id": "5x5-workout-b",
+      "revision": 1,
+      "name": "5×5 Workout B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Classic 5×5",
+      "description": "The classic beginner barbell program: alternate A and B three days a week and add weight every session you complete all your reps — the app suggests the next weight for you.",
+      "credit": {
+        "name": "StrongLifts 5×5",
+        "url": "https://stronglifts.com/stronglifts-5x5/workout-program/",
+        "label": "View Article"
+      },
+      "accent": "yellow",
+      "icon": "scalemass.fill",
+      "builtIn": {
+        "eet": "A121D6E3-CDBB-45D2-B76E-1C4DACD9F875"
+      },
+      "steps": [
+        {
+          "name": "Barbell Squat",
+          "sets": 5,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "name": "Overhead Press",
+          "sets": 5,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "name": "Deadlift",
+          "sets": 1,
+          "reps": 5,
+          "rest": 10
+        }
+      ]
+    },
+    {
+      "id": "bodyweight-recommended-routine",
+      "revision": 1,
+      "name": "Bodyweight Recommended Routine",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "description": "The r/bodyweightfitness community's starter routine: three strength pairs and a core triplet, 3×/week. Pick the hardest variation of each movement you can do for 3 sets of 5–8 with good form, and move up a variation when you hit 3×8.",
+      "credit": {
+        "name": "r/bodyweightfitness",
+        "url": "https://redditbwf.github.io/wiki/recommended_routine.html",
+        "label": "View Routine"
+      },
+      "accent": "orange",
+      "icon": "figure.core.training",
+      "builtIn": {
+        "eet": "B3612291-C225-424D-99C5-67F18E7C9F02"
+      },
+      "steps": [
+        {
+          "name": "Pull-Up Progression",
+          "sets": 1,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 90,
+          "rounds": 3,
+          "notes": "e.g. scapular pulls → negatives → pull-ups."
+        },
+        {
+          "name": "Squat Progression",
+          "sets": 1,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 90,
+          "link": true,
+          "notes": "e.g. assisted → split squat → Bulgarian → shrimp."
+        },
+        {
+          "name": "Dip Progression",
+          "sets": 1,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 90,
+          "rounds": 3,
+          "notes": "e.g. parallel bar support → negatives → dips."
+        },
+        {
+          "name": "Hinge Progression",
+          "sets": 1,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 90,
+          "link": true,
+          "notes": "e.g. Romanian deadlift → single-leg deadlift."
+        },
+        {
+          "name": "Row Progression",
+          "sets": 1,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 90,
+          "rounds": 3,
+          "notes": "e.g. vertical → incline → horizontal rows."
+        },
+        {
+          "name": "Push-Up Progression",
+          "sets": 1,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 90,
+          "link": true,
+          "notes": "e.g. incline → full → diamond → pseudo-planche."
+        },
+        {
+          "name": "Anti-Extension (e.g. Ab Wheel)",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60,
+          "rounds": 3
+        },
+        {
+          "name": "Anti-Rotation (e.g. Band Pallof Press)",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60,
+          "link": true
+        },
+        {
+          "name": "Extension (e.g. Reverse Hyperextension)",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "6-minute-bodyweight-chest",
+      "revision": 1,
+      "name": "6-Minute Bodyweight Chest",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "description": "Six straight minutes: pushups from three angles, each followed by a minute of dips. Rest/pause inside a minute if you have to, but don't stop the clock.",
+      "credit": {
+        "name": "Athlean-X",
+        "url": "https://learn.athleanx.com/articles/bodyweight-chest-workout",
+        "label": "View Article"
+      },
+      "accent": "red",
+      "icon": "flame.fill",
+      "builtIn": {
+        "eet": "C11A45C7-6116-4019-BD66-8620BEF366A9"
+      },
+      "steps": [
+        {
+          "name": "Decline Pushups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "notes": "One minute per exercise, no rest — rest/pause inside the minute if you need to."
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Flat Pushups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "name": "Incline Pushups",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 1,
+          "seconds": 60,
+          "rest": 0,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "arnold-s-20-minute-workout",
+      "revision": 1,
+      "name": "Arnold's 20 Minute Workout",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "description": "All 8 movements are linked as one circuit — complete one round of each, back-to-back, for 3 rounds total, resting 90 seconds after each round. Focus on form and full range of motion, not speed.",
+      "credit": {
+        "name": "Box Life Magazine",
+        "url": "https://boxlifemagazine.com/arnold-new-workout/",
+        "label": "View Article"
+      },
+      "accent": "yellow",
+      "icon": "flame.fill",
+      "builtIn": {
+        "eet": "3EAF8D94-25A3-4DBD-8DBF-7B92B199865D"
+      },
+      "steps": [
+        {
+          "exercise": "db-goblet-squats",
+          "name": "DB Goblet Squats",
+          "sets": 1,
+          "reps": 10,
+          "rest": 10,
+          "rounds": 3
+        },
+        {
+          "name": "DB Single Arm Row (Right Arm)",
+          "sets": 1,
+          "reps": 10,
+          "rest": 10,
+          "link": true
+        },
+        {
+          "name": "DB Single Arm Row (Left Arm)",
+          "sets": 1,
+          "reps": 10,
+          "rest": 10,
+          "link": true
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "DB Romanian Deadlift",
+          "sets": 1,
+          "reps": 10,
+          "rest": 10,
+          "link": true
+        },
+        {
+          "exercise": "db-push-press",
+          "name": "DB Push Press",
+          "sets": 1,
+          "reps": 10,
+          "rest": 10,
+          "link": true
+        },
+        {
+          "name": "DB Suitcase Carry (Right Arm)",
+          "sets": 1,
+          "seconds": 30,
+          "rest": 10,
+          "link": true
+        },
+        {
+          "name": "DB Suitcase Carry (Left Arm)",
+          "sets": 1,
+          "seconds": 30,
+          "rest": 10,
+          "link": true
+        },
+        {
+          "exercise": "bear-crawl",
+          "name": "Bear Crawl",
+          "sets": 1,
+          "seconds": 30,
+          "rest": 90,
+          "link": true
+        }
+      ]
+    }
+  ]
+}

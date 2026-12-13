@@ -797,6 +797,9 @@ struct WorkoutGeneratorView: View {
             await catalog.refresh()
         }
         .task {
+            await RoutineFeed.shared.refresh()
+        }
+        .task {
             await hrZones.refreshFromHealthKit()
         }
         .confirmationDialog("Select Video Mode", isPresented: $showVideoModePrompt, titleVisibility: .visible) {
