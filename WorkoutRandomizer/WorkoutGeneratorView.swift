@@ -5,6 +5,7 @@
 //  Extracted from WorkoutRandomizer.swift — no behaviour change.
 
 import SwiftUI
+import FitnessData
 internal import UniformTypeIdentifiers
 import Observation
 #if canImport(AVFoundation)
