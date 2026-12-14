@@ -393,6 +393,17 @@ struct SavedRoutinesView: View {
                 .accessibilityIdentifier("saved.history")
             }
 
+            // Routines added on the website (fitness/v1/routines.json). Browse them and tap Add
+            // to copy one into My Routines.
+            Section {
+                NavigationLink {
+                    BrowseRoutinesView()
+                } label: {
+                    BrowseRoutinesRow()
+                }
+                .accessibilityIdentifier("saved.browse")
+            }
+
             Section("Built-in") {
                 ForEach(grouped.builtIn) { folder in
                     NavigationLink {
@@ -779,7 +790,7 @@ struct SaveRoutinePromptView: View {
     }
 }
 
-private struct RoutineRow: View {
+struct RoutineRow: View {
     let routine: SavedWorkoutRoutine
 
     var body: some View {

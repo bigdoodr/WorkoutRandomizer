@@ -32,9 +32,10 @@ final class RoutineFeed {
         inbox = FeedInbox.load(from: .standard, key: Self.inboxKey)
     }
 
-    /// Check the site for a newer routine file. Call this on app launch.
-    func refresh() async {
-        switch await Self.routineFile.refresh(force: FitnessSource.isOverridden()) {
+    /// Check the site for a newer routine file. Call this on app launch; pass `force` when the
+    /// person asks (pull to refresh), which skips the once-a-day limit.
+    func refresh(force: Bool = false) async {
+        switch await Self.routineFile.refresh(force: force || FitnessSource.isOverridden()) {
         case .updated(let newer):
             file = newer
         case .failed(let error):
@@ -48,6 +49,14 @@ final class RoutineFeed {
 
     /// Every routine in the file that this app can play.
     var routines: [FeedRoutine] { file?.routines(for: .workoutRandomizer) ?? [] }
+
+    /// What the Browse screen lists: routines from the site that aren't built into the app.
+    var browsable: [FeedRoutine] {
+        routines.filter { $0.builtInID(for: .workoutRandomizer) == nil && SavedWorkoutRoutine(feed: $0) != nil }
+    }
+
+    /// How many of those aren't in Saved yet.
+    var notYetAddedCount: Int { browsable.filter { !isInSaved($0) }.count }
 
     /// Routines not yet added to Saved, not deleted, and not already built into the app.
     var pending: [FeedRoutine] {

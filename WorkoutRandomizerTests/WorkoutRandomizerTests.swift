@@ -497,6 +497,11 @@ struct RoutineFeedTests {
         #expect(RoutineFeed.shared.pending.allSatisfy { !builtInNames.contains($0.name) })
     }
 
+    @Test func browseListsNoBuiltIns() {
+        let builtInNames = Set(PreloadedRoutines.all.map(\.name))
+        #expect(RoutineFeed.shared.browsable.allSatisfy { !builtInNames.contains($0.name) })
+    }
+
     @Test func everyFeedRoutineConverts() {
         for routine in RoutineFeed.shared.routines {
             #expect(SavedWorkoutRoutine(feed: routine) != nil, "\(routine.name) can't be played here")
