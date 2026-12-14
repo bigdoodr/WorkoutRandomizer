@@ -1,0 +1,90 @@
+# Starts an Xcode Cloud build of Bodyweight WorkoutRandomizer for internal TestFlight.
+#
+# Xcode Cloud does the build, signing and upload; this only tells it to start, through the App Store Connect
+# API (.github/scripts/xcode_cloud.py). It runs on a GitHub-hosted Linux runner, so no Mac is needed.
+#
+# Ways to start it:
+#   - Actions > "Xcode Cloud TestFlight" > Run workflow. Pick a branch, or type any branch or tag in "ref".
+#   - Push a tag that starts with testflight- (for example testflight-3.1-1).
+#   - Run it with "what" set to list to see the Xcode Cloud workflows and branches it can use.
+#
+# Before the first run (only once):
+#   - Secrets KEY_ID, ISSUER_ID and BAE64_P8 (the .p8 key, base64) for an App Store Connect API key with
+#     the Admin or App Manager role. These are the same names Hull Breaker uses, so the same key works.
+#   - An Xcode Cloud workflow named in XCODE_CLOUD_WORKFLOW below, with an Archive action, a Manual Start
+#     condition that covers the branches (and testflight- tags) you'll start, and a TestFlight Internal
+#     Testing post-action that names the internal group.
+
+name: Xcode Cloud TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: Start a build, or only list the Xcode Cloud workflows and branches
+        type: choice
+        options: [start, list]
+        default: start
+      ref:
+        description: Branch or tag for Xcode Cloud to build (blank means the branch picked above)
+        required: false
+        default: ''
+      xcode_cloud_workflow:
+        description: Xcode Cloud workflow to start (blank means the default below)
+        required: false
+        default: ''
+      clean:
+        description: Clean build (skip Xcode Cloud's cache)
+        type: boolean
+        default: false
+      wait:
+        description: Follow the build until Xcode Cloud finishes it, and fail if it fails
+        type: boolean
+        default: true
+  push:
+    tags: ['testflight-*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xcode-cloud-${{ inputs.ref || github.ref }}
+  cancel-in-progress: false
+
+env:
+  ASC_BUNDLE_ID: rocks.scruggsfam.productions.WorkoutRandomizer
+  XCODE_CLOUD_WORKFLOW: TestFlight Internal
+
+jobs:
+  xcode-cloud:
+    name: ${{ inputs.what == 'list' && 'List Xcode Cloud workflows' || 'Start Xcode Cloud build' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github
+
+      - name: Talk to App Store Connect
+        env:
+          P8: ${{ secrets.BAE64_P8 }}
+          ASC_KEY_ID: ${{ secrets.KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ISSUER_ID }}
+          WHAT: ${{ inputs.what || 'start' }}
+          REF: ${{ inputs.ref || github.ref }}
+          FLOW: ${{ inputs.xcode_cloud_workflow }}
+          CLEAN: ${{ inputs.clean }}
+          WAIT: ${{ github.event_name == 'push' || inputs.wait }}
+        run: |
+          export ASC_KEY_PATH="$RUNNER_TEMP/asc.p8"
+          trap 'rm -f "$ASC_KEY_PATH"' EXIT
+          printf '%s' "$P8" | base64 --decode > "$ASC_KEY_PATH"
+          chmod 600 "$ASC_KEY_PATH"
+          if [ "$WHAT" = list ]; then
+            python3 .github/scripts/xcode_cloud.py list
+            exit 0
+          fi
+          args=(start --workflow "${FLOW:-$XCODE_CLOUD_WORKFLOW}" --ref "$REF" --timeout 100)
+          if [ "$CLEAN" = true ]; then args+=(--clean); fi
+          if [ "$WAIT" = true ]; then args+=(--wait); fi
+          python3 .github/scripts/xcode_cloud.py "${args[@]}"
