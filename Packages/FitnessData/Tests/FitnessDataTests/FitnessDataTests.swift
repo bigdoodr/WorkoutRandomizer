@@ -257,8 +257,9 @@ final class RealFileTests: XCTestCase {
         let raw = try JSONSerialization.jsonObject(with: data) as! [String: Any]
         XCTAssertEqual(file.routines.count, (raw["routines"] as! [Any]).count, "every routine decodes")
         XCTAssertEqual(file.routines(for: .workoutRandomizer).count, file.routines.filter { $0.apps.contains(.workoutRandomizer) }.count)
-        // With nothing seen yet, nothing is pending: today's file only holds the apps' built-ins.
-        XCTAssertTrue(FeedInbox().pending(in: file, app: .exerciseTimer).isEmpty)
-        XCTAssertTrue(FeedInbox().pending(in: file, app: .workoutRandomizer).isEmpty)
+        // A built-in routine is never pending: it's already in the app.
+        for app in FitnessApp.allCases {
+            XCTAssertTrue(FeedInbox().pending(in: file, app: app).allSatisfy { $0.builtInID(for: app) == nil })
+        }
     }
 }
