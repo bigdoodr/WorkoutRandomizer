@@ -1,7 +1,17 @@
 // ExerciseCatalog.swift
-// Manages the exercise catalog with remote fetch from GitHub Pages and bundled fallback.
-// When new exercises/videos are added to the site, the app picks them up automatically.
+// Manages the exercise catalog. It comes from the site's exercise database,
+// fitness/v1/exercises.json, through the shared FitnessData package: the copy bundled in the
+// app, the last download, and a fresh check at most once a day. When new exercises/videos are
+// added to the site, the app picks them up automatically.
+//
+// The old catalog file (/exercises.json, bundled as exercises.json) is kept only as a last
+// resort, for a build whose new file is missing or unreadable.
+//
+// Test builds can read a draft branch: add the launch argument
+//   -FitnessDataBaseURL https://raw.githubusercontent.com/bigdoodr/bigdoodr.github.io/<branch>/fitness/v1/
+// (see Packages/FitnessData/README.md). Such builds check for a new file on every launch.
 
+import FitnessData
 import Foundation
 import Observation
 
@@ -120,93 +130,73 @@ final class ExerciseCatalog {
         return result
     }
 
-    private static let remoteURL = URL(string: "https://bigdoodr.github.io/exercises.json")!
-    private static let cacheFileName = "exercises_cache.json"
+    /// The site's exercise database, read through the shared package.
+    private static let databaseFile = RemoteFile<ExerciseFile>(
+        fileName: "exercises.json",
+        bundledData: { Bundle.main.url(forResource: "fitness-exercises", withExtension: "json").flatMap { try? Data(contentsOf: $0) } }
+    )
 
     private init() {
         // Load the best available data synchronously so the UI is never empty:
-        // 1. Try disk cache (may be newer than bundle)
-        // 2. Fall back to bundled exercises.json
-        if let cached = Self.loadFromDiskCache() {
-            data = Self.backfillMetadata(cached)
+        // 1. The exercise database: its last download or the bundled copy, whichever is newer
+        // 2. The old catalog file (bundled exercises.json), only if the database can't be read
+        if let local = Self.databaseFile.loadLocal(), let converted = Self.catalogData(from: local.file) {
+            data = converted
         } else {
             data = Self.loadBundled()
         }
     }
 
-    /// Fetch the latest catalog from the remote server. Call this on app launch.
+    /// Check the site for a newer exercise database. Call this on app launch.
     func refresh() async {
         isLoading = true
         lastError = nil
 
-        do {
-            let (jsonData, _) = try await URLSession.shared.data(from: Self.remoteURL)
-            let decoded = Self.backfillMetadata(try JSONDecoder().decode(CatalogData.self, from: jsonData))
-            // Only update if the data actually changed
-            if decoded != data {
+        switch await Self.databaseFile.refresh(force: FitnessSource.isOverridden()) {
+        case .updated(let file):
+            if let decoded = Self.catalogData(from: file), decoded != data {
                 data = decoded
             }
-            // Cache to disk for next cold launch
-            Self.saveToDiskCache(jsonData)
-            lastError = nil
-        } catch {
-            // Remote fetch failed — the app continues with cached/bundled data
+        case .failed(let error):
+            // The app continues with the downloaded or bundled copy.
             lastError = error
-            print("ExerciseCatalog: remote fetch failed — using cached data. Error: \(error.localizedDescription)")
+            print("ExerciseCatalog: exercise database check failed, using the local copy. Error: \(error.localizedDescription)")
+        case .ignored(let reason):
+            print("ExerciseCatalog: ignored a download: \(reason)")
+        case .skipped, .unchanged:
+            break
         }
 
         isLoading = false
     }
 
-    // MARK: - Metadata Backfill
-
-    /// The remote catalog may lag behind the app bundle and omit newer per-exercise
-    /// metadata. Fill in any missing values from the bundled catalog, matched by
-    /// exercise name, so features like "Both Sides", "Move/Hold" and focus-matched
-    /// warm-ups keep working
-    /// regardless of which catalog source is active.
-    private static func backfillMetadata(_ incoming: CatalogData) -> CatalogData {
-        let bundled = loadBundled()
-
-        var bundledSingleSided: [String: Bool] = [:]
-        var bundledIsMovement: [String: Bool] = [:]
-        var bundledAdditionalCategories: [String: [String]] = [:]
-        var bundledRelatedFocusAreas: [String: [String]] = [:]
-        for (_, difficultyDict) in bundled.exercises {
-            for (_, exerciseList) in difficultyDict {
-                for exercise in exerciseList {
-                    if let flag = exercise.singleSided { bundledSingleSided[exercise.name] = flag }
-                    if let flag = exercise.isMovement { bundledIsMovement[exercise.name] = flag }
-                    if let cats = exercise.additionalCategories { bundledAdditionalCategories[exercise.name] = cats }
-                    if let areas = exercise.relatedFocusAreas { bundledRelatedFocusAreas[exercise.name] = areas }
-                }
-            }
-        }
-
-        let mergedExercises = incoming.exercises.mapValues { difficultyDict in
-            difficultyDict.mapValues { exerciseList in
-                exerciseList.map { exercise in
-                    CatalogExercise(
-                        name: exercise.name,
-                        videoPath: exercise.videoPath,
-                        equipment: exercise.equipment,
-                        singleSided: exercise.singleSided ?? bundledSingleSided[exercise.name],
-                        isMovement: exercise.isMovement ?? bundledIsMovement[exercise.name],
-                        additionalCategories: exercise.additionalCategories ?? bundledAdditionalCategories[exercise.name],
-                        relatedFocusAreas: exercise.relatedFocusAreas ?? bundledRelatedFocusAreas[exercise.name]
-                    )
-                }
-            }
-        }
+    /// WorkoutRandomizer's catalog as the exercise database describes it.
+    private static func catalogData(from file: ExerciseFile) -> CatalogData? {
+        guard let catalog = WorkoutRandomizerCatalog(file), !catalog.exercises.isEmpty else { return nil }
         return CatalogData(
-            focusAreas: incoming.focusAreas,
-            difficulties: incoming.difficulties,
-            exercises: mergedExercises
+            focusAreas: catalog.focusAreas,
+            difficulties: catalog.difficulties,
+            exercises: catalog.exercises.mapValues { levels in
+                levels.mapValues { entries in
+                    entries.map {
+                        CatalogExercise(
+                            name: $0.name,
+                            videoPath: $0.videoPath,
+                            equipment: $0.equipment,
+                            singleSided: $0.singleSided,
+                            isMovement: $0.isMovement,
+                            additionalCategories: $0.additionalCategories,
+                            relatedFocusAreas: $0.relatedFocusAreas
+                        )
+                    }
+                }
+            }
         )
     }
 
-    // MARK: - Bundled Fallback
+    // MARK: - Last-resort fallback
 
+    /// The old catalog file bundled in the app.
     private static func loadBundled() -> CatalogData {
         guard let url = Bundle.main.url(forResource: "exercises", withExtension: "json"),
               let jsonData = try? Data(contentsOf: url),
@@ -214,30 +204,5 @@ final class ExerciseCatalog {
             fatalError("Missing or invalid bundled exercises.json — the app cannot function without exercise data.")
         }
         return decoded
-    }
-
-    // MARK: - Disk Cache
-
-    private static var cacheFileURL: URL {
-        let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-        return caches.appendingPathComponent(cacheFileName)
-    }
-
-    private static func loadFromDiskCache() -> CatalogData? {
-        let url = cacheFileURL
-        guard FileManager.default.fileExists(atPath: url.path),
-              let jsonData = try? Data(contentsOf: url),
-              let decoded = try? JSONDecoder().decode(CatalogData.self, from: jsonData) else {
-            return nil
-        }
-        return decoded
-    }
-
-    private static func saveToDiskCache(_ jsonData: Data) {
-        do {
-            try jsonData.write(to: cacheFileURL, options: .atomic)
-        } catch {
-            print("ExerciseCatalog: failed to write cache — \(error.localizedDescription)")
-        }
     }
 }

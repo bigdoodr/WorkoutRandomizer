@@ -20,20 +20,50 @@ trap 'rm -f "$DOWNLOAD"' EXIT
 
 warn() { echo "warning: exercises.json not refreshed: $1. Keeping the copy in the repo."; exit 0; }
 
-[[ -f "$BUNDLED" ]] || warn "$BUNDLED is missing"
+# Runs in a subshell, so warn() ends only this step.
+(
+    [[ -f "$BUNDLED" ]] || warn "$BUNDLED is missing"
 
-curl --fail --silent --show-error --location --retry 3 --max-time 60 \
-    --output "$DOWNLOAD" "$CATALOG_URL" || warn "download from $CATALOG_URL failed"
+    curl --fail --silent --show-error --location --retry 3 --max-time 60 \
+        --output "$DOWNLOAD" "$CATALOG_URL" || warn "download from $CATALOG_URL failed"
 
-# The app stops at launch if the bundled catalog doesn't decode, so check the shape first.
-plutil -convert json -o /dev/null -- "$DOWNLOAD" 2>/dev/null || warn "the download is not valid JSON"
-for key in focusAreas difficulties exercises; do
-    plutil -extract "$key" json -o /dev/null -- "$DOWNLOAD" 2>/dev/null || warn "the download has no \"$key\""
-done
+    # The app stops at launch if the bundled catalog doesn't decode, so check the shape first.
+    plutil -convert json -o /dev/null -- "$DOWNLOAD" 2>/dev/null || warn "the download is not valid JSON"
+    for key in focusAreas difficulties exercises; do
+        plutil -extract "$key" json -o /dev/null -- "$DOWNLOAD" 2>/dev/null || warn "the download has no \"$key\""
+    done
 
-if cmp -s "$DOWNLOAD" "$BUNDLED"; then
-    echo "exercises.json: the repo copy already matches $CATALOG_URL."
-else
-    cp "$DOWNLOAD" "$BUNDLED"
-    echo "exercises.json: replaced the repo copy with $CATALOG_URL for this build."
-fi
+    if cmp -s "$DOWNLOAD" "$BUNDLED"; then
+        echo "exercises.json: the repo copy already matches $CATALOG_URL."
+    else
+        cp "$DOWNLOAD" "$BUNDLED"
+        echo "exercises.json: replaced the repo copy with $CATALOG_URL for this build."
+    fi
+)
+
+# The exercise database and the routine file (fitness/v1 on the site) are read through the
+# FitnessData package, which also downloads newer copies at launch. Bundle the site's current
+# copies the same way, keeping the repo copies if a download fails or doesn't look right.
+refresh_fitness_file() {
+    local name="$1" list="$2"
+    local url="https://bigdoodr.github.io/fitness/v1/$name"
+    local bundled="$REPO_ROOT/WorkoutRandomizer/fitness-$name"
+    local download
+    download="$(mktemp "${TMPDIR:-/tmp}/fitness-$name.XXXXXX")"
+    if ! curl --fail --silent --show-error --location --retry 3 --max-time 60 --output "$download" "$url"; then
+        echo "warning: fitness-$name not refreshed: download from $url failed. Keeping the copy in the repo."
+    elif ! plutil -convert json -o /dev/null -- "$download" 2>/dev/null; then
+        echo "warning: fitness-$name not refreshed: the download is not valid JSON. Keeping the copy in the repo."
+    elif ! plutil -extract format json -o /dev/null -- "$download" 2>/dev/null \
+        || ! plutil -extract "$list" json -o /dev/null -- "$download" 2>/dev/null; then
+        echo "warning: fitness-$name not refreshed: the download has no \"format\" or \"$list\". Keeping the copy in the repo."
+    elif cmp -s "$download" "$bundled"; then
+        echo "fitness-$name: the repo copy already matches $url."
+    else
+        cp "$download" "$bundled"
+        echo "fitness-$name: replaced the repo copy with $url for this build."
+    fi
+    rm -f "$download"
+}
+refresh_fitness_file exercises.json exercises
+refresh_fitness_file routines.json routines

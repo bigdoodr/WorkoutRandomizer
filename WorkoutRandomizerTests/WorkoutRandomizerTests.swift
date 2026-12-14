@@ -467,3 +467,44 @@ struct LiveWatchSessionTests {
     }
 }
 
+
+/// The routine file on the site (bundled as fitness-routines.json) carries copies of the
+/// built-in routines, marked `builtIn`, so both apps and the site agree on them. These tests
+/// keep the copies honest and make sure a built-in is never added to Saved a second time.
+@MainActor
+struct RoutineFeedTests {
+    private func steps(_ r: SavedWorkoutRoutine) -> [String] {
+        r.exercises.map { "\($0.name)|\($0.duration)|\($0.restDuration)|\($0.singleSided)|\($0.restAfterEachSide)|\($0.moveType)" }
+    }
+
+    @Test func builtInsMatchTheFile() throws {
+        let feed = RoutineFeed.shared.routines
+        for builtIn in PreloadedRoutines.all {
+            let entry = try #require(feed.first { $0.name == builtIn.name }, "\(builtIn.name) is missing from the routine file")
+            let converted = try #require(SavedWorkoutRoutine(feed: entry))
+            #expect(steps(converted) == steps(builtIn), "\(builtIn.name) differs from the routine file")
+            #expect(converted.routineDescription == builtIn.routineDescription)
+            #expect(converted.source == builtIn.source)
+            #expect(converted.accentColorName == builtIn.accentColorName)
+            #expect(converted.systemImage == builtIn.systemImage)
+            #expect(converted.category == builtIn.category)
+            #expect(converted.kind == builtIn.kind)
+        }
+    }
+
+    @Test func builtInsAreNeverPending() {
+        let builtInNames = Set(PreloadedRoutines.all.map(\.name))
+        #expect(RoutineFeed.shared.pending.allSatisfy { !builtInNames.contains($0.name) })
+    }
+
+    @Test func browseListsNoBuiltIns() {
+        let builtInNames = Set(PreloadedRoutines.all.map(\.name))
+        #expect(RoutineFeed.shared.browsable.allSatisfy { !builtInNames.contains($0.name) })
+    }
+
+    @Test func everyFeedRoutineConverts() {
+        for routine in RoutineFeed.shared.routines {
+            #expect(SavedWorkoutRoutine(feed: routine) != nil, "\(routine.name) can't be played here")
+        }
+    }
+}
