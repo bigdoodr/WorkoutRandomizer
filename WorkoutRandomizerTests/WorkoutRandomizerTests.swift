@@ -8,6 +8,7 @@
 import Foundation
 import HealthKit
 import Testing
+import FitnessData
 @testable import WorkoutRandomizer
 
 struct WorkoutRandomizerTests {

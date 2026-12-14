@@ -1,4 +1,5 @@
 import SwiftUI
+import FitnessData
 import AVKit
 internal import UniformTypeIdentifiers
 #if canImport(AVFoundation)
