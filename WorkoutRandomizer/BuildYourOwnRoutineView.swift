@@ -7,6 +7,7 @@
 //  edits, and deletes through the exact same SavedRoutineStore / SavedRoutineDetailView
 //  pipeline "My Routines" already uses.
 
+import FitnessData
 import SwiftUI
 
 /// The exercises queued for "Build Your Own," shared across the Exercises, My Exercises, and
@@ -161,6 +162,7 @@ struct BuildYourOwnRoutineView: View {
                     }
                 }
             }
+            .groupedFormOnMac()
             .navigationTitle("Build Your Own")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -187,6 +189,7 @@ struct BuildYourOwnRoutineView: View {
                 }
             }
         }
+        .macSheetSize(minWidth: 560, minHeight: 680)
     }
 
     private var accentColor: Color {
@@ -354,18 +357,28 @@ private struct ExercisePickerSheet: View {
         catalog.focusAreas.filter { Self.stretchAreaNames.contains($0) }.sorted()
     }
 
+    private var searchKey: SearchKey? {
+        let key = SearchKey(searchText)
+        return key.compact.isEmpty ? nil : key
+    }
+
+    /// Same matching as the Exercises tab: case, spacing and punctuation don't matter, and an
+    /// exercise's other names in the exercise database count.
+    private func matches(_ name: String, _ typed: SearchKey) -> Bool {
+        if SearchKey(name).rank(for: typed) != nil { return true }
+        let aliases = catalog.entry(named: name)?.aliases ?? []
+        return aliases.contains { SearchKey($0).rank(for: typed) != nil }
+    }
+
     private func items(for area: String) -> [Exercise] {
         let all = (catalog.exercises[area] ?? [:]).values.flatMap { $0 }
-        let filtered = searchText.isEmpty
-            ? all
-            : all.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+        let filtered = searchKey.map { typed in all.filter { matches($0.name, typed) } } ?? all
         return filtered.sorted { $0.name < $1.name }
     }
 
     private var filteredCustomExercises: [UserExercise] {
-        searchText.isEmpty
-            ? customExercises
-            : customExercises.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+        guard let typed = searchKey else { return customExercises }
+        return customExercises.filter { SearchKey($0.name).rank(for: typed) != nil }
     }
 
     var body: some View {
@@ -446,6 +459,7 @@ private struct ExercisePickerSheet: View {
                 }
             }
         }
+        .macSheetSize(minWidth: 460, minHeight: 600)
     }
 }
 

@@ -253,4 +253,66 @@ public struct ExerciseLibrary: Sendable {
     static func nameKey(_ name: String) -> String {
         name.lowercased().split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
     }
+
+    // MARK: Search
+
+    /// One result of `search`.
+    public struct NameMatch: Equatable, Sendable {
+        public let exercise: ExerciseEntry
+        /// The name or alias that matched: the exercise's own name unless only an alias did.
+        public let matchedName: String
+    }
+
+    /// Exercises whose name or an alias matches `query` as someone types it, best first:
+    /// the whole name, then names that start with the query, then names where every typed word
+    /// starts a word of the name, then names that contain the query anywhere. Case, accents,
+    /// spacing and punctuation don't matter, so "push up" finds Push-Ups. Only exercises
+    /// `app` can use, each at most once.
+    public func search(_ query: String, app: FitnessApp, limit: Int = 8) -> [NameMatch] {
+        let typed = SearchKey(query)
+        guard !typed.compact.isEmpty else { return [] }
+        var best: [(match: NameMatch, rank: Int, isAlias: Bool)] = []
+        for entry in file.exercises where entry.apps.contains(app) {
+            var found: (name: String, rank: Int, isAlias: Bool)?
+            for (offset, name) in ([entry.name] + (entry.aliases ?? [])).enumerated() {
+                guard let rank = SearchKey(name).rank(for: typed) else { continue }
+                if found == nil || rank < found!.rank { found = (name, rank, offset > 0) }
+            }
+            if let found {
+                best.append((NameMatch(exercise: entry, matchedName: found.name), found.rank, found.isAlias))
+            }
+        }
+        best.sort { a, b in
+            if a.rank != b.rank { return a.rank < b.rank }
+            if a.isAlias != b.isAlias { return !a.isAlias }
+            if a.match.exercise.name.count != b.match.exercise.name.count {
+                return a.match.exercise.name.count < b.match.exercise.name.count
+            }
+            return a.match.exercise.name.localizedCaseInsensitiveCompare(b.match.exercise.name) == .orderedAscending
+        }
+        return best.prefix(limit).map { $0.match }
+    }
+}
+
+/// A name reduced for matching: lower case, no accents, punctuation as spaces. Apps use it to
+/// rank their own names (such as custom exercises) the same way `search` ranks the file's.
+public struct SearchKey: Equatable, Sendable {
+    public let words: [String]
+    /// The words run together, so "pushups" and "push-ups" compare equal.
+    public let compact: String
+
+    public init(_ text: String) {
+        let folded = text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+        words = folded.split(whereSeparator: { !($0.isLetter || $0.isNumber) }).map(String.init)
+        compact = words.joined()
+    }
+
+    /// How well this name matches what was typed (lower is better), or nil when it doesn't.
+    public func rank(for typed: SearchKey) -> Int? {
+        if compact == typed.compact { return 0 }
+        if compact.hasPrefix(typed.compact) { return 1 }
+        if typed.words.allSatisfy({ t in words.contains { $0.hasPrefix(t) } }) { return 2 }
+        if compact.contains(typed.compact) { return 3 }
+        return nil
+    }
 }

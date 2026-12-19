@@ -127,6 +127,7 @@ struct AddExerciseView: View {
                     .pickerStyle(.segmented)
                 }
             }
+            .groupedFormOnMac()
             .navigationTitle("Add Exercise")
 #if os(iOS) || os(visionOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -162,5 +163,6 @@ struct AddExerciseView: View {
                 if selectedFocus.isEmpty { selectedFocus = focusAreas.first ?? "" }
             }
         }
+        .macSheetSize(minWidth: 460, minHeight: 360)
     }
 }

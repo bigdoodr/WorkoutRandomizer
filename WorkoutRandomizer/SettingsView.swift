@@ -122,6 +122,7 @@ struct SettingsView: View {
                     Text("Walks through every feature. A new release shows only what changed in it; this shows all of it.")
                 }
             }
+            .groupedFormOnMac()
             .navigationTitle("Settings")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

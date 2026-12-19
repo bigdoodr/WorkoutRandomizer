@@ -1,6 +1,8 @@
 // ExercisesView.swift
-// Shows all exercises grouped by Focus Area and Difficulty with simple filtering and video playback
+// Shows all exercises grouped by Focus Area and Difficulty, with search, filters, and a detail
+// sheet per exercise (demo video plus how-to cues from the exercise database)
 
+import FitnessData
 import SwiftUI
 #if canImport(AVKit)
 import AVKit
@@ -89,11 +91,10 @@ struct ExercisesView: View {
             .sorted { $0.exercise.name < $1.exercise.name }
     }
 
-    @State private var sheetEntry: CatalogEntry? = nil
-    @State private var sheetPlayer: AVPlayer? = nil
-    @State private var isPresentingVideo: Bool = false
-    @State private var statusObservation: NSKeyValueObservation? = nil
-    @State private var isLoadingVideo: Bool = false
+    /// The exercise whose detail sheet (video and how-to) is open.
+    @State private var detailEntry: CatalogEntry? = nil
+    @State private var searchText = ""
+    @State private var catalog = ExerciseCatalog.shared
 
     private var regularAreas: [String] {
         exercisesByArea.keys.filter { !Self.stretchAreaNames.contains($0) }.sorted()
@@ -116,11 +117,27 @@ struct ExercisesView: View {
         }
     }
 
+    private var searchKey: SearchKey? {
+        let key = SearchKey(searchText)
+        return key.compact.isEmpty ? nil : key
+    }
+
+    /// Whether the exercise's name, or one of its other names in the exercise database, matches
+    /// what's typed in the search field. Case, spacing and punctuation don't matter, so
+    /// "pushup" finds Push-Ups.
+    private func matchesSearch(_ entry: CatalogEntry, _ typed: SearchKey) -> Bool {
+        if SearchKey(entry.exercise.name).rank(for: typed) != nil { return true }
+        let aliases = catalog.entry(named: entry.exercise.name)?.aliases ?? []
+        return aliases.contains { SearchKey($0).rank(for: typed) != nil }
+    }
+
     private var filteredCatalog: [CatalogEntry] {
-        flattenedCatalog.filter { entry in
+        let typed = searchKey
+        return flattenedCatalog.filter { entry in
             let matchesArea = (selectedArea == "All") || (entry.focusArea == selectedArea)
             let matchesDifficulty = (selectedDifficulty == "All") || (entry.difficulty == selectedDifficulty)
-            return matchesArea && matchesDifficulty
+            guard matchesArea && matchesDifficulty else { return false }
+            return typed.map { matchesSearch(entry, $0) } ?? true
         }
         .sorted { lhs, rhs in
             if lhs.focusArea != rhs.focusArea { return lhs.focusArea < rhs.focusArea }
@@ -129,52 +146,6 @@ struct ExercisesView: View {
         }
     }
     
-    private func prepareAndPresent(entry: CatalogEntry) {
-        // Prevent overlapping presentations
-        guard !isPresentingVideo else { return }
-        guard let url = VideoManager.shared.url(for: entry.exercise.name) else { return }
-
-        // Present the sheet immediately with a loading placeholder
-        isPresentingVideo = true
-        isLoadingVideo = true
-        sheetPlayer = nil
-        sheetEntry = entry
-
-#if canImport(AVKit)
-        let item = AVPlayerItem(url: url)
-        let player = AVPlayer(playerItem: item)
-        player.isMuted = true
-        player.automaticallyWaitsToMinimizeStalling = false
-
-        // Use public KVO on status (retain observation in state so it lives past this function scope)
-        statusObservation = item.observe(\.status, options: [.initial, .new]) { _, _ in
-            if item.status == .readyToPlay {
-                statusObservation?.invalidate()
-                statusObservation = nil
-                DispatchQueue.main.async {
-                    // Start playback and then swap the player into the sheet after a short delay
-                    player.play()
-                    // Give the player layer a moment to produce a frame before swapping in
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                        sheetPlayer = player
-                        isLoadingVideo = false
-                    }
-                }
-            } else if item.status == .failed {
-                statusObservation?.invalidate()
-                statusObservation = nil
-                DispatchQueue.main.async {
-                    isPresentingVideo = false
-                }
-            }
-        }
-        _ = statusObservation
-#else
-        // Non-AVKit platforms: do nothing
-        return
-#endif
-    }
-
     var body: some View {
         List {
             // Banner: distinguish mode-disabled vs. no recordings for this selection
@@ -209,7 +180,7 @@ struct ExercisesView: View {
                         if !items.isEmpty {
                             ForEach(items, id: \.exercise.name) { entry in
                                 ExerciseRow(entry: entry, isStretch: false) {
-                                    prepareAndPresent(entry: entry)
+                                    detailEntry = entry
                                 }
                             }
                         }
@@ -231,13 +202,19 @@ struct ExercisesView: View {
                             .listRowBackground(Color.teal.opacity(0.06))
                         ForEach(stretchItemsForArea(area), id: \.exercise.name) { entry in
                             ExerciseRow(entry: entry, isStretch: true) {
-                                prepareAndPresent(entry: entry)
+                                detailEntry = entry
                             }
                         }
                     }
                 }
             }
         }
+        .overlay {
+            if searchKey != nil && filteredCatalog.isEmpty {
+                ContentUnavailableView.search(text: searchText)
+            }
+        }
+        .searchable(text: $searchText, prompt: "Search exercises")
         .navigationTitle("Exercises")
         .toolbar {
 #if os(iOS)
@@ -350,58 +327,11 @@ struct ExercisesView: View {
             }
 #endif
         }
-        .sheet(item: $sheetEntry, onDismiss: {
-            sheetPlayer?.pause()
-            sheetPlayer = nil
-            isLoadingVideo = false
-            isPresentingVideo = false
-        }) { _ in
-#if canImport(AVKit)
-            ZStack(alignment: .topLeading) {
-                if isLoadingVideo || sheetPlayer == nil {
-                    VStack(spacing: 12) {
-                        ProgressView("Loading…")
-                        Text("Preparing video")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    #if os(macOS)
-                    .frame(minWidth: 640, minHeight: 360)
-                    #else
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    #endif
-                } else if let player = sheetPlayer {
-                    #if os(macOS)
-                    AVPlayerLayerView(player: player)
-                        .frame(minWidth: 640, minHeight: 360)
-                        .onDisappear { player.pause() }
-                    #else
-                    VideoPlayer(player: player)
-                        .aspectRatio(16/9, contentMode: .fit)
-                        .frame(maxWidth: .infinity)
-                        .onDisappear { player.pause() }
-                    #endif
-                }
-                
-                // Close button in top-left corner
-                Button {
-                    sheetEntry = nil
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.title2)
-                        .foregroundStyle(.white)
-                        .background(
-                            Circle()
-                                .fill(.black.opacity(0.5))
-                                .padding(-4)
-                        )
-                }
-                .padding(16)
-                .buttonStyle(.plain)
-            }
-#else
-            Text("Video not supported on this platform")
-#endif
+        .sheet(item: $detailEntry) { entry in
+            ExerciseDetailSheet(
+                entry: entry,
+                isStretch: Self.stretchAreaNames.contains(entry.focusArea)
+            )
         }
     }
 
@@ -418,7 +348,8 @@ struct ExercisesView: View {
 private struct ExerciseRow: View {
     let entry: CatalogEntry
     let isStretch: Bool
-    let onPlay: () -> Void
+    /// Opens the exercise's detail sheet: its video and how to do it.
+    let onOpen: () -> Void
 
     @State private var favorites = FavoritesStore.shared
     @State private var queue = RoutineBuilderQueue.shared
@@ -451,11 +382,13 @@ private struct ExerciseRow: View {
             .accessibilityLabel(isFavorite ? "Remove from Favorites" : "Add to Favorites")
             if videoURL != nil {
                 Button {
-                    onPlay()
+                    onOpen()
                 } label: {
                     Image(systemName: "play.circle.fill")
                         .font(.title2)
                 }
+                .buttonStyle(.borderless)
+                .accessibilityLabel("Watch \(entry.exercise.name)")
             } else if VideoMode(rawValue: videoManager.videoMode) != VideoMode.none {
                 Text("No Video")
                     .font(.caption2)
@@ -464,9 +397,10 @@ private struct ExerciseRow: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture {
-            if videoURL != nil { onPlay() }
-        }
+        // The whole row opens the detail, with or without a video: it has the how-to as well.
+        .onTapGesture { onOpen() }
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint("Shows the video and how to do it")
         .swipeActions(edge: .leading) {
             Button {
                 addToRoutine()
