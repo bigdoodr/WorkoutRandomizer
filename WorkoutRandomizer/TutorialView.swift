@@ -76,7 +76,7 @@ struct TutorialView: View {
         ),
         TutorialPage(
             title: "Find, Save & Share",
-            body: "Exercises is the full catalog with demo videos — Library for built-in moves, Mine for your own. Swipe or long-press any move to add it to a routine you're building. Saved keeps routines in folders; save anything you generate or build, and export a routine to a file to share it.",
+            body: "Exercises is the full catalog — Library for built-in moves, Mine for your own. Search it, and tap a move for its demo video and how to do it. Swipe or long-press any move to add it to a routine you're building. Saved keeps routines in folders; save anything you generate or build, and export a routine to a file to share it.",
             icon: "list.bullet.rectangle.portrait", color: .purple
         ),
         TutorialPage(
@@ -123,6 +123,11 @@ struct TutorialView: View {
             title: "History & Streaks",
             body: "Every workout, routine and stretch you finish is saved to History in the Saved tab, with your weekly streak and this week's minutes. The recap shows how today compares with last time, and skipped moves no longer count as done.",
             icon: "flame.fill", color: .orange, since: AppRelease("3.0")
+        ),
+        TutorialPage(
+            title: "Search & How-To",
+            body: "Search the Exercises tab by name. Tap any move to see its demo video, the muscles it works and step-by-step instructions, and add it to a routine from there.",
+            icon: "magnifyingglass", color: .blue, since: AppRelease("3.1")
         ),
     ]
 

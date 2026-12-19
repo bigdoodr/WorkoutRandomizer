@@ -69,6 +69,27 @@ final class ExerciseCatalog {
     /// Non-nil if the most recent remote fetch failed (informational only; cached/bundled data is still used).
     private(set) var lastError: Error?
 
+    /// The exercise database behind the catalog, for what the catalog itself doesn't carry:
+    /// form cues, muscles and aliases. Nil only when the app fell back to the old catalog file.
+    private(set) var library: ExerciseLibrary?
+
+    /// The database entry for a catalog name (a retired name resolves to its replacement), or
+    /// nil for a name the database doesn't have, such as one of the user's own exercises.
+    func entry(named name: String) -> ExerciseEntry? {
+        library?.exercise(named: RenamedExercises.canonical(name))
+    }
+
+    /// The exercise's form cues, in order. Empty when it has none yet.
+    func cues(for name: String) -> [String] {
+        entry(named: name)?.cues ?? []
+    }
+
+    /// Display names for muscle ids, such as "glutes" -> "Glutes".
+    func muscleNames(_ ids: [String]) -> [String] {
+        let all = library?.file.muscles ?? []
+        return ids.map { id in all.first { $0.id == id }?.name ?? id.capitalized }
+    }
+
     // Convenience accessors matching the old hardcoded properties
     var focusAreas: [String] { data.focusAreas }
     var difficulties: [String] { data.difficulties }
@@ -142,6 +163,7 @@ final class ExerciseCatalog {
         // 2. The old catalog file (bundled exercises.json), only if the database can't be read
         if let local = Self.databaseFile.loadLocal(), let converted = Self.catalogData(from: local.file) {
             data = converted
+            library = ExerciseLibrary(local.file)
         } else {
             data = Self.loadBundled()
         }
@@ -154,8 +176,10 @@ final class ExerciseCatalog {
 
         switch await Self.databaseFile.refresh(force: FitnessSource.isOverridden()) {
         case .updated(let file):
-            if let decoded = Self.catalogData(from: file), decoded != data {
-                data = decoded
+            if let decoded = Self.catalogData(from: file) {
+                if decoded != data { data = decoded }
+                // Cues and aliases can change without the catalog changing.
+                library = ExerciseLibrary(file)
             }
         case .failed(let error):
             // The app continues with the downloaded or bundled copy.
