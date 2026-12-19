@@ -178,6 +178,30 @@ final class ExerciseLibraryTests: XCTestCase {
         let eet = lib.swaps(for: "step-ups", app: .exerciseTimer, owned: ["resistance-band"])
         XCTAssertEqual(eet.map(\.exercise.id), ["lunges", "cable-lunge", "split-squat"])
     }
+
+    func testSearchOrder() throws {
+        let lib = ExerciseLibrary(try JSONDecoder().decode(ExerciseFile.self, from: json))
+        // Whole name first, then names starting with the query, then word starts, then anywhere.
+        XCTAssertEqual(lib.search("lunges", app: .exerciseTimer).map(\.exercise.id), ["lunges"])
+        XCTAssertEqual(lib.search("lu", app: .exerciseTimer).map(\.exercise.id), ["lunges", "cable-lunge"])
+        XCTAssertEqual(lib.search("sq", app: .exerciseTimer).map(\.exercise.id), ["split-squat"])
+        // Only the app's exercises.
+        XCTAssertEqual(lib.search("lunge", app: .workoutRandomizer).map(\.exercise.id), ["lunges"])
+        XCTAssertTrue(lib.search("   ", app: .exerciseTimer).isEmpty)
+        XCTAssertTrue(lib.search("deadlift", app: .exerciseTimer).isEmpty)
+    }
+
+    func testSearchIgnoresSpacingPunctuationAndAliases() throws {
+        let lib = ExerciseLibrary(try JSONDecoder().decode(ExerciseFile.self, from: json))
+        let stepUps = lib.search("STEP-UPS", app: .exerciseTimer)
+        XCTAssertEqual(stepUps.first?.exercise.id, "step-ups")
+        XCTAssertEqual(stepUps.first?.matchedName, "Step Ups")
+        XCTAssertEqual(stepUps.count, 1, "an exercise appears once even when its alias matches too")
+        let alias = lib.search("box step", app: .exerciseTimer)
+        XCTAssertEqual(alias.map(\.exercise.id), ["step-ups"])
+        XCTAssertEqual(alias.first?.matchedName, "Box Step Ups")
+        XCTAssertEqual(lib.search("stepups", app: .exerciseTimer).first?.exercise.id, "step-ups")
+    }
 }
 
 final class FeedTests: XCTestCase {

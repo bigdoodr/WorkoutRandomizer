@@ -770,6 +770,7 @@ struct SaveRoutinePromptView: View {
                     Text("Leave blank to file it under Uncategorized.")
                 }
             }
+            .groupedFormOnMac()
             .navigationTitle(title)
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -788,6 +789,7 @@ struct SaveRoutinePromptView: View {
             }
         }
         .presentationDetents([.medium, .large])
+        .macSheetSize(minWidth: 440, minHeight: 300)
     }
 }
 

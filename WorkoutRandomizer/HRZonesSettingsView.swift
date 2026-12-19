@@ -111,6 +111,7 @@ struct HRZonesSettingsView: View {
                 Text("Set the bpm where each zone ends and the next begins, instead of using the calculated percentages of your max heart rate. Note: if your Apple Watch already has its own Heart Rate Zones set up, the Watch uses those during a workout instead of this override.")
             }
         }
+        .groupedFormOnMac()
         .navigationTitle("Heart Rate Zones")
 #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
