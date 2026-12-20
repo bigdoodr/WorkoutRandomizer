@@ -76,7 +76,7 @@ struct TutorialView: View {
         ),
         TutorialPage(
             title: "Find, Save & Share",
-            body: "Exercises is the full catalog — Library for built-in moves, Mine for your own. Search it, and tap a move for its demo video and how to do it. Swipe or long-press any move to add it to a routine you're building. Saved keeps routines in folders; save anything you generate or build, and export a routine to a file to share it.",
+            body: "Exercises is the full catalog — Library for built-in moves, Mine for your own. Search it, and tap a move for its demo video and how to do it. Swipe or long-press any move to add it to a routine you're building. Saved keeps routines in folders; save anything you generate or build, export a routine to share it, or tap Browse Routines for more from the website.",
             icon: "list.bullet.rectangle.portrait", color: .purple
         ),
         TutorialPage(
@@ -125,8 +125,8 @@ struct TutorialView: View {
             icon: "flame.fill", color: .orange, since: AppRelease("3.0")
         ),
         TutorialPage(
-            title: "Search & How-To",
-            body: "Search the Exercises tab by name. Tap any move to see its demo video, the muscles it works and step-by-step instructions, and add it to a routine from there.",
+            title: "Search, How-To & Browse",
+            body: "Search the Exercises tab by name. Tap any move to see its demo video, the muscles it works and step-by-step instructions, then add it to a routine or your favorites. New in Saved: Browse Routines lists routines from the website, like HIIT circuits, to add with one tap.",
             icon: "magnifyingglass", color: .blue, since: AppRelease("3.1")
         ),
     ]
