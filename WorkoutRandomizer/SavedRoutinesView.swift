@@ -69,6 +69,9 @@ nonisolated struct SavedWorkoutRoutine: Identifiable, Codable {
     /// Nil for routines the person made or the app ships.
     var feedID: String? = nil
     var feedRevision: Int? = nil
+    /// The series this routine was added from in Browse Routines, e.g. "Set for Set HIIT".
+    /// The Saved tab gives each series its own section; see `RoutineFolders.seriesSection`.
+    var series: String? = nil
 
     var accentColor: Color {
         switch accentColorName {
@@ -138,6 +141,15 @@ struct RoutineFolder: Identifiable {
     var isUncategorized: Bool { id == RoutineFolders.key(RoutineFolders.uncategorizedName) }
 }
 
+/// A series added from Browse Routines, listed as its own section in the Saved tab. Like a
+/// folder, it exists only while it has routines.
+struct RoutineSeries: Identifiable {
+    let name: String
+    let routines: [SavedWorkoutRoutine]
+
+    var id: String { RoutineFolders.key(name) }
+}
+
 enum RoutineFolders {
     static let uncategorizedName = "Uncategorized"
     /// Built-in folders always appear, and a user routine saved under the same name joins them.
@@ -158,8 +170,49 @@ enum RoutineFolders {
         return tidy
     }
 
+    /// The series section a routine is listed in, or nil when it belongs in a folder. Filing a
+    /// series routine in a folder takes it out of the section.
+    static func seriesSection(_ routine: SavedWorkoutRoutine) -> String? {
+        guard let series = normalizedName(routine.series) else { return nil }
+        if let folder = normalizedName(routine.category), key(folder) != key(series) { return nil }
+        return series
+    }
+
+    /// The added series, in the order their first routine was added.
+    static func series(user: [SavedWorkoutRoutine]) -> [RoutineSeries] {
+        var order: [String] = []
+        var names: [String: String] = [:]
+        var buckets: [String: [SavedWorkoutRoutine]] = [:]
+        for routine in user {
+            guard let name = seriesSection(routine) else { continue }
+            let k = key(name)
+            if names[k] == nil {
+                names[k] = name
+                order.append(k)
+            }
+            buckets[k, default: []].append(routine)
+        }
+        return order.map { RoutineSeries(name: names[$0] ?? $0, routines: buckets[$0] ?? []) }
+    }
+
+    /// Moves routines added by earlier versions, which filed them in the feed's folder, into
+    /// their series' section. Ones the person filed somewhere else stay where they are.
+    static func movingSeriesFolders(in saved: [SavedWorkoutRoutine], feed: [FeedRoutine]) -> [SavedWorkoutRoutine] {
+        saved.map { routine in
+            guard routine.series == nil, let feedID = routine.feedID,
+                  let entry = feed.first(where: { $0.id == feedID }),
+                  let series = normalizedName(entry.series),
+                  normalizedName(routine.category).map({ key($0) }) == normalizedName(entry.category).map({ key($0) })
+            else { return routine }
+            var moved = routine
+            moved.series = series
+            moved.category = nil
+            return moved
+        }
+    }
+
     /// Built-in folders (fixed order) and user folders (alphabetical, Uncategorized last, only
-    /// when non-empty). Within a folder, built-in routines come first. A folder's display name
+    /// when non-empty). Routines in a series section are left out. Within a folder, built-in routines come first. A folder's display name
     /// is the first spelling seen, except built-ins, which always use their canonical name.
     static func folders(
         preloaded: [SavedWorkoutRoutine],
@@ -167,7 +220,7 @@ enum RoutineFolders {
     ) -> (builtIn: [RoutineFolder], user: [RoutineFolder]) {
         var names: [String: String] = [:]
         var buckets: [String: [SavedWorkoutRoutine]] = [:]
-        for routine in preloaded + user {
+        for routine in preloaded + user where seriesSection(routine) == nil {
             let display = normalizedName(routine.category) ?? uncategorizedName
             let k = key(display)
             if names[k] == nil { names[k] = display }
@@ -200,7 +253,8 @@ enum RoutineFolders {
         let oldKey = key(old)
         let newName = normalizedName(new)
         return routines.map { routine in
-            guard key(normalizedName(routine.category) ?? uncategorizedName) == oldKey else { return routine }
+            guard seriesSection(routine) == nil,
+                  key(normalizedName(routine.category) ?? uncategorizedName) == oldKey else { return routine }
             var moved = routine
             moved.category = newName
             return moved
@@ -209,7 +263,7 @@ enum RoutineFolders {
 
     static func removing(_ routines: [SavedWorkoutRoutine], category: String) -> [SavedWorkoutRoutine] {
         let target = key(category)
-        return routines.filter { key(normalizedName($0.category) ?? uncategorizedName) != target }
+        return routines.filter { seriesSection($0) != nil || key(normalizedName($0.category) ?? uncategorizedName) != target }
     }
 }
 
@@ -254,6 +308,14 @@ final class SavedRoutineStore {
     func move(_ id: UUID, toCategory category: String?) {
         guard let idx = routines.firstIndex(where: { $0.id == id }) else { return }
         routines[idx].category = RoutineFolders.normalizedName(category)
+        persist()
+    }
+
+    /// Gives series routines saved by earlier versions their series section.
+    func moveSeriesFolders(feed: [FeedRoutine]) {
+        let moved = RoutineFolders.movingSeriesFolders(in: routines, feed: feed)
+        guard moved.map(\.series) != routines.map(\.series) else { return }
+        routines = moved
         persist()
     }
 
@@ -345,6 +407,7 @@ extension SavedWorkoutRoutine {
     func duplicated() -> SavedWorkoutRoutine {
         var copy = filed(name: name, category: category)
         copy.id = UUID()
+        copy.series = series
         copy.exercises = exercises.map { exercise in
             var e = exercise
             e.id = UUID()
@@ -376,6 +439,8 @@ struct SavedRoutinesView: View {
     @State private var folderToRename: RoutineFolder?
     @State private var renameText = ""
     @State private var folderToDelete: RoutineFolder?
+    @State private var routineToMove: SavedWorkoutRoutine?
+    @State private var routineToExport: SavedWorkoutRoutine?
     @State private var showingImporter = false
     @State private var showImportAlert = false
     @State private var importAlertTitle = ""
@@ -395,7 +460,7 @@ struct SavedRoutinesView: View {
             }
 
             // Routines added on the website (fitness/v1/routines.json). Browse them and tap Add
-            // to copy one into My Routines.
+            // to copy one into its series' section below (or My Routines if it has none).
             Section {
                 NavigationLink {
                     BrowseRoutinesView()
@@ -411,6 +476,22 @@ struct SavedRoutinesView: View {
                         SavedFolderView(folderID: folder.id)
                     } label: {
                         FolderRow(folder: folder)
+                    }
+                }
+            }
+
+            ForEach(RoutineFolders.series(user: store.routines)) { series in
+                Section(series.name) {
+                    ForEach(series.routines) { routine in
+                        SavedRoutineLink(
+                            routine: routine,
+                            isBuiltIn: false,
+                            onExport: { routineToExport = routine },
+                            onMove: { routineToMove = routine }
+                        )
+                    }
+                    .onDelete { offsets in
+                        offsets.map { series.routines[$0].id }.forEach { store.delete(id: $0) }
                     }
                 }
             }
@@ -447,6 +528,7 @@ struct SavedRoutinesView: View {
             }
         }
         .navigationTitle("Saved Routines")
+        .routineMovingAndExporting(moving: $routineToMove, exporting: $routineToExport)
         .toolbar {
 #if os(iOS)
             ToolbarItem(placement: .topBarLeading) {
@@ -529,7 +611,8 @@ struct SavedRoutinesView: View {
                 return
             }
             store.save(routine)
-            let folder = RoutineFolders.normalizedName(routine.category) ?? RoutineFolders.uncategorizedName
+            let folder = RoutineFolders.seriesSection(routine)
+                ?? RoutineFolders.normalizedName(routine.category) ?? RoutineFolders.uncategorizedName
             presentImportAlert(
                 title: "Routine Imported",
                 message: "\"\(routine.name)\" was added to \"\(folder)\"."
@@ -591,17 +674,8 @@ struct SavedFolderView: View {
     let folderID: String
     @State private var store = SavedRoutineStore.shared
     @State private var routineToMove: SavedWorkoutRoutine?
-    @State private var exportDocument: RoutineDocument?
-    @State private var exportFilename = "Routine"
-    @State private var showingExporter = false
+    @State private var routineToExport: SavedWorkoutRoutine?
     @Environment(\.dismiss) private var dismiss
-
-    private func export(_ routine: SavedWorkoutRoutine) {
-        // Slashes would read as folders in the suggested filename.
-        exportFilename = routine.name.replacingOccurrences(of: "/", with: "-")
-        exportDocument = RoutineDocument(routine: routine)
-        showingExporter = true
-    }
 
     private var folder: RoutineFolder? {
         let grouped = RoutineFolders.folders(preloaded: PreloadedRoutines.all, user: store.routines)
@@ -617,45 +691,12 @@ struct SavedFolderView: View {
         List {
             if let current, !current.routines.isEmpty {
                 ForEach(current.routines) { routine in
-                    NavigationLink(destination: SavedRoutineDetailView(routine: routine)) {
-                        RoutineRow(routine: routine)
-                    }
-                    .swipeActions(edge: .leading) {
-                        Button {
-                            export(routine)
-                        } label: {
-                            Label("Export", systemImage: "square.and.arrow.up")
-                        }
-                        .tint(.green)
-                    }
-                    .swipeActions(edge: .trailing) {
-                        if !isBuiltIn(routine) {
-                            Button(role: .destructive) {
-                                store.delete(id: routine.id)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
-                        }
-                    }
-                    .contextMenu {
-                        Button {
-                            export(routine)
-                        } label: {
-                            Label("Export…", systemImage: "square.and.arrow.up")
-                        }
-                        if !isBuiltIn(routine) {
-                            Button {
-                                routineToMove = routine
-                            } label: {
-                                Label("Change Folder…", systemImage: "folder")
-                            }
-                            Button(role: .destructive) {
-                                store.delete(id: routine.id)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
-                        }
-                    }
+                    SavedRoutineLink(
+                        routine: routine,
+                        isBuiltIn: isBuiltIn(routine),
+                        onExport: { routineToExport = routine },
+                        onMove: { routineToMove = routine }
+                    )
                 }
             } else {
                 Text("No routines in this folder.")
@@ -669,28 +710,103 @@ struct SavedFolderView: View {
         .onChange(of: current == nil) { _, isGone in
             if isGone { dismiss() }
         }
-        .fileExporter(
-            isPresented: $showingExporter,
-            document: exportDocument,
-            contentType: .json,
-            defaultFilename: exportFilename
-        ) { result in
-            if case .failure(let error) = result {
-                print("Routine export failed: \(error.localizedDescription)")
-            }
-            exportDocument = nil
+        .routineMovingAndExporting(moving: $routineToMove, exporting: $routineToExport)
+    }
+}
+
+/// One saved routine's row: opens the routine, with Export, Change Folder and Delete on swipe
+/// and in the context menu. Shared by folders and the series sections.
+private struct SavedRoutineLink: View {
+    let routine: SavedWorkoutRoutine
+    let isBuiltIn: Bool
+    let onExport: () -> Void
+    let onMove: () -> Void
+
+    var body: some View {
+        NavigationLink(destination: SavedRoutineDetailView(routine: routine)) {
+            RoutineRow(routine: routine)
         }
-        .sheet(item: $routineToMove) { routine in
-            SaveRoutinePromptView(
-                title: "Change Folder",
-                initialName: routine.name,
-                initialCategory: routine.category ?? "",
-                showsName: false,
-                confirmLabel: "Move"
-            ) { _, category in
-                store.move(routine.id, toCategory: category)
+        .swipeActions(edge: .leading) {
+            Button(action: onExport) {
+                Label("Export", systemImage: "square.and.arrow.up")
+            }
+            .tint(.green)
+        }
+        .swipeActions(edge: .trailing) {
+            if !isBuiltIn {
+                Button(role: .destructive) {
+                    SavedRoutineStore.shared.delete(id: routine.id)
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
             }
         }
+        .contextMenu {
+            Button(action: onExport) {
+                Label("Export…", systemImage: "square.and.arrow.up")
+            }
+            if !isBuiltIn {
+                Button(action: onMove) {
+                    Label("Change Folder…", systemImage: "folder")
+                }
+                Button(role: .destructive) {
+                    SavedRoutineStore.shared.delete(id: routine.id)
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+            }
+        }
+    }
+}
+
+/// Presents the Change Folder sheet and the file exporter for `SavedRoutineLink` rows.
+private struct RoutineMovingAndExporting: ViewModifier {
+    @Binding var moving: SavedWorkoutRoutine?
+    @Binding var exporting: SavedWorkoutRoutine?
+    // Held separately so the document outlives the picker closing.
+    @State private var document: RoutineDocument?
+    @State private var filename = "Routine"
+    @State private var showingExporter = false
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: exporting?.id) { _, _ in
+                guard let routine = exporting else { return }
+                // Slashes would read as folders in the suggested filename.
+                filename = routine.name.replacingOccurrences(of: "/", with: "-")
+                document = RoutineDocument(routine: routine)
+                showingExporter = true
+                exporting = nil
+            }
+            .fileExporter(
+                isPresented: $showingExporter,
+                document: document,
+                contentType: .json,
+                defaultFilename: filename
+            ) { result in
+                if case .failure(let error) = result {
+                    print("Routine export failed: \(error.localizedDescription)")
+                }
+                document = nil
+            }
+            .sheet(item: $moving) { routine in
+                SaveRoutinePromptView(
+                    title: "Change Folder",
+                    initialName: routine.name,
+                    initialCategory: routine.category ?? "",
+                    showsName: false,
+                    confirmLabel: "Move",
+                    seriesName: routine.series
+                ) { _, category in
+                    SavedRoutineStore.shared.move(routine.id, toCategory: category)
+                }
+            }
+    }
+}
+
+private extension View {
+    func routineMovingAndExporting(moving: Binding<SavedWorkoutRoutine?>, exporting: Binding<SavedWorkoutRoutine?>) -> some View {
+        modifier(RoutineMovingAndExporting(moving: moving, exporting: exporting))
     }
 }
 
@@ -728,6 +844,8 @@ struct SaveRoutinePromptView: View {
     let title: String
     var showsName = true
     var confirmLabel = "Save"
+    /// Set when moving a series routine: leaving the folder blank puts it in its series section.
+    var seriesName: String?
     let onSave: (String, String?) -> Void
 
     @State private var name: String
@@ -740,11 +858,13 @@ struct SaveRoutinePromptView: View {
         initialCategory: String = "",
         showsName: Bool = true,
         confirmLabel: String = "Save",
+        seriesName: String? = nil,
         onSave: @escaping (String, String?) -> Void
     ) {
         self.title = title
         self.showsName = showsName
         self.confirmLabel = confirmLabel
+        self.seriesName = seriesName
         self.onSave = onSave
         _name = State(initialValue: initialName)
         _category = State(initialValue: initialCategory)
@@ -767,7 +887,8 @@ struct SaveRoutinePromptView: View {
                 } header: {
                     Text("Folder")
                 } footer: {
-                    Text("Leave blank to file it under Uncategorized.")
+                    Text(seriesName.map { "Leave blank to keep it in the \($0) section." }
+                         ?? "Leave blank to file it under Uncategorized.")
                 }
             }
             .groupedFormOnMac()

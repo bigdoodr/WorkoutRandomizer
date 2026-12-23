@@ -35,9 +35,11 @@ final class RoutineFeed {
     /// Check the site for a newer routine file. Call this on app launch; pass `force` when the
     /// person asks (pull to refresh), which skips the once-a-day limit.
     func refresh(force: Bool = false) async {
+        SavedRoutineStore.shared.moveSeriesFolders(feed: routines)
         switch await Self.routineFile.refresh(force: force || FitnessSource.isOverridden()) {
         case .updated(let newer):
             file = newer
+            SavedRoutineStore.shared.moveSeriesFolders(feed: routines)
         case .failed(let error):
             print("RoutineFeed: routine file check failed, using the local copy. Error: \(error.localizedDescription)")
         case .ignored(let reason):
@@ -110,10 +112,12 @@ extension SavedWorkoutRoutine {
             exercises: exercises,
             accentColorName: feed.accent ?? "blue",
             systemImage: feed.icon ?? "figure.flexibility",
-            category: RoutineFolders.normalizedName(feed.category),
+            // A series routine goes in its series' section instead of a folder.
+            category: feed.series == nil ? RoutineFolders.normalizedName(feed.category) : nil,
             kind: feed.kind.flatMap(SavedRoutineKind.init(rawValue:))
         )
         feedID = feed.id
         feedRevision = feed.revision
+        series = RoutineFolders.normalizedName(feed.series)
     }
 }

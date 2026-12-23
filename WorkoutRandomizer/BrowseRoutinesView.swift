@@ -1,6 +1,7 @@
 // BrowseRoutinesView.swift
 // Lists the routines Casey adds to the website's routine file. Tap one to see its exercises
-// (and try it); tap Add to copy it into My Routines, filed in the folder the file names.
+// (and try it); tap Add to copy it into Saved, in a section named for its series
+// (or in My Routines, in the folder the file names, when it isn't in a series).
 // Routines already built into the app aren't listed here.
 
 import FitnessData
@@ -78,13 +79,13 @@ struct BrowseRoutinesView: View {
             Label("Added", systemImage: "checkmark")
                 .labelStyle(.iconOnly)
                 .foregroundStyle(.secondary)
-                .accessibilityLabel("Added to My Routines")
+                .accessibilityLabel("Added to Saved Routines")
         } else {
             Button("Add") {
                 feed.addToSaved(entry)
             }
             .buttonStyle(.bordered)
-            .accessibilityLabel("Add \(entry.name) to My Routines")
+            .accessibilityLabel("Add \(entry.name) to Saved Routines")
         }
     }
 }

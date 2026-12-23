@@ -10,7 +10,7 @@ A flexible bodyweight workout app for iPhone, iPad, Mac and Apple Watch. It buil
 - Timer Styles - Standard, Pyramid, Repeating Blocks or an Add-On ladder, with work and rest times, optional warm-ups and cool-downs matched to your focus areas, and Custom Timers for any single exercise
 - Exercises Tab - The full catalog (Library) and your own moves (Mine); search by name and tap a move for its demo video, the muscles it works and step-by-step instructions
 - Build Your Own, My List & Favorites - Assemble a routine move by move, queue moves to run, and star favorites
-- Saved Routines & Browse Routines - Save anything you generate or build into folders, and browse more routines from the website to add with one tap
+- Saved Routines & Browse Routines - Save anything you generate or build into folders, and browse more routines from the website to add with one tap; each series you add gets its own section
 - Workout Preview - Look over every move in order, grouped into warm-up, blocks and cool-down, with the total time, before you start
 - Lock Screen Cues & Live Activity - Cues keep playing on time with your iPhone locked, and a Live Activity and the Dynamic Island show the current move and time left
 - History & Streaks - Every workout, routine and stretch you finish is saved to History, with your weekly streak and this week's totals; the recap compares today with last time
