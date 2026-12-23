@@ -54,7 +54,7 @@ case "$PREFIX" in
              DEFAULT_SCENES="$COMMON_SCENES" ;;   # folded: the outer display
   duo_inner) DEVICE_NAME=${DEVICE_NAME:-"iPhone Duo"};             EXPECT="";          DISPLAY_NUM=${DISPLAY_NUM:-3}
              DEFAULT_SCENES="$COMMON_SCENES" ;;   # unfolded: the inner display (landscape)
-  mac)       DEVICE_NAME="";                                       EXPECT="2880x1800"
+  mac)       DEVICE_NAME="";                                       EXPECT="2880x1800 2560x1600"   # both App Store sizes
              DEFAULT_SCENES="01:generate 02:preview 03:player 04:rest 05:recap 06:history 07:exercises 13:exerciseDetail 14:browse" ;;
   watch49)   DEVICE_NAME=${DEVICE_NAME:-"Apple Watch Ultra 4 (49mm)"}; EXPECT="422x514"
              DEFAULT_SCENES="01:workout=watchWorkout 02:rest=watchRest 03:done=watchDone" ;;
@@ -72,7 +72,7 @@ check() {   # file scene
   size=$(stat -f%z "$file")
   if (( size < 20000 )); then
     echo "⚠️  $scene: $(basename "$file") is only $size bytes. Probably blank."
-  elif [[ -n "$EXPECT" && "$dims" != "$EXPECT" ]]; then
+  elif [[ -n "$EXPECT" && " $EXPECT " != *" $dims "* ]]; then
     echo "⚠️  $scene: $(basename "$file") is $dims, expected $EXPECT."
   else
     echo "✓ $scene → $(basename "$file") ($dims)"
@@ -131,13 +131,7 @@ if [[ "$PREFIX" == mac ]]; then
     kill $pid 2>/dev/null; wait $pid 2>/dev/null
     mv -f "$tmp" "$file" || { echo "✗ $name: couldn't write $(basename "$file")."; failed=1; continue; }
     check "$file" "$name"
-    if [[ "$(sips -g pixelWidth -g pixelHeight "$file" | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w"x"h}')" == 1440x900 ]]; then
-      lowres=1
-    fi
   done
-  if (( ${lowres:-0} )); then
-    echo "Some Mac captures came out at 1440x900, one pixel per point. Copy everything above into the chat."
-  fi
   (( failed )) && echo "Some scenes failed. Copy everything above into the chat."
   echo "Done. Files are in $OUT"
   exit 0

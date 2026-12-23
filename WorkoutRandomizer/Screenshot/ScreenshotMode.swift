@@ -292,16 +292,18 @@ final class ScreenshotMode {
         }
     }
 
-    /// A frame that captures at 2880 x 1800 pixels: 1440 x 900 points on a Retina display, which is
-    /// used when one is connected. On a display that isn't Retina that takes 2880 x 1800 points, so
-    /// it's used only when it fits; otherwise the window is 1440 x 900 and the capture comes out at
-    /// that size.
+    /// The biggest App Store Mac size (16:10: 2880 x 1800, 2560 x 1600, 1440 x 900 or 1280 x 800 pixels)
+    /// whose window fits the screen: a 2880 x 1800 capture needs a 1440 x 900-point window, which a
+    /// display scaled to 1352 x 878 points (a 14" MacBook Pro set to larger text) can't show, so that
+    /// display gets 2560 x 1600 (1280 x 800 points). A Retina display is used when one is connected.
     static func macCaptureFrame(for window: NSWindow) -> NSRect {
         let screen = NSScreen.screens.first(where: { $0.backingScaleFactor >= 2 }) ?? window.screen ?? NSScreen.main
         let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1512, height: 944)
         let scale = max(screen?.backingScaleFactor ?? 1, 1)
-        var size = NSSize(width: 2880 / scale, height: 1800 / scale)
-        if size.width > visible.width || size.height > visible.height { size = NSSize(width: 1440, height: 900) }
+        let pixelSizes: [NSSize] = [NSSize(width: 2880, height: 1800), NSSize(width: 2560, height: 1600),
+                                    NSSize(width: 1440, height: 900), NSSize(width: 1280, height: 800)]
+        let size = pixelSizes.map { NSSize(width: $0.width / scale, height: $0.height / scale) }
+            .first { $0.width <= visible.width && $0.height <= visible.height } ?? NSSize(width: 640, height: 400)
         return NSRect(x: visible.minX, y: visible.maxY - size.height, width: size.width, height: size.height)
     }
 
