@@ -17,16 +17,8 @@ jobs:
           ls -d /Applications/Xcode*; xcodebuild -version
           ID=$(xcrun simctl list devices available | grep -m1 iPhone | grep -oE '[0-9A-F-]{36}')
           set -o pipefail
-          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -only-testing:WorkoutRandomizerTests CODE_SIGNING_ALLOWED=NO 2>&1 | tee log.txt | grep -E "error:|✘|✔|TEST |Test run|failed"
-      - if: failure()
-        run: tail -60 log.txt
-  mac:
-    runs-on: xcode-27
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v5
-      - run: |
-          set -o pipefail
-          xcodebuild build -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "generic/platform=macOS" CODE_SIGNING_ALLOWED=NO 2>&1 | tee log.txt | grep -E "error:|BUILD "
+          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -only-testing:WorkoutRandomizerTests CODE_SIGNING_ALLOWED=NO -resultBundlePath r.xcresult 2>&1 | tee log.txt | grep -E "error:|TEST |failed"
+          xcrun xcresulttool get test-results summary --path r.xcresult | head -40
+          xcrun xcresulttool get test-results tests --path r.xcresult | grep -iE '"name".*(series|folder|feed|category)'
       - if: failure()
         run: tail -60 log.txt
