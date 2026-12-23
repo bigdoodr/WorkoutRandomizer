@@ -103,18 +103,28 @@ if [[ "$PREFIX" == mac ]]; then
   APP="$DD/Build/Products/Debug/WorkoutRandomizer.app"
   [[ -d "$APP" ]] || { echo "Built app not found at $APP."; exit 1; }
   osascript -e "quit app id \"$BUNDLE\"" >/dev/null 2>&1 || true
+  # macOS keeps a window out of the Dock's space, and with the Dock showing, a 1512x982 display has
+  # about 884 points of height: too few for a 1440x900-point (2880x1800-pixel) window.
+  if [[ "$(defaults read com.apple.dock autohide 2>/dev/null)" != 1 && -z "${KEEP_DOCK:-}" ]]; then
+    echo "Hide the Dock first: press Option-Command-D, then run this again. Press it again when the"
+    echo "captures are done to bring the Dock back. (KEEP_DOCK=1 skips this check.)"
+    exit 1
+  fi
 
   set +e
   failed=0
   for entry in "${SCENE_ARRAY[@]}"; do
     parse "$entry"
     file="$OUT/${PREFIX}_en_${num}_${name}.png"
-    log="/tmp/workoutrandomizer_capture_$$.log"; : > "$log"
+    log="/tmp/workoutrandomizer_capture_${name}.log"; : > "$log"
+    pkill -f "$APP/Contents/MacOS/WorkoutRandomizer" 2>/dev/null; sleep 1   # no copy left from a scene before
     "$APP/Contents/MacOS/WorkoutRandomizer" -screenshotMode -screenshotScene "$appscene" \
       -ApplePersistenceIgnoreState YES > "$log" 2>/dev/null &
     pid=$!
     if ! wait_for_line "$log" "^WORKOUTRANDOMIZER_CAPTURE_RECT="; then
-      echo "✗ $name: the app didn't report its window within ${TIMEOUT}s."; kill $pid 2>/dev/null; failed=1; continue
+      echo "✗ $name: the app didn't report its window within ${TIMEOUT}s. Its last lines:"
+      tail -n 8 "$log" | sed 's/^/    /'
+      kill $pid 2>/dev/null; failed=1; continue
     fi
     rect=$(sed -n 's/^WORKOUTRANDOMIZER_CAPTURE_RECT=//p' "$log" | tail -n 1)
     osascript -e "tell application id \"$BUNDLE\" to activate" >/dev/null 2>&1
