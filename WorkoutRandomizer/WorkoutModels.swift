@@ -113,7 +113,7 @@ final class CustomExerciseStore {
     var exercises: [UserExercise] = []
 
     private init() {
-        if let data = UserDefaults.standard.data(forKey: Self.storageKey),
+        if let data = UserDefaults.appData.data(forKey: Self.storageKey),
            let decoded = try? JSONDecoder().decode([UserExercise].self, from: data) {
             exercises = decoded
         }
@@ -131,7 +131,7 @@ final class CustomExerciseStore {
 
     private func persist() {
         if let data = try? JSONEncoder().encode(exercises) {
-            UserDefaults.standard.set(data, forKey: Self.storageKey)
+            UserDefaults.appData.set(data, forKey: Self.storageKey)
         }
     }
 }
@@ -147,7 +147,7 @@ final class FavoritesStore {
     private(set) var names: Set<String> = []
 
     private init() {
-        if let data = UserDefaults.standard.data(forKey: Self.storageKey),
+        if let data = UserDefaults.appData.data(forKey: Self.storageKey),
            let decoded = try? JSONDecoder().decode(Set<String>.self, from: data) {
             // Carry favorites over from exercise names that were retired from the catalog.
             names = Set(decoded.map(RenamedExercises.canonical))
@@ -168,7 +168,7 @@ final class FavoritesStore {
 
     private func persist() {
         if let data = try? JSONEncoder().encode(names) {
-            UserDefaults.standard.set(data, forKey: Self.storageKey)
+            UserDefaults.appData.set(data, forKey: Self.storageKey)
         }
     }
 }

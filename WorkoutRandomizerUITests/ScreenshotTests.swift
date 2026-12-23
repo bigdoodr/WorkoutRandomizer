@@ -1,8 +1,9 @@
 import XCTest
 
-/// App Store screenshot capture (and the slow pass used for the preview video).
+/// The slow pass used for the App Store preview video. (The screenshots themselves don't use UI
+/// tests any more: appstore/capture.sh launches the app's screenshot mode scene by scene.)
 ///
-/// Driven by capture.sh through TEST_RUNNER_ env vars (the prefix is stripped):
+/// Driven by run_pass.sh through TEST_RUNNER_ env vars (the prefix is stripped):
 ///   SCREENSHOT_DEVICE        tag used in file names, e.g. iphone69, duo_outer, duo_inner
 ///   SCREENSHOT_LANG          e.g. en
 ///   SCREENSHOT_ORIENTATIONS  comma list: portrait, landscape
@@ -31,71 +32,6 @@ final class ScreenshotTests: XCTestCase {
             "-AppleLocale", lang,
             "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL",
         ]
-    }
-
-    @MainActor
-    func testCaptureScreens() throws {
-        // A fresh simulator shows a Health permission sheet; decline it whenever it appears.
-        addUIInterruptionMonitor(withDescription: "Health permission") { alert in
-            let decline = alert.buttons["Don’t Allow"]
-            if decline.exists { decline.tap(); return true }
-            return false
-        }
-
-        for orientation in requestedOrientations() {
-            XCUIDevice.shared.orientation = orientation.value
-            app.launch()
-
-            // 01 – Generator
-            pause(2)
-            dismissHealthSheet()
-            snap("01_home", orientation.name)
-
-            // Generate a workout and scroll it into view.
-            // A focus area has to be chosen first, or the button reads "Focus Area(s) must be selected".
-            dismissHealthSheet()
-            if app.buttons["All"].waitForExistence(timeout: 3) { app.buttons["All"].tap() }
-            let generate = app.buttons["Generate Workout"]
-            scrollUntilHittable(generate)
-            if !generate.isHittable {
-                // Diagnostic: capture what the test could see when the button wasn't reachable.
-                let note = XCTAttachment(string: "exists=\(generate.exists) frame=\(generate.frame)\n\(app.debugDescription)")
-                note.name = "\(deviceTag)_debug_generate_\(orientation.name).txt"
-                note.lifetime = .keepAlways
-                add(note)
-                snap("99_debug", orientation.name)
-            }
-            if generate.isHittable || generate.exists {
-                // tap() scrolls the element into view itself when gestures didn't manage to.
-                generate.tap()
-                pause(1.5)
-                app.swipeUp()
-                pause()
-                snap("02_detail", orientation.name)
-                runWorkoutAndRecap(orientation.name)
-            }
-
-            if app.buttons["Stretch"].exists == false { pause(1) }
-            // Stretch mode of the generator.
-            let stretch = app.buttons["Stretch"]
-            if stretch.exists {
-                stretch.tap()
-                pause()
-                snap("03_stretch", orientation.name)
-                app.buttons["Workout"].tap()
-            }
-
-            // Remaining tabs.
-            for (index, tab) in ["Timer", "Exercises", "Saved", "Settings"].enumerated() {
-                if let button = tabElement(tab) {
-                    button.tap()
-                    pause()
-                    snap("0\(index + 4)_\(tab.lowercased())", orientation.name)
-                }
-            }
-
-            app.terminate()
-        }
     }
 
     /// A real 5-minute workout with no skipping: sets Total Duration to 5 min, starts it, grabs the
@@ -154,51 +90,6 @@ final class ScreenshotTests: XCTestCase {
     }
 
     // MARK: - Helpers
-
-    /// Start Workout → player (countdown, running, skip) → skip to the end → recap → Done.
-    /// Every step is guarded so a missing control just ends the sequence.
-    private func runWorkoutAndRecap(_ orientation: String) {
-        let startWorkout = app.buttons["Start Workout"]
-        scrollUntilHittable(startWorkout)
-        guard startWorkout.isHittable || startWorkout.exists else { return }
-        startWorkout.tap()
-
-        // The player's green Start button (its label includes the play icon's name).
-        let start = app.buttons.matching(NSPredicate(format: "label ENDSWITH 'Start'")).firstMatch
-        guard start.waitForExistence(timeout: 8) else { return }
-        pause()
-        snap("08_player_ready", orientation)
-        start.tap()
-
-        pause(1.2)
-        snap("09_countdown", orientation)
-
-        // Let it run: a long beat in the slow (recording) pass so the demo video and timer play.
-        let running = settle > 1 ? 24.0 : 6.0
-        pause(running)
-        snap("10_player", orientation)
-
-        let skip = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Skip'")).firstMatch
-        if skip.exists { skip.tap(); pause(settle > 1 ? 3 : 1) }
-
-        // Tap Skip through the rest of the routine until the recap appears.
-        let recap = app.staticTexts["Workout Complete!"]
-        var skips = 0
-        while !recap.exists && skips < 120 {
-            dismissHealthSheet()
-            if skip.exists { skip.tap() }
-            skips += 1
-            Thread.sleep(forTimeInterval: 0.25)
-        }
-        if recap.waitForExistence(timeout: 6) {
-            pause(1.5)
-            snap("11_recap", orientation)
-            if settle > 1 { pause(4) }
-            let done = app.buttons["Done"].firstMatch
-            if done.exists { done.tap() }
-            pause(1.5)
-        }
-    }
 
     /// Scroll toward `element` until it's tappable. On the Duo's inner display, gestures can be
     /// applied in a rotated frame, so if a vertical swipe doesn't move the element, try the

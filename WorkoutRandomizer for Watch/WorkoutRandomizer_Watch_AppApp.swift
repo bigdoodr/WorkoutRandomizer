@@ -14,6 +14,13 @@ import WatchConnectivity
 class AppDelegate: NSObject, WKApplicationDelegate, UNUserNotificationCenterDelegate {
 
     func applicationDidFinishLaunching() {
+        #if DEBUG
+        // Screenshot mode: fixed state, no Health or notification prompts.
+        if WatchScreenshotMode.isActive {
+            Task { @MainActor in WatchScreenshotMode.apply() }
+            return
+        }
+        #endif
         UNUserNotificationCenter.current().delegate = self
         // Ask for Health, then notifications — one prompt at a time, both at launch and neither
         // during session startup. The Health request is a no-op once the user has answered it

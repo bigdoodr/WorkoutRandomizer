@@ -729,6 +729,15 @@ struct WorkoutGeneratorView: View {
                     }
                     .padding()
                 }
+                #if DEBUG
+                // Screenshot mode: scroll to the generated list, with its heading a little below the top.
+                .onChange(of: scrollToGeneratedToken) { _, token in
+                    guard ScreenshotMode.isActive else { return }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                        proxy.scrollTo(token, anchor: UnitPoint(x: 0.5, y: 0.1))
+                    }
+                }
+                #endif
             }
         }
         // Compact width keeps the familiar sheet. Regular width (the inner display of a
@@ -782,6 +791,9 @@ struct WorkoutGeneratorView: View {
             Text("Saved to \"\(savedFolderName)\" in the Saved tab.")
         }
         .onAppear {
+            #if DEBUG
+            if ScreenshotMode.isActive { applyScreenshotScene(); return }
+            #endif
             // The guide goes first and the video-mode prompt follows it, which is both the only
             // safe order and the better one: the Audio, Video & Settings page explains the
             // choice immediately before it gets asked.
@@ -848,6 +860,51 @@ struct WorkoutGeneratorView: View {
         }
     }
     
+    #if DEBUG
+    /// Screenshot mode: put the generator in the state a scene needs. The workouts are the fixed
+    /// ones in ScreenshotMode, not random draws.
+    private func applyScreenshotScene() {
+        guard let scene = ScreenshotMode.scene else { return }
+        let shot = ScreenshotMode.shared
+        switch scene {
+        case "generate":
+            chooseScreenshotFilters()
+            draft = ScreenshotMode.fullDraft()
+            scrollToGeneratedToken = UUID()   // the onChange below scrolls to the list
+            shot.markReady(after: 2.5)
+        case "generate_filters":
+            // The same page, left at the top: the goal, focus areas and difficulty.
+            chooseScreenshotFilters()
+            draft = ScreenshotMode.fullDraft()
+            shot.markReady(after: 1.5)
+        case "preview":
+            chooseScreenshotFilters()
+            draft = ScreenshotMode.fullDraft()
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 400_000_000)
+                showingPreview = true
+                shot.markReady(after: 2.0)
+            }
+        case "player", "rest", "recap", "liveActivity", "lockscreen", "dynamicisland":
+            chooseScreenshotFilters()
+            runningPlan = ScreenshotMode.sessionPlan()
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 400_000_000)
+                playerIsFullScreen = prefersFullScreenPlayer
+                showingWorkout = true   // the player marks the scene ready
+            }
+        default:
+            break
+        }
+    }
+
+    private func chooseScreenshotFilters() {
+        selectedFocusAreas = ["Cardio", "Core", "Legs"]
+        selectedDifficulties = ["Medium", "Hard"]
+        selectedIntention = .cardioEndurance
+    }
+    #endif
+
     /// Kicked off by the first-launch video-mode prompt. Settings has its own button for the
     /// same job; both go through VideoManager so the key list is assembled in one place.
     private func startVideoDownload() {

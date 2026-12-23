@@ -135,6 +135,11 @@ class WorkoutConnectivityManager: NSObject, ObservableObject {
     private override init() {
         super.init()
         session?.delegate = self
+        #if DEBUG
+        // Screenshot mode never talks to an iPhone, and a stale "session ended" context would
+        // clear the state it sets.
+        if WatchScreenshotMode.isActive { return }
+        #endif
         session?.activate()
     }
 

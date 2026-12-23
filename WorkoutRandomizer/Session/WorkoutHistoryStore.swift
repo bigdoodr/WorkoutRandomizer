@@ -12,7 +12,13 @@ import Observation
 @MainActor
 @Observable
 final class WorkoutHistoryStore {
-    static let shared = WorkoutHistoryStore()
+    static let shared: WorkoutHistoryStore = {
+        #if DEBUG
+        // Screenshot mode keeps history in a scratch file, never the real one.
+        if ScreenshotMode.isActive { return WorkoutHistoryStore(url: ScreenshotMode.historyURL) }
+        #endif
+        return WorkoutHistoryStore()
+    }()
 
     private(set) var entries: [WorkoutHistoryEntry] = []
     private let url: URL

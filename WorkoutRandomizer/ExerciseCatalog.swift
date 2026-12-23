@@ -161,9 +161,22 @@ final class ExerciseCatalog {
         // Load the best available data synchronously so the UI is never empty:
         // 1. The exercise database: its last download or the bundled copy, whichever is newer
         // 2. The old catalog file (bundled exercises.json), only if the database can't be read
-        if let local = Self.databaseFile.loadLocal(), let converted = Self.catalogData(from: local.file) {
+        let localFile: ExerciseFile?
+        #if DEBUG
+        // Screenshot mode never uses a downloaded copy, so a capture is repeatable.
+        if ScreenshotMode.isActive {
+            localFile = Bundle.main.url(forResource: "fitness-exercises", withExtension: "json")
+                .flatMap { try? Data(contentsOf: $0) }
+                .flatMap { Self.databaseFile.decode($0) }
+        } else {
+            localFile = Self.databaseFile.loadLocal()?.file
+        }
+        #else
+        localFile = Self.databaseFile.loadLocal()?.file
+        #endif
+        if let file = localFile, let converted = Self.catalogData(from: file) {
             data = converted
-            library = ExerciseLibrary(local.file)
+            library = ExerciseLibrary(file)
         } else {
             data = Self.loadBundled()
         }
@@ -171,6 +184,9 @@ final class ExerciseCatalog {
 
     /// Check the site for a newer exercise database. Call this on app launch.
     func refresh() async {
+        #if DEBUG
+        if ScreenshotMode.isActive { return }
+        #endif
         isLoading = true
         lastError = nil
 
