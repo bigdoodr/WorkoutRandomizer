@@ -318,6 +318,11 @@ final class ScreenshotMode {
     static func reportReady() {
         #if os(macOS)
         if let rect = captureRect() { emit("WORKOUTRANDOMIZER_CAPTURE_RECT=\(rect)") }
+        // The window's number, for `screencapture -l`, which saves the window at full Retina
+        // resolution (a region capture with -R can come out at one pixel per point).
+        if let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) {
+            emit("WORKOUTRANDOMIZER_WINDOW_ID=\(window.windowNumber)")
+        }
         #endif
         emit("WORKOUTRANDOMIZER_READY=1")
         #if os(iOS)

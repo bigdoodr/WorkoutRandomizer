@@ -119,8 +119,12 @@ if [[ "$PREFIX" == mac ]]; then
     rect=$(sed -n 's/^WORKOUTRANDOMIZER_CAPTURE_RECT=//p' "$log" | tail -n 1)
     osascript -e "tell application id \"$BUNDLE\" to activate" >/dev/null 2>&1
     sleep "$WAIT"
+    wid=$(sed -n 's/^WORKOUTRANDOMIZER_WINDOW_ID=//p' "$log" | tail -n 1)   # printed just after the rect
     tmp="/tmp/workoutrandomizer_capture_$$.png"; rm -f "$tmp"
-    if ! screencapture -x -R "$rect" "$tmp"; then
+    # Capture the window itself (-l, no shadow with -o): a region capture (-R) can save one pixel per
+    # point, 1440x900, even on a Retina display. -R stays as the fallback.
+    if [[ -n "$wid" ]]; then capture=(screencapture -o -x -l"$wid" "$tmp"); else capture=(screencapture -x -R "$rect" "$tmp"); fi
+    if ! "${capture[@]}"; then
       echo "✗ $name: screencapture failed. Check Screen Recording permission for your terminal."
       kill $pid 2>/dev/null; failed=1; continue
     fi
@@ -132,8 +136,7 @@ if [[ "$PREFIX" == mac ]]; then
     fi
   done
   if (( ${lowres:-0} )); then
-    echo "1440x900 means no Retina display was connected and the screen is too small for a 2880x1800-point window."
-    echo "Connect or use a Retina display (such as a MacBook's built-in one), or set the display to a scaled (HiDPI) mode, and rerun."
+    echo "Some Mac captures came out at 1440x900, one pixel per point. Copy everything above into the chat."
   fi
   (( failed )) && echo "Some scenes failed. Copy everything above into the chat."
   echo "Done. Files are in $OUT"
