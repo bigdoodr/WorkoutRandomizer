@@ -8,7 +8,9 @@
 # demo videos first, so the first run is slower). The script waits for that line, then captures.
 #
 # Run from the WorkoutRandomizer repo:
-#   iPhone 6.9":   zsh appstore/capture.sh
+#   iPhone 6.3":   zsh appstore/capture.sh          (the size App Store Connect requires; it scales
+#                                                   it down for smaller iPhones)
+#   iPhone 6.9":   PREFIX=iphone69 zsh appstore/capture.sh   (optional)
 #   iPad 13":      PREFIX=ipad13 zsh appstore/capture.sh
 #   iPhone Duo:    PREFIX=duo_outer zsh appstore/capture.sh   (folded; DISPLAY_NUM picks the display)
 #                  PREFIX=duo_inner zsh appstore/capture.sh   (unfolded)
@@ -30,7 +32,7 @@
 set -euo pipefail
 
 REPO=${REPO:-$PWD}
-PREFIX=${PREFIX:-iphone69}
+PREFIX=${PREFIX:-iphone63}
 BUNDLE="rocks.scruggsfam.productions.WorkoutRandomizer"
 WATCH_BUNDLE="$BUNDLE.watchkitapp"
 PROJECT="$REPO/Bodyweight WorkoutRandomizer.xcodeproj"
@@ -42,6 +44,8 @@ TIMEOUT=${TIMEOUT:-300}  # seconds to wait for a scene to be ready (the first ru
 
 COMMON_SCENES="01:generate 01:generate_filters 02:preview 03:player 04:rest 05:recap 06:history"
 case "$PREFIX" in
+  iphone63)  DEVICE_NAME=${DEVICE_NAME:-"iPhone 18 Pro"};          EXPECT="1206x2622"
+             DEFAULT_SCENES="$COMMON_SCENES 07:exercises 08:timer 09:stretch 10:saved 12:dynamicisland 13:exerciseDetail 14:browse" ;;
   iphone69)  DEVICE_NAME=${DEVICE_NAME:-"iPhone 18 Pro Max"};      EXPECT="1320x2868"
              DEFAULT_SCENES="$COMMON_SCENES 07:exercises 08:timer 09:stretch 10:saved 12:dynamicisland 13:exerciseDetail 14:browse" ;;
   ipad13)    DEVICE_NAME=${DEVICE_NAME:-"iPad Pro 13-inch (M5)"};  EXPECT="2064x2752"
