@@ -298,7 +298,12 @@ final class ScreenshotMode {
     /// display gets 2560 x 1600 (1280 x 800 points). A Retina display is used when one is connected.
     static func macCaptureFrame(for window: NSWindow) -> NSRect {
         let screen = NSScreen.screens.first(where: { $0.backingScaleFactor >= 2 }) ?? window.screen ?? NSScreen.main
-        let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1512, height: 944)
+        // Everything below the menu bar, the Dock's space included: the window may sit behind the Dock,
+        // because the capture is of the window itself. Leaving the Dock's space out would make a
+        // 1440 x 900-point window too tall for a 1512 x 982-point screen.
+        let visible = screen.map { NSRect(x: $0.frame.minX, y: $0.frame.minY, width: $0.frame.width,
+                                           height: $0.visibleFrame.maxY - $0.frame.minY) }
+            ?? NSRect(x: 0, y: 0, width: 1512, height: 944)
         let scale = max(screen?.backingScaleFactor ?? 1, 1)
         let pixelSizes: [NSSize] = [NSSize(width: 2880, height: 1800), NSSize(width: 2560, height: 1600),
                                     NSSize(width: 1440, height: 900), NSSize(width: 1280, height: 800)]
