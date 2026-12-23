@@ -127,7 +127,14 @@ if [[ "$PREFIX" == mac ]]; then
     kill $pid 2>/dev/null; wait $pid 2>/dev/null
     mv -f "$tmp" "$file" || { echo "✗ $name: couldn't write $(basename "$file")."; failed=1; continue; }
     check "$file" "$name"
+    if [[ "$(sips -g pixelWidth -g pixelHeight "$file" | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w"x"h}')" == 1440x900 ]]; then
+      lowres=1
+    fi
   done
+  if (( ${lowres:-0} )); then
+    echo "1440x900 means no Retina display was connected and the screen is too small for a 2880x1800-point window."
+    echo "Connect or use a Retina display (such as a MacBook's built-in one), or set the display to a scaled (HiDPI) mode, and rerun."
+  fi
   (( failed )) && echo "Some scenes failed. Copy everything above into the chat."
   echo "Done. Files are in $OUT"
   exit 0

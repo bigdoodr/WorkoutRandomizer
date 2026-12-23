@@ -281,16 +281,28 @@ final class ScreenshotMode {
     }
 
     #if os(macOS)
-    /// The Mac window: 1440 x 900 pt, which is 2880 x 1800 px on a Retina display (16:10, so it
-    /// fills the App Store frame), at the top left of the visible screen.
+    /// The Mac window, sized and placed so it captures at 2880 x 1800 px (16:10, so it fills the
+    /// App Store frame), at the top left of a Retina display when one is connected.
     static func sizeMacWindow() {
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 500_000_000)
             guard let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) else { return }
-            let visible = (window.screen ?? NSScreen.main)?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1512, height: 944)
-            window.setFrame(NSRect(x: visible.minX + 40, y: visible.maxY - 900 - 10, width: 1440, height: 900), display: true)
+            window.setFrame(macCaptureFrame(for: window), display: true)
             NSApp.activate(ignoringOtherApps: true)
         }
+    }
+
+    /// A frame that captures at 2880 x 1800 pixels: 1440 x 900 points on a Retina display, which is
+    /// used when one is connected. On a display that isn't Retina that takes 2880 x 1800 points, so
+    /// it's used only when it fits; otherwise the window is 1440 x 900 and the capture comes out at
+    /// that size.
+    static func macCaptureFrame(for window: NSWindow) -> NSRect {
+        let screen = NSScreen.screens.first(where: { $0.backingScaleFactor >= 2 }) ?? window.screen ?? NSScreen.main
+        let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1512, height: 944)
+        let scale = max(screen?.backingScaleFactor ?? 1, 1)
+        var size = NSSize(width: 2880 / scale, height: 1800 / scale)
+        if size.width > visible.width || size.height > visible.height { size = NSSize(width: 1440, height: 900) }
+        return NSRect(x: visible.minX, y: visible.maxY - size.height, width: size.width, height: size.height)
     }
 
     /// The window as `screencapture -R x,y,w,h` wants it: points, origin at the top left of the main screen.
