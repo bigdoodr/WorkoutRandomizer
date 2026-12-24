@@ -1,7 +1,7 @@
 {
   "format": 1,
   "minFormat": 1,
-  "revision": "2026-12-24.2",
+  "revision": "2026-12-24.3",
   "about": "Routines for Bodyweight WorkoutRandomizer (bwwr) and ExpandableExerciseTimer (eet). Edit by hand, bump the routine's revision when its steps change, then run fitness/_src/check_routines.py.",
   "routines": [
     {
@@ -8039,6 +8039,5117 @@
           "sets": 1,
           "seconds": 60,
           "rest": 0
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-1-day-1",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 1-4: Chest and Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 1-4, day 1 of 4 (chest and abs). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Press",
+          "sets": 3,
+          "reps": 10,
+          "rest": 180
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline One-Arm Dumbbell Press",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "One arm at a time."
+        },
+        {
+          "name": "Machine Chest Press",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "cable-crossover",
+          "name": "Cable Crossover",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "hanging-leg-raises",
+          "name": "Hanging Knee Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Knees bent."
+        },
+        {
+          "exercise": "ab-roller",
+          "name": "Ab Wheel",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "name": "Weighted Sit-Up",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-1-day-2",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 1-4: Back and Traps",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 1-4, day 2 of 4 (back and traps). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 3,
+          "reps": 6,
+          "rest": 180
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Lat Pulldown",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "chest-supported-rows",
+          "name": "Dumbbell Chest-Supported Row",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Reverse-Grip Lat Pulldown",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Underhand grip."
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "One-Arm Seated Cable Row",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "One arm at a time."
+        },
+        {
+          "exercise": "db-shrugs",
+          "name": "Dumbbell Shrug",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-1-day-3",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 1-4: Shoulders and Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 1-4, day 3 of 4 (shoulders and arms). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Overhead Barbell Press",
+          "sets": 4,
+          "reps": 10,
+          "rest": 180
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Cable Side Raise",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "With a cable."
+        },
+        {
+          "name": "Rear Delt Machine Raise",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Rope Triceps Pressdown",
+          "sets": 4,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rope attachment."
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Dumbbell Alternating Curl",
+          "sets": 4,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Alternate arms."
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Lying EZ-Bar Skull Crusher",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "EZ bar."
+        },
+        {
+          "name": "Preacher Curl",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-1-day-4",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 1-4: Legs and Calves",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 1-4, day 4 of 4 (legs and calves). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 4,
+          "reps": 10,
+          "rest": 180
+        },
+        {
+          "exercise": "reverse-hyperextensions",
+          "name": "Back Extension",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Leg Press",
+          "sets": 4,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "name": "Lying Leg Curl",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Dumbbell Calf Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Single-Leg Seated Calf Raise",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "One leg at a time."
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-2-day-1",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 5-8: Chest and Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 5-8, day 1 of 4 (chest and abs). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 180
+        },
+        {
+          "name": "Incline Machine Chest Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Flat Dumbbell Fly",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Pec Deck",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "standing-side-bend",
+          "name": "Dumbbell Side Bend",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Hold a dumbbell. Each side."
+        },
+        {
+          "exercise": "cable-crunch",
+          "name": "Machine Crunch",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Machine or cable."
+        },
+        {
+          "exercise": "planks",
+          "name": "Plank",
+          "sets": 3,
+          "seconds": 60,
+          "rest": 60,
+          "notes": "45 to 60 seconds."
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-2-day-2",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 5-8: Back and Traps",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 5-8, day 2 of 4 (back and traps). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Up",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-single-arm-row",
+          "name": "Dumbbell Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Neutral-Grip Lat Pulldown",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Neutral grip."
+        },
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Cable Lat Extension",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-shrugs",
+          "name": "Smith Machine Shrug",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "On a Smith machine."
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-2-day-3",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 5-8: Shoulders and Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 5-8, day 3 of 4 (shoulders and arms). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Overhead Barbell Press",
+          "sets": 4,
+          "reps": 8,
+          "rest": 180
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Seated Machine Lateral Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Machine, cable or dumbbells."
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Cable Face Pull",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "overhead-tricep-extensions",
+          "name": "Cable Overhead Triceps Extension",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "db-hammer-curls",
+          "name": "Seated Dumbbell Hammer Curl",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "dips",
+          "name": "Dip",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-60-incline-curls",
+          "name": "Dumbbell Incline Curl",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-2-day-4",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 5-8: Legs and Calves",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 5-8, day 4 of 4 (legs and calves). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 4,
+          "reps": 8,
+          "rest": 180
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Smith Machine Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "On a Smith machine."
+        },
+        {
+          "name": "Hack Squat",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Seated Single-Leg Curl",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Leg Press Calf Raise",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Single-Leg Seated Calf Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "One leg at a time."
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-3-day-1",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 9-12: Chest and Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 9-12, day 1 of 4 (chest and abs). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Press",
+          "sets": 3,
+          "reps": 6,
+          "rest": 180
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Barbell Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "name": "Floor Dumbbell Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Seated Incline Cable Fly",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "bicycle-crunches",
+          "name": "Bicycle Crunch",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Each side."
+        },
+        {
+          "name": "Weighted Decline Sit-Up",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "name": "Swiss Ball Jackknife",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-3-day-2",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 9-12: Back and Traps",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 9-12, day 2 of 4 (back and traps). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 3,
+          "reps": 4,
+          "rest": 180
+        },
+        {
+          "exercise": "pullups",
+          "name": "Pull-Up",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Barbell Row",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-pullovers",
+          "name": "Machine Pullover",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Machine or dumbbell."
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "T-bar or landmine."
+        },
+        {
+          "exercise": "barbell-shrugs",
+          "name": "Barbell Shrug",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-3-day-3",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 9-12: Shoulders and Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 9-12, day 3 of 4 (shoulders and arms). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Overhead Barbell Press",
+          "sets": 4,
+          "reps": 6,
+          "rest": 180
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Dumbbell Side Raise",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Dumbbell Rear Raise",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Bent over, raising to the sides."
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Feet-Up Close-Grip Bench Press",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Feet up on the bench."
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "EZ-Bar Curl",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "EZ bar."
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "Dumbbell Overhead Triceps Extension",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Low Pulley Cable Curl",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "muscle-gain-12-week-phase-3-day-4",
+      "revision": 1,
+      "name": "12-Week Muscle Gain Wk 9-12: Legs and Calves",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 12-Week Muscle Gain",
+      "description": "Weeks 9-12, day 4 of 4 (legs and calves). Train close to failure and add weight once you hit the top of the range on every set. Rest 2 to 5 minutes on the big lifts, 1 to 2 on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/12-week-gym-routine-for-muscle-gain",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 4,
+          "reps": 6,
+          "rest": 180
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Barbell Romanian Deadlift",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "With a barbell."
+        },
+        {
+          "exercise": "db-bulgarian-split-squats",
+          "name": "Dumbbell Bulgarian Split Squat",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "name": "Lying Single-Leg Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 60
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Paused Seated Calf Raise",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60,
+          "notes": "Pause 1 second at the top."
+        }
+      ]
+    },
+    {
+      "id": "full-body-3-day-session-1",
+      "revision": 1,
+      "name": "Full Body 3-Day: Session 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Full Body 3-Day",
+      "description": "Monday, Wednesday, Friday; session 1 of 3. Squats, rows, RDLs, dips and shoulder work. Add weight on the main lifts over time, reps first on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/full-body-workout-plan",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Squat",
+          "sets": 5,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 3,
+          "rest": 90,
+          "notes": "Stop with 2 reps in reserve. As many good reps as you can."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pull",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "name": "Rope High Pull",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "full-body-3-day-session-2",
+      "revision": 1,
+      "name": "Full Body 3-Day: Session 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Full Body 3-Day",
+      "description": "Monday, Wednesday, Friday; session 2 of 3. Bench, chin-ups, leg press, presses, lunges and leg isolation. Add weight on the main lifts over time, reps first on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/full-body-workout-plan",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Press",
+          "sets": 5,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Up (weighted if needed)",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "Add weight if you need it."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Overhead Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Seated."
+        },
+        {
+          "name": "Walking Lunges",
+          "sets": 2,
+          "reps": 100,
+          "rest": 90,
+          "notes": "100 steps, 50 per leg. 1 to 3 sets."
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Calf Raise",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "full-body-3-day-session-3",
+      "revision": 1,
+      "name": "Full Body 3-Day: Session 3",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Full Body 3-Day",
+      "description": "Monday, Wednesday, Friday; session 3 of 3. Deadlifts, presses, rows, hip thrusts and arms. Add weight on the main lifts over time, reps first on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/full-body-workout-plan",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 5,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Military Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Row",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Hip Thrust",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Skull Crusher",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-hammer-curls",
+          "name": "Hammer Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "Triceps Extension",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Any triceps extension."
+        },
+        {
+          "name": "Preacher Curl",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "dumbbell-4-day-upper",
+      "revision": 1,
+      "name": "Dumbbell 4-Day: Upper",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 4-Day Dumbbell",
+      "description": "Day 1 of 4 (upper, lower, push, pull), dumbbells and a bench only. Add reps each week, then weight once you hit the top of the range. Rest is your call; about 90 seconds on big moves and 60 on the rest is a start.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/4-day-dumbbell-workout-for-muscle-growth",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Dumbbell Incline Bench Press",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 120
+        },
+        {
+          "exercise": "db-single-arm-row",
+          "name": "Dumbbell Row to Hip",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "db-single-arm-ohp",
+          "name": "Standing One-Arm Dumbbell Shoulder Press",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Dumbbell Rear Raise",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Bent over, raising to the sides."
+        },
+        {
+          "exercise": "db-hammer-curls",
+          "name": "Hammer Curl",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "name": "One-Arm Dumbbell Kickback",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Each side."
+        }
+      ]
+    },
+    {
+      "id": "dumbbell-4-day-lower",
+      "revision": 1,
+      "name": "Dumbbell 4-Day: Legs, Calves and Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 4-Day Dumbbell",
+      "description": "Day 2 of 4 (upper, lower, push, pull), dumbbells and a bench only. Add reps each week, then weight once you hit the top of the range. Rest is your call; about 90 seconds on big moves and 60 on the rest is a start.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/4-day-dumbbell-workout-for-muscle-growth",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-goblet-squats",
+          "name": "Dumbbell Goblet Squat",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 20,
+          "rest": 90
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Dumbbell Romanian Deadlift",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 20,
+          "rest": 90
+        },
+        {
+          "exercise": "db-bulgarian-split-squats",
+          "name": "Dumbbell Bulgarian Split Squat",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "name": "Lying Dumbbell Leg Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Single-Leg Dumbbell Calf Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "One leg at a time. Each side."
+        },
+        {
+          "name": "Dumbbell Sit-Up",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "standing-side-bend",
+          "name": "Dumbbell Side Bend",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Hold a dumbbell. Each side."
+        }
+      ]
+    },
+    {
+      "id": "dumbbell-4-day-push",
+      "revision": 1,
+      "name": "Dumbbell 4-Day: Push",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 4-Day Dumbbell",
+      "description": "Day 3 of 4 (upper, lower, push, pull), dumbbells and a bench only. Add reps each week, then weight once you hit the top of the range. Rest is your call; about 90 seconds on big moves and 60 on the rest is a start.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/4-day-dumbbell-workout-for-muscle-growth",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-flat-bench-press",
+          "name": "One-Arm Dumbbell Bench Press",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "One arm at a time. Each side."
+        },
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Incline Dumbbell Fly",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Shoulder Press",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Seated Dumbbell Lateral Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Lying Dumbbell Triceps Extension",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "One-Arm Dumbbell Overhead Triceps Extension",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "One arm at a time. Each side."
+        }
+      ]
+    },
+    {
+      "id": "dumbbell-4-day-pull",
+      "revision": 1,
+      "name": "Dumbbell 4-Day: Pull",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 4-Day Dumbbell",
+      "description": "Day 4 of 4 (upper, lower, push, pull), dumbbells and a bench only. Add reps each week, then weight once you hit the top of the range. Rest is your call; about 90 seconds on big moves and 60 on the rest is a start.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/4-day-dumbbell-workout-for-muscle-growth",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "chest-supported-rows",
+          "name": "Incline Dumbbell Chest-Supported Row",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-pullovers",
+          "name": "Dumbbell Pullover",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "db-shrugs",
+          "name": "Dumbbell Shrug",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "db-60-incline-curls",
+          "name": "Incline Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        },
+        {
+          "name": "Single-Arm Dumbbell Preacher Curl",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Dumbbell Alternating Curl",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Alternate arms. Each side."
+        }
+      ]
+    },
+    {
+      "id": "legends-split-back-biceps",
+      "revision": 1,
+      "name": "Legends Split: Back and Biceps",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Legends Split",
+      "description": "Day 1 of 4 (Mon, Tue, Thu, Fri). A classic bodybuilding split: stop most sets 1 to 2 reps short of failure, 2 to 3 minutes' rest on big lifts, 60 to 90 seconds on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-workout-routine-inspired-by-pros",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "pullups",
+          "name": "Neutral-Grip Pull-Up or Lat Pulldown",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 150,
+          "notes": "Neutral grip; a lat pulldown works too."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Yates Row",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 150,
+          "notes": "Underhand grip, torso fairly upright."
+        },
+        {
+          "name": "Iso-Lateral Machine Row",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-shrugs",
+          "name": "Behind-the-Back Shrug",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Bar behind your back. Pause at the top."
+        },
+        {
+          "exercise": "db-60-incline-curls",
+          "name": "Incline Dumbbell Curl",
+          "sets": 5,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 45
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Calf Raise",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Optional."
+        }
+      ]
+    },
+    {
+      "id": "legends-split-chest-triceps",
+      "revision": 1,
+      "name": "Legends Split: Chest and Triceps",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Legends Split",
+      "description": "Day 2 of 4 (Mon, Tue, Thu, Fri). A classic bodybuilding split: stop most sets 1 to 2 reps short of failure, 2 to 3 minutes' rest on big lifts, 60 to 90 seconds on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-workout-routine-inspired-by-pros",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Flat Bench Press",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 150,
+          "notes": "Pyramid up in weight each set."
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Lower slowly."
+        },
+        {
+          "name": "Dumbbell Fly",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Rope Triceps Extension",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Rope attachment. After the last set, halve the weight and rep out."
+        },
+        {
+          "name": "Stability Ball Crunch",
+          "sets": 3,
+          "reps": 10,
+          "rest": 60,
+          "notes": "Optional. Hold a 20-second stomach vacuum after each set."
+        }
+      ]
+    },
+    {
+      "id": "legends-split-legs-calves",
+      "revision": 1,
+      "name": "Legends Split: Legs and Calves",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Legends Split",
+      "description": "Day 3 of 4 (Mon, Tue, Thu, Fri). A classic bodybuilding split: stop most sets 1 to 2 reps short of failure, 2 to 3 minutes' rest on big lifts, 60 to 90 seconds on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-workout-routine-inspired-by-pros",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat, Slightly Wide Stance",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 150,
+          "notes": "Slightly wide stance."
+        },
+        {
+          "name": "Hack Squat",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 150
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Barbell or dumbbells. Pyramid up in weight."
+        },
+        {
+          "name": "Seated Leg Curl",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Calf Raise",
+          "sets": 7,
+          "reps": 10,
+          "repsMax": 20,
+          "rest": 40,
+          "notes": "FST-7 style: 30 to 45 seconds' rest."
+        }
+      ]
+    },
+    {
+      "id": "legends-split-shoulders-arms",
+      "revision": 1,
+      "name": "Legends Split: Shoulders and Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Legends Split",
+      "description": "Day 4 of 4 (Mon, Tue, Thu, Fri). A classic bodybuilding split: stop most sets 1 to 2 reps short of failure, 2 to 3 minutes' rest on big lifts, 60 to 90 seconds on the rest.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-workout-routine-inspired-by-pros",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Overhead Press (Barbell or Dumbbell)",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 150,
+          "notes": "Pyramid up in weight."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Machine Lateral Raise",
+          "sets": 5,
+          "reps": 12,
+          "repsMax": 20,
+          "rest": 45,
+          "notes": "Machine, cable or dumbbells. Lower slowly."
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pull",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Curl",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Any curl.",
+          "rounds": 3
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "Triceps Extension",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true,
+          "notes": "Any triceps extension."
+        },
+        {
+          "exercise": "hanging-leg-raises",
+          "name": "Hanging Leg Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Knee raises or lying leg raises if needed."
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-beginner-3-day-1",
+      "revision": 1,
+      "name": "Bodybuilding Beginner 3-Day: Pull",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Beginner 3-Day",
+      "description": "Beginner 3-Day program (Mon pull, Wed push, Fri full body), session 1 of 3. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Ups",
+          "sets": 3,
+          "rest": 120,
+          "notes": "Stop with about 2 reps left (RPE 8). As many good reps as you can."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Dumbbell Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Cable Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-step-ups",
+          "name": "Step-Ups",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 20,
+          "rest": 90
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pull",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-beginner-3-day-2",
+      "revision": 1,
+      "name": "Bodybuilding Beginner 3-Day: Push",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Beginner 3-Day",
+      "description": "Beginner 3-Day program (Mon pull, Wed push, Fri full body), session 2 of 3. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Squat",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "db-flat-bench-press",
+          "name": "Dumbbell Bench Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "name": "Hack Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Shoulder Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "push-ups",
+          "name": "Push-Ups",
+          "sets": 3,
+          "rest": 60,
+          "notes": "As many good reps as you can."
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "Triceps Extension",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Any triceps extension."
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-beginner-3-day-3",
+      "revision": 1,
+      "name": "Bodybuilding Beginner 3-Day: Full Body",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Beginner 3-Day",
+      "description": "Beginner 3-Day program (Mon pull, Wed push, Fri full body), session 3 of 3. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Leg Press",
+          "sets": 4,
+          "reps": 10,
+          "rest": 120
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Hip Thrust",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "T-bar or landmine."
+        },
+        {
+          "name": "Walking Lunges",
+          "sets": 1,
+          "reps": 50,
+          "rest": 90
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 3,
+          "rest": 90,
+          "notes": "Stop with about 2 reps left (RPE 8). As many good reps as you can."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-beginner-4-day-1",
+      "revision": 1,
+      "name": "Bodybuilding Beginner 4-Day: Pull 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Beginner 4-Day",
+      "description": "Beginner 4-Day program (Mon pull, Tue push, Thu pull, Fri push), session 1 of 4. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Ups",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Barbell Hip Thrust",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "T-bar or landmine."
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pull",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "2 to 3 sets."
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps Curl",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Any curl."
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-beginner-4-day-2",
+      "revision": 1,
+      "name": "Bodybuilding Beginner 4-Day: Push 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Beginner 4-Day",
+      "description": "Beginner 4-Day program (Mon pull, Tue push, Thu pull, Fri push), session 2 of 4. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Overhead Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90,
+          "notes": "Seated."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 3,
+          "rest": 90,
+          "notes": "Stop with about 2 reps left (RPE 8). As many good reps as you can."
+        },
+        {
+          "exercise": "push-ups",
+          "name": "Push-Ups",
+          "sets": 3,
+          "rest": 60,
+          "notes": "Stop with about 2 reps left (RPE 8). 2 to 3 sets. As many good reps as you can."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "2 to 3 sets."
+        },
+        {
+          "name": "Calf Press",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "2 to 3 sets."
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-beginner-4-day-3",
+      "revision": 1,
+      "name": "Bodybuilding Beginner 4-Day: Pull 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Beginner 4-Day",
+      "description": "Beginner 4-Day program (Mon pull, Tue push, Thu pull, Fri push), session 3 of 4. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Rack Pull",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180,
+          "notes": "Pull from pins or blocks at about knee height."
+        },
+        {
+          "exercise": "pullups",
+          "name": "Pull-Ups",
+          "sets": 4,
+          "rest": 120,
+          "notes": "Stop with about 2 reps left (RPE 8). As many good reps as you can."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Dumbbell Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Close-Grip Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "2 to 3 sets."
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps Curl",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Any curl. 2 to 3 sets."
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-beginner-4-day-4",
+      "revision": 1,
+      "name": "Bodybuilding Beginner 4-Day: Push 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Beginner 4-Day",
+      "description": "Beginner 4-Day program (Mon pull, Tue push, Thu pull, Fri push), session 4 of 4. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 4,
+          "reps": 6,
+          "rest": 180
+        },
+        {
+          "exercise": "db-flat-bench-press",
+          "name": "Dumbbell Bench Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "standing-alternating-reverse-lunges",
+          "name": "Bodyweight Lunges",
+          "sets": 1,
+          "reps": 50,
+          "rest": 90
+        },
+        {
+          "exercise": "landmine-shoulder-press",
+          "name": "Kneeling Landmine Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Half-kneeling."
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "2 to 3 sets."
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "Triceps Extension",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Any triceps extension."
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-intermediate-5-day-1",
+      "revision": 1,
+      "name": "Bodybuilding Intermediate 5-Day: Lower A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Intermediate 5-Day",
+      "description": "Intermediate 5-Day program (Mon, Tue, Thu, Fri, Sat), session 1 of 5. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deficit Deadlift",
+          "sets": 4,
+          "reps": 4,
+          "rest": 180,
+          "notes": "Stand on a low plate or step."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 120
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Hip Thrust",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Hack Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "snatch-grip-deadlifts",
+          "name": "Snatch-Grip Romanian Deadlift",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Romanian style: hips back, knees soft, stop below the knee."
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-intermediate-5-day-2",
+      "revision": 1,
+      "name": "Bodybuilding Intermediate 5-Day: Back and Chest",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Intermediate 5-Day",
+      "description": "Intermediate 5-Day program (Mon, Tue, Thu, Fri, Sat), session 2 of 5. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Ups",
+          "sets": 4,
+          "rest": 120,
+          "notes": "Stop with about 2 reps left (RPE 8). As many good reps as you can."
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "Landmine Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "landmine-shoulder-press",
+          "name": "Landmine Single-Arm Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "name": "Meadows Row",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "reverse-hyperextensions",
+          "name": "Back Extension",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "horizontal-cable-crossover",
+          "name": "Chest Fly",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "name": "Reverse Fly",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-intermediate-5-day-3",
+      "revision": 1,
+      "name": "Bodybuilding Intermediate 5-Day: Lower B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Intermediate 5-Day",
+      "description": "Intermediate 5-Day program (Mon, Tue, Thu, Fri, Sat), session 3 of 5. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Safety Squat Bar Squat",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "alternating-split-squats",
+          "name": "Split Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "good-mornings",
+          "name": "Good Morning",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Add a bar or dumbbell when bodyweight is easy."
+        },
+        {
+          "exercise": "db-bulgarian-split-squats",
+          "name": "Bulgarian Split Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "name": "Lying Leg Curl",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "name": "Calf Press",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-intermediate-5-day-4",
+      "revision": 1,
+      "name": "Bodybuilding Intermediate 5-Day: Chest and Shoulders",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Intermediate 5-Day",
+      "description": "Intermediate 5-Day program (Mon, Tue, Thu, Fri, Sat), session 4 of 5. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-flat-bench-press",
+          "name": "Dumbbell Bench Press",
+          "sets": 3,
+          "reps": 6,
+          "rest": 120
+        },
+        {
+          "name": "Arnold Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Incline Close-Grip Bench Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "On an incline bench."
+        },
+        {
+          "name": "Machine Neutral-Grip Shoulder Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 3,
+          "rest": 90,
+          "notes": "Stop with about 2 reps left (RPE 8). As many good reps as you can."
+        },
+        {
+          "exercise": "decline-push-ups",
+          "name": "Decline Push-Ups",
+          "sets": 3,
+          "rest": 60,
+          "notes": "Stop with about 2 reps left (RPE 8). As many good reps as you can."
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-intermediate-5-day-5",
+      "revision": 1,
+      "name": "Bodybuilding Intermediate 5-Day: Back, Shoulders and Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Intermediate 5-Day",
+      "description": "Intermediate 5-Day program (Mon, Tue, Thu, Fri, Sat), session 5 of 5. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Rack Pull",
+          "sets": 4,
+          "reps": 4,
+          "rest": 180,
+          "notes": "Pull from pins or blocks at about knee height."
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Press",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "T-bar or landmine."
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pull",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "name": "Rope High Pull",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Skull Crusher",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        },
+        {
+          "name": "Rope Biceps Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        },
+        {
+          "exercise": "overhead-tricep-extensions",
+          "name": "Rope Overhead Triceps Extension",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-advanced-5-day-1",
+      "revision": 1,
+      "name": "Bodybuilding Advanced 5-Day: Back 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Advanced 5-Day",
+      "description": "Advanced 5-Day program (Mon, Tue, Thu, Fri, Sat), session 1 of 5. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Rack Pull",
+          "sets": 4,
+          "reps": 4,
+          "rest": 180,
+          "notes": "Pull from pins or blocks at about knee height."
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "T-bar or landmine."
+        },
+        {
+          "exercise": "pullups",
+          "name": "Pull-Ups",
+          "sets": 4,
+          "rest": 120,
+          "notes": "Stop with about 2 reps left (RPE 8). As many good reps as you can."
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "V-Handle Lat Pulldown",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "V-handle."
+        },
+        {
+          "exercise": "barbell-shrugs",
+          "name": "Front Barbell Shrug",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Hold 3 seconds at the top."
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps Curl",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Any curl."
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-advanced-5-day-2",
+      "revision": 1,
+      "name": "Bodybuilding Advanced 5-Day: Push 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Advanced 5-Day",
+      "description": "Advanced 5-Day program (Mon, Tue, Thu, Fri, Sat), session 2 of 5. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Sumo Snatch-Grip High Pull",
+          "sets": 3,
+          "reps": 3,
+          "rest": 180
+        },
+        {
+          "name": "Safety Squat Bar Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 180
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Close-Grip Bench Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 3,
+          "rest": 60,
+          "notes": "2 to 3 sets. As many good reps as you can."
+        },
+        {
+          "name": "Calf Press",
+          "sets": 3,
+          "rest": 60,
+          "notes": "2 to 3 sets. As many good reps as you can."
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "Overhead Triceps Extension",
+          "sets": 3,
+          "rest": 60,
+          "notes": "2 to 3 sets. As many good reps as you can."
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-advanced-5-day-3",
+      "revision": 1,
+      "name": "Bodybuilding Advanced 5-Day: Back 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Advanced 5-Day",
+      "description": "Advanced 5-Day program (Mon, Tue, Thu, Fri, Sat), session 3 of 5. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Ups",
+          "sets": 4,
+          "rest": 120,
+          "notes": "Stop with about 2 reps left (RPE 8). As many good reps as you can."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 4,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "db-single-arm-row",
+          "name": "Kroc Row",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Heavy, high reps. Each side."
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Wide-Grip Cable Row",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Wide grip."
+        },
+        {
+          "name": "Reverse Fly",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pull",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps Curl",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "Any curl."
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-advanced-5-day-4",
+      "revision": 1,
+      "name": "Bodybuilding Advanced 5-Day: Push 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Advanced 5-Day",
+      "description": "Advanced 5-Day program (Mon, Tue, Thu, Fri, Sat), session 4 of 5. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-flat-bench-press",
+          "name": "Dumbbell Bench Press",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120
+        },
+        {
+          "name": "Leg Press",
+          "sets": 3,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 90
+        },
+        {
+          "name": "Arnold Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Hack Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-suitcase-carry",
+          "name": "Farmer's Carry",
+          "sets": 3,
+          "seconds": 50,
+          "rest": 90,
+          "notes": "A dumbbell in each hand."
+        },
+        {
+          "name": "Weighted Walking Lunges",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 20,
+          "rest": 90
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdown",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "bodybuilding-advanced-5-day-5",
+      "revision": 1,
+      "name": "Bodybuilding Advanced 5-Day: Pull",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bodybuilding Advanced 5-Day",
+      "description": "Advanced 5-Day program (Mon, Tue, Thu, Fri, Sat), session 5 of 5. Rest isn't set in the article: about 3 minutes on the heaviest lift, 1 to 2 minutes on the rest. Add core work as you like.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bodybuilding-program",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 4,
+          "reps": 4,
+          "rest": 180
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Hip Thrust",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "snatch-grip-deadlifts",
+          "name": "Snatch-Grip Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Romanian style: hips back, knees soft, stop below the knee."
+        },
+        {
+          "exercise": "db-step-ups",
+          "name": "Weighted Step-Ups",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90,
+          "notes": "5 per side."
+        },
+        {
+          "exercise": "good-mornings",
+          "name": "Good Morning",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Add a bar or dumbbell when bodyweight is easy."
+        },
+        {
+          "exercise": "reverse-hyperextensions",
+          "name": "Back Extension",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 3,
+          "rest": 60,
+          "notes": "As many good reps as you can."
+        }
+      ]
+    },
+    {
+      "id": "ppl-push-a",
+      "revision": 1,
+      "name": "Push Pull Legs: Push A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Push Pull Legs",
+      "description": "Run the A days three times a week, or A and B days for five or six. Keep 1 to 2 reps in reserve on heavy sets; paired moves are supersets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/push-pull-legs-routine-for-strength-muscle-mass",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Bench Press",
+          "sets": 4,
+          "reps": 4,
+          "rest": 150,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Military Press",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Close-Grip Bench Press",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "exercise": "horizontal-cable-crossover",
+          "name": "Cable Fly",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdown",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "ppl-pull-a",
+      "revision": 1,
+      "name": "Push Pull Legs: Pull A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Push Pull Legs",
+      "description": "Run the A days three times a week, or A and B days for five or six. Keep 1 to 2 reps in reserve on heavy sets; paired moves are supersets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/push-pull-legs-routine-for-strength-muscle-mass",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 4,
+          "reps": 4,
+          "rest": 180
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Weighted Chin-Up",
+          "sets": 3,
+          "reps": 5,
+          "rest": 120,
+          "notes": "Add weight if you can."
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "T-bar or landmine."
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Cable Row",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 0,
+          "rounds": 2
+        },
+        {
+          "name": "Reverse Fly",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Any curl."
+        },
+        {
+          "exercise": "reverse-hyperextensions",
+          "name": "Back Extension",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "ppl-legs-a",
+      "revision": 1,
+      "name": "Push Pull Legs: Legs A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Push Pull Legs",
+      "description": "Run the A days three times a week, or A and B days for five or six. Keep 1 to 2 reps in reserve on heavy sets; paired moves are supersets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/push-pull-legs-routine-for-strength-muscle-mass",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 4,
+          "reps": 4,
+          "rest": 180
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Barbell Hip Thrust",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120
+        },
+        {
+          "name": "Hack Squat",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "db-bulgarian-split-squats",
+          "name": "Bulgarian Split Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 2
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "link": true
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "ppl-push-b",
+      "revision": 1,
+      "name": "Push Pull Legs: Push B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Push Pull Legs",
+      "description": "Run the A days three times a week, or A and B days for five or six. Keep 1 to 2 reps in reserve on heavy sets; paired moves are supersets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/push-pull-legs-routine-for-strength-muscle-mass",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-flat-bench-press",
+          "name": "Flat Dumbbell Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Shoulder Press",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Close-Grip Bench Press",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "exercise": "horizontal-cable-crossover",
+          "name": "Cable Fly",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdown",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "ppl-pull-b",
+      "revision": 1,
+      "name": "Push Pull Legs: Pull B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Push Pull Legs",
+      "description": "Run the A days three times a week, or A and B days for five or six. Keep 1 to 2 reps in reserve on heavy sets; paired moves are supersets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/push-pull-legs-routine-for-strength-muscle-mass",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Rack Pull",
+          "sets": 3,
+          "reps": 8,
+          "rest": 150,
+          "notes": "Pull from pins or blocks at about knee height."
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Up",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90,
+          "notes": "T-bar or landmine."
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Cable Row",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 0,
+          "rounds": 2
+        },
+        {
+          "name": "Reverse Fly",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Any curl."
+        },
+        {
+          "exercise": "reverse-hyperextensions",
+          "name": "Back Extension",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "ppl-legs-b",
+      "revision": 1,
+      "name": "Push Pull Legs: Legs B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Push Pull Legs",
+      "description": "Run the A days three times a week, or A and B days for five or six. Keep 1 to 2 reps in reserve on heavy sets; paired moves are supersets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/push-pull-legs-routine-for-strength-muscle-mass",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Box Squat",
+          "sets": 3,
+          "reps": 8,
+          "rest": 150
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Barbell Hip Thrust",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "name": "Hack Squat",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-bulgarian-split-squats",
+          "name": "Bulgarian Split Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 2
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "link": true
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "ppl-strength-push",
+      "revision": 1,
+      "name": "Push Pull Legs Strength: Push",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Push Pull Legs",
+      "description": "The strength version, three days a week. Loads are rough percentages of your 1-rep max; finish heavy sets with 2 or 3 good reps left.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/push-pull-legs-routine-for-strength-muscle-mass",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-push-press",
+          "name": "Push Press",
+          "sets": 5,
+          "reps": 4,
+          "rest": 180,
+          "notes": "Barbell or dumbbells. About 80 to 85% of your 1-rep max."
+        },
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Press",
+          "sets": 4,
+          "reps": 5,
+          "rest": 150,
+          "notes": "About 80% of your 1-rep max."
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Standing Shoulder Press",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "About 75% of your 1-rep max."
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90,
+          "notes": "Add weight if needed."
+        },
+        {
+          "name": "Upright Row",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90,
+          "notes": "About 70% of your 1-rep max."
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "Triceps Extension",
+          "sets": 3,
+          "reps": 12,
+          "rest": 60,
+          "notes": "Any triceps extension. Last set to failure."
+        }
+      ]
+    },
+    {
+      "id": "ppl-strength-pull",
+      "revision": 1,
+      "name": "Push Pull Legs Strength: Pull",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Push Pull Legs",
+      "description": "The strength version, three days a week. Loads are rough percentages of your 1-rep max; finish heavy sets with 2 or 3 good reps left.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/push-pull-legs-routine-for-strength-muscle-mass",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 5,
+          "reps": 4,
+          "rest": 180,
+          "notes": "About 80 to 85% of your 1-rep max."
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Up",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "Add weight if needed."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "About 75% of your 1-rep max."
+        },
+        {
+          "exercise": "db-single-arm-row",
+          "name": "Kroc Row",
+          "sets": 3,
+          "reps": 15,
+          "rest": 60,
+          "notes": "Heavy, high reps. 15 or more each arm."
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pull",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps Curl",
+          "sets": 3,
+          "reps": 12,
+          "rest": 60,
+          "notes": "Any curl. Last set to failure."
+        }
+      ]
+    },
+    {
+      "id": "ppl-strength-legs",
+      "revision": 1,
+      "name": "Push Pull Legs Strength: Legs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Push Pull Legs",
+      "description": "The strength version, three days a week. Loads are rough percentages of your 1-rep max; finish heavy sets with 2 or 3 good reps left.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/push-pull-legs-routine-for-strength-muscle-mass",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 5,
+          "reps": 5,
+          "rest": 180,
+          "notes": "About 80% of your 1-rep max."
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Barbell Hip Thrust",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "About 75 to 80% of your 1-rep max."
+        },
+        {
+          "name": "Front Squat",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "About 75% of your 1-rep max."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90,
+          "notes": "About 70% of your 1-rep max."
+        },
+        {
+          "exercise": "standing-alternating-reverse-lunges",
+          "name": "Lunge",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90,
+          "notes": "Hold dumbbells to add load. 10 steps."
+        },
+        {
+          "exercise": "db-deadlifts",
+          "name": "Dumbbell Sumo Deadlift",
+          "sets": 2,
+          "reps": 12,
+          "rest": 60,
+          "notes": "Wide stance. Last set to failure."
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Calf Raise",
+          "sets": 3,
+          "reps": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "upper-lower-upper-a",
+      "revision": 1,
+      "name": "Upper/Lower: Upper A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 4-Day Upper/Lower",
+      "description": "Mon Upper A, Tue Lower A, Thu Upper B, Fri Lower B, for 8 to 12 weeks. Do 2 to 4 ramp-up sets before the first lift.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/4-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Press",
+          "sets": 3,
+          "reps": 5,
+          "rest": 150
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Ups (weighted if needed)",
+          "sets": 4,
+          "reps": 5,
+          "rest": 150,
+          "notes": "Add weight if you need it."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Barbell Bent-Over Row",
+          "sets": 4,
+          "reps": 6,
+          "rest": 150
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Shoulder Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "horizontal-cable-crossover",
+          "name": "Cable or Machine Fly",
+          "sets": 2,
+          "reps": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Dumbbell Curl",
+          "sets": 3,
+          "reps": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "planks",
+          "name": "Front Plank",
+          "sets": 3,
+          "seconds": 60,
+          "rest": 45,
+          "notes": "30 to 60 seconds."
+        }
+      ]
+    },
+    {
+      "id": "upper-lower-lower-a",
+      "revision": 1,
+      "name": "Upper/Lower: Lower A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 4-Day Upper/Lower",
+      "description": "Mon Upper A, Tue Lower A, Thu Upper B, Fri Lower B, for 8 to 12 weeks. Do 2 to 4 ramp-up sets before the first lift.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/4-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "alternating-split-squats",
+          "name": "Barbell Split Squat",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "With a barbell. Each side."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "Wide stance."
+        },
+        {
+          "name": "Landmine Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Dumbbell Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Barbell Hip Thrust",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 3,
+          "reps": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "upper-lower-upper-b",
+      "revision": 1,
+      "name": "Upper/Lower: Upper B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 4-Day Upper/Lower",
+      "description": "Mon Upper A, Tue Lower A, Thu Upper B, Fri Lower B, for 8 to 12 weeks. Do 2 to 4 ramp-up sets before the first lift.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/4-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Standing Military Press",
+          "sets": 3,
+          "reps": 5,
+          "rest": 150
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "Landmine Row",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120
+        },
+        {
+          "exercise": "dips",
+          "name": "Chest Dips",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "Add weight if needed."
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Lat Pulldown",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "name": "Reverse Fly",
+          "sets": 3,
+          "reps": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 2,
+          "reps": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "Overhead Triceps Extension",
+          "sets": 3,
+          "reps": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "side-plank",
+          "name": "Side Plank",
+          "sets": 2,
+          "seconds": 60,
+          "rest": 0,
+          "notes": "One set per side."
+        }
+      ]
+    },
+    {
+      "id": "upper-lower-lower-b",
+      "revision": 1,
+      "name": "Upper/Lower: Lower B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 4-Day Upper/Lower",
+      "description": "Mon Upper A, Tue Lower A, Thu Upper B, Fri Lower B, for 8 to 12 weeks. Do 2 to 4 ramp-up sets before the first lift.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/4-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Barbell Hip Thrust",
+          "sets": 4,
+          "reps": 5,
+          "rest": 150
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Barbell Romanian Deadlift",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "With a barbell."
+        },
+        {
+          "name": "Front Squat",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "alt-rev-db-lunges",
+          "name": "Dumbbell Lunge",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90,
+          "notes": "10 steps."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 3,
+          "reps": 20,
+          "rest": 90,
+          "notes": "Close stance."
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 3,
+          "reps": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "ulppl-upper",
+      "revision": 1,
+      "name": "ULPPL: Upper Strength",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set ULPPL 5-Day",
+      "description": "Upper, lower, rest, push, pull, legs, rest. The strength days go heavy; on the push, pull and leg days stop 1 to 3 reps short of failure.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/5-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Press",
+          "sets": 4,
+          "reps": 4,
+          "repsMax": 8,
+          "rest": 105
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 3,
+          "reps": 4,
+          "repsMax": 8,
+          "rest": 105
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Overhead Press",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 105,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "pullups",
+          "name": "Pull-Ups or Chin-Ups (weighted if needed)",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 105,
+          "notes": "Chin-ups work too. Add weight if you need it."
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "Barbell Curl",
+          "sets": 1,
+          "reps": 10,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "exercise": "dips",
+          "name": "Chest Dips",
+          "sets": 1,
+          "reps": 10,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "hanging-leg-raises",
+          "name": "Hanging or Lying Leg Raises",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Lying leg raises work too."
+        }
+      ]
+    },
+    {
+      "id": "ulppl-lower",
+      "revision": 1,
+      "name": "ULPPL: Lower Strength",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set ULPPL 5-Day",
+      "description": "Upper, lower, rest, push, pull, legs, rest. The strength days go heavy; on the push, pull and leg days stop 1 to 3 reps short of failure.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/5-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 4,
+          "reps": 1,
+          "repsMax": 5,
+          "rest": 150
+        },
+        {
+          "name": "Front Squat or Hack Squat",
+          "sets": 4,
+          "reps": 4,
+          "repsMax": 8,
+          "rest": 150
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Hip Thrust or Reverse Hack Squat",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 105
+        },
+        {
+          "exercise": "alternating-split-squats",
+          "name": "Split Squat",
+          "sets": 3,
+          "reps": 10,
+          "rest": 105,
+          "notes": "Each side."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 3,
+          "reps": 10,
+          "rest": 105,
+          "notes": "Wide stance."
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "ulppl-push",
+      "revision": 1,
+      "name": "ULPPL: Push",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set ULPPL 5-Day",
+      "description": "Upper, lower, rest, push, pull, legs, rest. The strength days go heavy; on the push, pull and leg days stop 1 to 3 reps short of failure.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/5-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Bench Press",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 15,
+          "rest": 75,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Incline Fly or Cable Fly",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "name": "Arnold Press",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Front Raise",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 75,
+          "link": true
+        },
+        {
+          "name": "Triceps Kickback",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Rope Pushdown",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 75,
+          "link": true,
+          "notes": "Rope attachment."
+        },
+        {
+          "exercise": "plank-elbow-ups",
+          "name": "Up-Down Plank",
+          "sets": 3,
+          "seconds": 30,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "ulppl-pull",
+      "revision": 1,
+      "name": "ULPPL: Pull",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set ULPPL 5-Day",
+      "description": "Upper, lower, rest, push, pull, legs, rest. The strength days go heavy; on the push, pull and leg days stop 1 to 3 reps short of failure.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/5-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "pulldowns",
+          "name": "Lat Pulldown",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Row",
+          "sets": 4,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Straight-Arm Pulldown",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Rear Delt Fly or Face Pull",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75
+        },
+        {
+          "name": "Concentration Curl",
+          "sets": 1,
+          "reps": 10,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "exercise": "db-hammer-curls",
+          "name": "Hammer Curl",
+          "sets": 1,
+          "reps": 10,
+          "rest": 75,
+          "link": true
+        },
+        {
+          "exercise": "side-plank",
+          "name": "Side Plank",
+          "sets": 6,
+          "seconds": 45,
+          "rest": 45,
+          "notes": "One set per side, three each. 30 to 45 seconds."
+        }
+      ]
+    },
+    {
+      "id": "ulppl-legs",
+      "revision": 1,
+      "name": "ULPPL: Legs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set ULPPL 5-Day",
+      "description": "Upper, lower, rest, push, pull, legs, rest. The strength days go heavy; on the push, pull and leg days stop 1 to 3 reps short of failure.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/5-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "db-bulgarian-split-squats",
+          "name": "Bulgarian Split Squat",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 75,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian or Stiff-Leg Deadlift",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "exercise": "good-mornings",
+          "name": "Good Morning",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "notes": "Add a bar or dumbbell when bodyweight is easy."
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75,
+          "link": true
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Seated Calf Raise (Pyramid)",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 20,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "body-part-split-chest",
+      "revision": 1,
+      "name": "Body Part Split: Chest",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Body Part Split",
+      "description": "Chest, back, arms, legs, shoulders, then two rest days. Add weight across sets or weeks and run it for 8 to 12 weeks.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/5-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "pink",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Flat Bench Press",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 75,
+          "notes": "Pyramid up in weight."
+        },
+        {
+          "name": "Flat Dumbbell Fly",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 75
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 75
+        },
+        {
+          "exercise": "low-to-high-cable-crossover",
+          "name": "Low-to-High Cable Fly",
+          "sets": 3,
+          "reps": 10,
+          "rest": 75
+        },
+        {
+          "exercise": "dips",
+          "name": "Chest Dips",
+          "sets": 3,
+          "reps": 10,
+          "rest": 75
+        },
+        {
+          "exercise": "decline-push-ups",
+          "name": "Decline Push-Ups",
+          "sets": 3,
+          "rest": 75,
+          "notes": "As many good reps as you can."
+        }
+      ]
+    },
+    {
+      "id": "body-part-split-back",
+      "revision": 1,
+      "name": "Body Part Split: Back",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Body Part Split",
+      "description": "Chest, back, arms, legs, shoulders, then two rest days. Add weight across sets or weeks and run it for 8 to 12 weeks.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/5-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "pink",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 4,
+          "reps": 3,
+          "repsMax": 6,
+          "rest": 120
+        },
+        {
+          "exercise": "pullups",
+          "name": "Pull-Ups",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "notes": "Two sets underhand, two overhand."
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Close-Grip Lat Pulldown",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "notes": "Close grip."
+        },
+        {
+          "name": "Machine High Row",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "name": "Trap Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 20,
+          "rest": 75,
+          "notes": "Or rack pulls."
+        }
+      ]
+    },
+    {
+      "id": "body-part-split-arms",
+      "revision": 1,
+      "name": "Body Part Split: Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Body Part Split",
+      "description": "Chest, back, arms, legs, shoulders, then two rest days. Add weight across sets or weeks and run it for 8 to 12 weeks.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/5-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "pink",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-curls",
+          "name": "Barbell Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        },
+        {
+          "exercise": "alternating-db-hammer-curls",
+          "name": "Alternating Hammer Curl",
+          "sets": 3,
+          "reps": 10,
+          "rest": 60,
+          "notes": "Each arm."
+        },
+        {
+          "name": "Reverse Cable Curl",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Straight bar."
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Rope Triceps Pressdown",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Rope attachment."
+        },
+        {
+          "name": "Triceps Kickback",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Skull Crushers",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "body-part-split-legs",
+      "revision": 1,
+      "name": "Body Part Split: Legs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Body Part Split",
+      "description": "Chest, back, arms, legs, shoulders, then two rest days. Add weight across sets or weeks and run it for 8 to 12 weeks.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/5-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "pink",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Stiff-Leg or Romanian Deadlift",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "alternating-split-squats",
+          "name": "Split Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Hip Thrust",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing or Seated Calf Raise",
+          "sets": 3,
+          "rest": 90,
+          "notes": "Alternate standing and seated each week. As many good reps as you can."
+        }
+      ]
+    },
+    {
+      "id": "body-part-split-shoulders",
+      "revision": 1,
+      "name": "Body Part Split: Shoulders",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Body Part Split",
+      "description": "Chest, back, arms, legs, shoulders, then two rest days. Add weight across sets or weeks and run it for 8 to 12 weeks.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/5-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "pink",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Seated or Standing Overhead Press",
+          "sets": 4,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Arnold Press",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75
+        },
+        {
+          "name": "Cable Y-Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "name": "Rear Delt Fly",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pull",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75
+        }
+      ]
+    },
+    {
+      "id": "six-day-split-push-a",
+      "revision": 1,
+      "name": "6-Day Split: Push A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 6-Day Split",
+      "description": "Push, pull, legs twice a week (or with a rest day after each three). Where a range of sets is given, start low. Add one core move after each session.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/6-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Barbell Bench Press",
+          "sets": 4,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "4 to 5 sets."
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Overhead Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Seated. 3 to 4 sets."
+        },
+        {
+          "exercise": "dips",
+          "name": "Parallel Bar Dips",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75
+        },
+        {
+          "name": "Flat Dumbbell Fly",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Dumbbell Lateral Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "diamond-push-ups",
+          "name": "Diamond Push-Ups",
+          "sets": 2,
+          "rest": 60,
+          "notes": "2 to 3 sets. As many good reps as you can."
+        }
+      ]
+    },
+    {
+      "id": "six-day-split-pull-a",
+      "revision": 1,
+      "name": "6-Day Split: Pull A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 6-Day Split",
+      "description": "Push, pull, legs twice a week (or with a rest day after each three). Where a range of sets is given, start low. Add one core move after each session.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/6-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Ups",
+          "sets": 3,
+          "rest": 90,
+          "notes": "3 to 4 sets, full range. As many good reps as you can."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Underhand Barbell Row",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 105,
+          "notes": "Underhand grip. 4 to 5 sets."
+        },
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Rack Pull",
+          "sets": 3,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Pull from pins or blocks at about knee height."
+        },
+        {
+          "exercise": "db-single-arm-row",
+          "name": "Kroc Row (heavy one-arm dumbbell row)",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Heavy, high reps. Each side."
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Close-Grip Cable Row",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps Curl",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 20,
+          "rest": 60,
+          "notes": "Any curl. 2 to 3 sets."
+        }
+      ]
+    },
+    {
+      "id": "six-day-split-legs-a",
+      "revision": 1,
+      "name": "6-Day Split: Legs A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 6-Day Split",
+      "description": "Push, pull, legs twice a week (or with a rest day after each three). Where a range of sets is given, start low. Add one core move after each session.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/6-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Barbell Back Squat",
+          "sets": 4,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "4 to 5 sets."
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Barbell Hip Thrust",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 105,
+          "notes": "3 to 4 sets."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "alternating-split-squats",
+          "name": "Split Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 20,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "six-day-split-push-b",
+      "revision": 1,
+      "name": "6-Day Split: Push B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 6-Day Split",
+      "description": "Push, pull, legs twice a week (or with a rest day after each three). Where a range of sets is given, start low. Add one core move after each session.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/6-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Standing Military Press",
+          "sets": 4,
+          "reps": 5,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "4 to 5 sets."
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 105,
+          "notes": "3 to 4 sets."
+        },
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Incline Dumbbell Fly",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "name": "Upright Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Cable Lateral Raise",
+          "sets": 2,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 60,
+          "notes": "With a cable."
+        },
+        {
+          "exercise": "dips",
+          "name": "Triceps Dips",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 0,
+          "rounds": 2
+        },
+        {
+          "exercise": "overhead-tricep-extensions",
+          "name": "Overhead Rope Extension",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "six-day-split-pull-b",
+      "revision": 1,
+      "name": "6-Day Split: Pull B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 6-Day Split",
+      "description": "Push, pull, legs twice a week (or with a rest day after each three). Where a range of sets is given, start low. Add one core move after each session.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/6-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-rows",
+          "name": "Barbell Bent-Over Row",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 105,
+          "notes": "3 to 4 sets."
+        },
+        {
+          "exercise": "pullups",
+          "name": "Pull-Ups",
+          "sets": 4,
+          "rest": 90,
+          "notes": "4 to 5 sets, full range. As many good reps as you can."
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "notes": "T-bar or landmine."
+        },
+        {
+          "name": "Rear Delt Fly",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75,
+          "notes": "3 to 4 sets."
+        },
+        {
+          "exercise": "barbell-shrugs",
+          "name": "Shrugs with a 2-Second Hold",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Hold 2 seconds at the top."
+        },
+        {
+          "exercise": "db-hammer-curls",
+          "name": "Hammer Curl",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60,
+          "notes": "2 to 3 sets."
+        }
+      ]
+    },
+    {
+      "id": "six-day-split-legs-b",
+      "revision": 1,
+      "name": "6-Day Split: Legs B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set 6-Day Split",
+      "description": "Push, pull, legs twice a week (or with a rest day after each three). Where a range of sets is given, start low. Add one core move after each session.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/6-day-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Barbell Deadlift",
+          "sets": 4,
+          "reps": 4,
+          "repsMax": 8,
+          "rest": 150,
+          "notes": "4 to 5 sets."
+        },
+        {
+          "name": "Front Squat or Leg Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 105,
+          "notes": "3 to 4 sets."
+        },
+        {
+          "exercise": "good-mornings",
+          "name": "Good Morning",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Add a bar or dumbbell when bodyweight is easy."
+        },
+        {
+          "exercise": "db-bulgarian-split-squats",
+          "name": "Bulgarian Split Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 0,
+          "rounds": 2
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60,
+          "link": true
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Seated or Donkey Calf Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 20,
+          "rest": 60
         }
       ]
     },
