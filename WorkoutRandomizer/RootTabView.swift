@@ -60,10 +60,15 @@ struct RootTabView: View {
             }
 
             Tab("Saved", systemImage: "folder.fill", value: AppTab.saved) {
+                #if DEBUG
+                ScreenshotSavedStack { SavedRoutinesView() }
+                    .applyingQueueBarFallback(queue: queue, showingBuilder: $showingBuilder)
+                #else
                 NavigationStack {
                     SavedRoutinesView()
                 }
                 .applyingQueueBarFallback(queue: queue, showingBuilder: $showingBuilder)
+                #endif
             }
 
             Tab("Settings", systemImage: "gearshape", value: AppTab.settings) {
@@ -90,6 +95,23 @@ struct RootTabView: View {
         .sheet(isPresented: $showingBuilder) {
             BuildYourOwnRoutineView()
         }
+        #if DEBUG
+        .screenshotModeChrome()
+        .onAppear {
+            guard ScreenshotMode.isActive else { return }
+            // Always launch on the default tab and move afterwards: opening straight onto another
+            // tab (or onto a pushed screen) left the Mac without a window.
+            if let tab = ScreenshotMode.initialTab, tab != .generator {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { selection = tab }
+            }
+            // Scenes that are just a tab need nothing else; the rest mark themselves ready.
+            if ["timer", "exercises", "saved"].contains(ScreenshotMode.scene ?? "") {
+                ScreenshotMode.shared.markReady(after: 2.5)
+            } else if ScreenshotMode.scene == "history" || ScreenshotMode.scene == "browse" {
+                ScreenshotMode.shared.markReady(after: 3.5)
+            }
+        }
+        #endif
     }
 }
 
@@ -110,7 +132,11 @@ private struct GenerateHubView: View {
     /// Opens the Build Your Own sheet (the My List source's "Edit List").
     var onEditList: () -> Void = {}
 
+    #if DEBUG
+    @State private var segment: Segment = ScreenshotMode.scene == "stretch" ? .stretch : .workout
+    #else
     @State private var segment: Segment = .workout
+    #endif
 
     var body: some View {
         VStack(spacing: 0) {

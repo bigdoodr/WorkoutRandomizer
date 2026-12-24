@@ -83,17 +83,17 @@ final class GeneratorSettings {
 
     /// When on, rest is derived from exercise duration instead of set by hand.
     var restLinkedToWork: Bool {
-        didSet { UserDefaults.standard.set(restLinkedToWork, forKey: "restLinkedToWork") }
+        didSet { UserDefaults.appData.set(restLinkedToWork, forKey: "restLinkedToWork") }
     }
     var addWarmUp: Bool {
-        didSet { UserDefaults.standard.set(addWarmUp, forKey: "addWarmUp") }
+        didSet { UserDefaults.appData.set(addWarmUp, forKey: "addWarmUp") }
     }
     var addCoolDown: Bool {
-        didSet { UserDefaults.standard.set(addCoolDown, forKey: "addCoolDown") }
+        didSet { UserDefaults.appData.set(addCoolDown, forKey: "addCoolDown") }
     }
 
     private init() {
-        let defaults = UserDefaults.standard
+        let defaults = UserDefaults.appData
         restLinkedToWork = defaults.object(forKey: "restLinkedToWork") as? Bool ?? true
         addWarmUp = defaults.bool(forKey: "addWarmUp")
         addCoolDown = defaults.bool(forKey: "addCoolDown")

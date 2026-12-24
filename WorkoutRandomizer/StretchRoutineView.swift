@@ -90,6 +90,23 @@ struct StretchRoutineView: View {
     }
 
     var body: some View {
+        #if DEBUG
+        ScrollViewReader { proxy in
+            scrollBody
+                .onAppear {
+                    // Screenshot mode: the routine preview, a little below the top.
+                    guard ScreenshotMode.isActive, ScreenshotMode.scene == "stretch" else { return }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                        proxy.scrollTo("routinePreview", anchor: UnitPoint(x: 0.5, y: 0.12))
+                    }
+                }
+        }
+        #else
+        scrollBody
+        #endif
+    }
+
+    private var scrollBody: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
 
@@ -283,6 +300,7 @@ struct StretchRoutineView: View {
                         Text("Routine Preview")
                             .font(.title2)
                             .fontWeight(.semibold)
+                            .id("routinePreview")
 
                         VStack(alignment: .leading, spacing: 6) {
                             ForEach(Array(generatedStretches.enumerated()), id: \.offset) { index, stretch in
@@ -379,6 +397,15 @@ struct StretchRoutineView: View {
             if selectedCategories.isEmpty, let first = stretchCategories.first {
                 selectedCategories = [first]
             }
+            #if DEBUG
+            // Screenshot mode: a fixed stretch routine, not a shuffled one.
+            if ScreenshotMode.isActive && ScreenshotMode.scene == "stretch" {
+                holdDuration = 20
+                bothSidesMode = true
+                generatedStretches = ScreenshotMode.stretches()
+                ScreenshotMode.shared.markReady(after: 2.0)
+            }
+            #endif
         }
     }
 

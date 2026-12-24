@@ -60,7 +60,12 @@ struct ExercisesView: View {
     // We will receive the same nested dictionary used in WorkoutGeneratorView
     let exercisesByArea: [String: [String: [Exercise]]]
 
+    #if DEBUG
+    // Screenshot mode opens the library filtered to Cardio, where the newer moves show.
+    @State private var selectedArea: String = ScreenshotMode.scene == "exercises" ? "Cardio" : "All"
+    #else
     @State private var selectedArea: String = "All"
+    #endif
     @State private var selectedDifficulty: String = "All"
     @StateObject private var videoManager = VideoManager.shared
 
@@ -147,6 +152,34 @@ struct ExercisesView: View {
     }
     
     var body: some View {
+        #if DEBUG
+        ScrollViewReader { proxy in
+            listBody
+                .onAppear {
+                    guard ScreenshotMode.isActive else { return }
+                    if ScreenshotMode.scene == "exercises" {
+                        // Screenshot mode: the Punching Skaters moves, a quarter of the way down.
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                            proxy.scrollTo("Punching Skaters: 4 Corners", anchor: UnitPoint(x: 0.5, y: 0.22))
+                        }
+                    } else if ScreenshotMode.scene == "exerciseDetail" {
+                        // 3.1: a search, then one move's detail sheet with its video playing.
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                            searchText = ScreenshotMode.detailSearchText
+                        }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                            detailEntry = flattenedCatalog.first { $0.exercise.name == ScreenshotMode.detailExerciseName }
+                            ScreenshotMode.shared.markReady(after: 4.0)
+                        }
+                    }
+                }
+        }
+        #else
+        listBody
+        #endif
+    }
+
+    private var listBody: some View {
         List {
             // Banner: distinguish mode-disabled vs. no recordings for this selection
             if !videoModeIsEnabled {
