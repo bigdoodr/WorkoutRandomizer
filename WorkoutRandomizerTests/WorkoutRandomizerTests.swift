@@ -99,6 +99,49 @@ struct RoutineFolderTests {
         #expect(removed.map(\.name) == ["c"])
     }
 
+    // MARK: Series sections
+
+    private func feedEntry(_ id: String, series: String?, category: String?) -> FeedRoutine {
+        FeedRoutine(id: id, name: id, apps: [.workoutRandomizer], style: .timed, series: series, category: category,
+                    steps: [FeedStep(name: "Squats", seconds: 30)])
+    }
+
+    @Test func seriesRoutineGetsItsOwnSection() throws {
+        let made = try #require(SavedWorkoutRoutine(feed: feedEntry("a", series: "Set for Set HIIT", category: "HIIT")))
+        #expect(made.category == nil)
+        let back = try JSONDecoder().decode(SavedWorkoutRoutine.self, from: JSONEncoder().encode(made))
+        #expect(RoutineFolders.series(user: [back]).map(\.name) == ["Set for Set HIIT"])
+        #expect(RoutineFolders.folders(preloaded: [], user: [back]).user.isEmpty)
+
+        let loose = try #require(SavedWorkoutRoutine(feed: feedEntry("b", series: nil, category: "HIIT")))
+        #expect(loose.category == "HIIT")
+        #expect(RoutineFolders.series(user: [loose]).isEmpty)
+    }
+
+    @Test func folderActionsLeaveSeriesSectionsAlone() {
+        var inSeries = routine("a")
+        inSeries.series = "Plan"
+        #expect(RoutineFolders.removing([inSeries, routine("b")], category: "Uncategorized").map(\.name) == ["a"])
+        #expect(RoutineFolders.renaming([inSeries], from: "Uncategorized", to: "New").first?.category == nil)
+
+        inSeries.category = "Favorites"
+        #expect(RoutineFolders.seriesSection(inSeries) == nil)
+        #expect(RoutineFolders.folders(preloaded: [], user: [inSeries]).user.map(\.name) == ["Favorites"])
+    }
+
+    @Test func oldFeedFoldersBecomeSeriesSections() {
+        var added = routine("a", category: "HIIT")
+        added.feedID = "a"
+        var refiled = routine("b", category: "Mine")
+        refiled.feedID = "b"
+        let ownRoutine = routine("c", category: "HIIT")
+        let feed = ["a", "b"].map { feedEntry($0, series: "Set for Set HIIT", category: "HIIT") }
+
+        let moved = RoutineFolders.movingSeriesFolders(in: [added, refiled, ownRoutine], feed: feed)
+        #expect(moved.map(\.series) == ["Set for Set HIIT", nil, nil])
+        #expect(moved.map(\.category) == [nil, "Mine", "HIIT"])
+    }
+
     @Test func stretchKindIsRecordedAsFlexibilityRegardlessOfMoves() {
         let stretch = SavedWorkoutRoutine(
             name: "S", routineDescription: "", source: "You", sourceURL: "",
