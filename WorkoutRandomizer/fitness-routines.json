@@ -8293,7 +8293,6 @@
           "rest": 180
         },
         {
-          "exercise": "reverse-hyperextensions",
           "name": "Back Extension",
           "sets": 3,
           "reps": 10,
@@ -8367,18 +8366,22 @@
           "rest": 90
         },
         {
+          "exercise": "db-30-incline-bench-fly",
           "name": "Flat Dumbbell Fly",
           "sets": 3,
           "reps": 10,
           "repsMax": 12,
-          "rest": 90
+          "rest": 90,
+          "notes": "Flat bench."
         },
         {
+          "exercise": "horizontal-cable-crossover",
           "name": "Pec Deck",
           "sets": 3,
           "reps": 10,
           "repsMax": 12,
-          "rest": 90
+          "rest": 90,
+          "notes": "Pec deck machine, or cables."
         },
         {
           "exercise": "standing-side-bend",
@@ -9553,11 +9556,13 @@
           "notes": "Lower slowly."
         },
         {
+          "exercise": "db-30-incline-bench-fly",
           "name": "Dumbbell Fly",
           "sets": 4,
           "reps": 10,
           "repsMax": 12,
-          "rest": 90
+          "rest": 90,
+          "notes": "Flat bench."
         },
         {
           "exercise": "triceps-pushdowns",
@@ -10354,7 +10359,6 @@
           "notes": "Each side."
         },
         {
-          "exercise": "reverse-hyperextensions",
           "name": "Back Extension",
           "sets": 3,
           "reps": 12,
@@ -10371,12 +10375,14 @@
           "rounds": 3
         },
         {
+          "exercise": "db-raises",
           "name": "Reverse Fly",
           "sets": 1,
           "reps": 10,
           "repsMax": 12,
           "rest": 60,
-          "link": true
+          "link": true,
+          "notes": "Bent over, raising to the sides."
         }
       ]
     },
@@ -10421,7 +10427,7 @@
           "reps": 8,
           "repsMax": 10,
           "rest": 90,
-          "notes": "Add a bar or dumbbell when bodyweight is easy."
+          "notes": "Add a bar when bodyweight is easy."
         },
         {
           "exercise": "db-bulgarian-split-squats",
@@ -10806,11 +10812,13 @@
           "notes": "Wide grip."
         },
         {
+          "exercise": "db-raises",
           "name": "Reverse Fly",
           "sets": 3,
           "reps": 12,
           "repsMax": 15,
-          "rest": 60
+          "rest": 60,
+          "notes": "Bent over, raising to the sides."
         },
         {
           "exercise": "cable-face-pulls",
@@ -10969,10 +10977,9 @@
           "reps": 10,
           "repsMax": 12,
           "rest": 90,
-          "notes": "Add a bar or dumbbell when bodyweight is easy."
+          "notes": "Add a bar when bodyweight is easy."
         },
         {
-          "exercise": "reverse-hyperextensions",
           "name": "Back Extension",
           "sets": 3,
           "reps": 12,
@@ -11120,12 +11127,14 @@
           "rounds": 2
         },
         {
+          "exercise": "db-raises",
           "name": "Reverse Fly",
           "sets": 1,
           "reps": 12,
           "repsMax": 15,
           "rest": 90,
-          "link": true
+          "link": true,
+          "notes": "Bent over, raising to the sides."
         },
         {
           "exercise": "db-curls",
@@ -11137,7 +11146,6 @@
           "notes": "Any curl."
         },
         {
-          "exercise": "reverse-hyperextensions",
           "name": "Back Extension",
           "sets": 3,
           "reps": 8,
@@ -11362,12 +11370,14 @@
           "rounds": 2
         },
         {
+          "exercise": "db-raises",
           "name": "Reverse Fly",
           "sets": 1,
           "reps": 12,
           "repsMax": 15,
           "rest": 90,
-          "link": true
+          "link": true,
+          "notes": "Bent over, raising to the sides."
         },
         {
           "exercise": "db-curls",
@@ -11379,7 +11389,6 @@
           "notes": "Any curl."
         },
         {
-          "exercise": "reverse-hyperextensions",
           "name": "Back Extension",
           "sets": 3,
           "reps": 8,
@@ -11878,10 +11887,12 @@
           "rest": 90
         },
         {
+          "exercise": "db-raises",
           "name": "Reverse Fly",
           "sets": 3,
           "reps": 12,
-          "rest": 60
+          "rest": 60,
+          "notes": "Bent over, raising to the sides."
         },
         {
           "exercise": "db-side-laterals",
@@ -12339,7 +12350,7 @@
           "reps": 8,
           "repsMax": 12,
           "rest": 75,
-          "notes": "Add a bar or dumbbell when bodyweight is easy."
+          "notes": "Add a bar when bodyweight is easy."
         },
         {
           "name": "Leg Curl",
@@ -12396,11 +12407,13 @@
           "notes": "Pyramid up in weight."
         },
         {
+          "exercise": "db-30-incline-bench-fly",
           "name": "Flat Dumbbell Fly",
           "sets": 3,
           "reps": 8,
           "repsMax": 10,
-          "rest": 75
+          "rest": 75,
+          "notes": "Flat bench."
         },
         {
           "exercise": "db-30-incline-bench-press",
@@ -12698,11 +12711,13 @@
           "rest": 75
         },
         {
+          "exercise": "db-raises",
           "name": "Rear Delt Fly",
           "sets": 3,
           "reps": 10,
           "repsMax": 12,
-          "rest": 75
+          "rest": 75,
+          "notes": "Bent over, raising to the sides."
         },
         {
           "exercise": "cable-face-pulls",
@@ -12760,11 +12775,13 @@
           "rest": 75
         },
         {
+          "exercise": "db-30-incline-bench-fly",
           "name": "Flat Dumbbell Fly",
           "sets": 3,
           "reps": 8,
           "repsMax": 12,
-          "rest": 75
+          "rest": 75,
+          "notes": "Flat bench."
         },
         {
           "exercise": "db-side-laterals",
@@ -13046,12 +13063,13 @@
           "notes": "T-bar or landmine."
         },
         {
+          "exercise": "db-raises",
           "name": "Rear Delt Fly",
           "sets": 3,
           "reps": 10,
           "repsMax": 15,
           "rest": 75,
-          "notes": "3 to 4 sets."
+          "notes": "Bent over, raising to the sides. 3 to 4 sets."
         },
         {
           "exercise": "barbell-shrugs",
@@ -13116,7 +13134,7 @@
           "reps": 10,
           "repsMax": 12,
           "rest": 90,
-          "notes": "Add a bar or dumbbell when bodyweight is easy."
+          "notes": "Add a bar when bodyweight is easy."
         },
         {
           "exercise": "db-bulgarian-split-squats",
@@ -13150,6 +13168,5754 @@
           "reps": 10,
           "repsMax": 20,
           "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "dorian-yates-induction",
+      "revision": 1,
+      "name": "Dorian Yates Induction (6 Weeks)",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Dorian Yates Programs",
+      "description": "Three days a week, the same full-body session, for six weeks. Use a weight you can just manage for 10 and don't train to failure.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dorian-yates-workout-plan-4-programs",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Barbell Squats",
+          "sets": 3,
+          "reps": 10,
+          "rest": 75
+        },
+        {
+          "exercise": "physioball-hamstring-circle-curls",
+          "name": "Leg Curls",
+          "sets": 3,
+          "reps": 10,
+          "rest": 75
+        },
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Presses",
+          "sets": 3,
+          "reps": 10,
+          "rest": 75
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Barbell Rows",
+          "sets": 3,
+          "reps": 10,
+          "rest": 75
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Behind-the-Neck Presses",
+          "sets": 3,
+          "reps": 10,
+          "rest": 75,
+          "notes": "In front of the neck is easier on the shoulders."
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "Barbell Curls",
+          "sets": 3,
+          "reps": 10,
+          "rest": 75
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Lying Triceps Extensions",
+          "sets": 3,
+          "reps": 10,
+          "rest": 75
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raises",
+          "sets": 3,
+          "reps": 10,
+          "rest": 60
+        },
+        {
+          "exercise": "crunches",
+          "name": "Crunches",
+          "sets": 3,
+          "reps": 20,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "dorian-yates-beginner-1",
+      "revision": 1,
+      "name": "Dorian Yates Beginner: Workout One",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Dorian Yates Programs",
+      "description": "Alternate with Workout Two, three days a week. The first set of each muscle is a lighter warm-up; the rest go to failure. Add weight when the 8th rep stops being a failure rep.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dorian-yates-workout-plan-4-programs",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Presses",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Presses",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Incline Flyes",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chins or Pulldowns",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120,
+          "notes": "Pulldowns work too."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Barbell Rows",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlifts",
+          "sets": 3,
+          "reps": 8,
+          "rest": 180
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Behind-the-Neck Presses",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120,
+          "notes": "In front of the neck is easier on the shoulders."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Side Laterals",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Bent Laterals",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "notes": "Bent over, raising to the sides."
+        },
+        {
+          "exercise": "crunches",
+          "name": "Crunches",
+          "sets": 3,
+          "rest": 60,
+          "notes": "As many good reps as you can."
+        },
+        {
+          "exercise": "hanging-leg-raises",
+          "name": "Hanging Leg Raises",
+          "sets": 3,
+          "rest": 60,
+          "notes": "As many good reps as you can."
+        }
+      ]
+    },
+    {
+      "id": "dorian-yates-beginner-2",
+      "revision": 1,
+      "name": "Dorian Yates Beginner: Workout Two",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Dorian Yates Programs",
+      "description": "Alternate with Workout One, three days a week. The first set of each muscle is a lighter warm-up; the rest go to failure.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dorian-yates-workout-plan-4-programs",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Barbell Squats",
+          "sets": 4,
+          "reps": 8,
+          "rest": 180
+        },
+        {
+          "name": "Hack Squats",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "physioball-hamstring-circle-curls",
+          "name": "Leg Curls",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raises",
+          "sets": 3,
+          "reps": 8,
+          "rest": 60
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "Barbell Curls",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "name": "One-Arm Preacher Curls",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdowns",
+          "sets": 3,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Lying Triceps Extensions",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "dorian-yates-advanced-1",
+      "revision": 1,
+      "name": "Dorian Yates Advanced: Chest, Arms, Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Dorian Yates Programs",
+      "description": "Four days a week, rotating three workouts. Two all-out sets per move: the first to failure, the second about 10% lighter, also to failure. On moves with 3 sets, the first is a warm-up.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dorian-yates-workout-plan-4-programs",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Presses",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 180
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Barbell Presses",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "With a barbell."
+        },
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Dumbbell Flyes",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Flat bench."
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "Barbell Curls",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "name": "One-Arm Preacher Curls",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdowns",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Lying Extensions",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "hanging-leg-raises",
+          "name": "Hanging Leg Raises",
+          "sets": 2,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 60
+        },
+        {
+          "exercise": "crunches",
+          "name": "Weighted Crunches",
+          "sets": 2,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 60,
+          "notes": "Hold a weight."
+        }
+      ]
+    },
+    {
+      "id": "dorian-yates-advanced-2",
+      "revision": 1,
+      "name": "Dorian Yates Advanced: Legs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Dorian Yates Programs",
+      "description": "Four days a week, rotating three workouts. Two all-out sets per move, the second about 10% lighter. On moves with 3 sets, the first is a warm-up.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dorian-yates-workout-plan-4-programs",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Leg Extensions",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Barbell Squats",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 180
+        },
+        {
+          "name": "Leg Presses",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 120
+        },
+        {
+          "exercise": "physioball-hamstring-circle-curls",
+          "name": "Leg Curls",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raises",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "dorian-yates-advanced-3",
+      "revision": 1,
+      "name": "Dorian Yates Advanced: Back and Shoulders",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Dorian Yates Programs",
+      "description": "Four days a week, rotating three workouts. Two all-out sets per move, the second about 10% lighter. On moves with 3 sets, the first is a warm-up.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dorian-yates-workout-plan-4-programs",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "chin-ups",
+          "name": "Weighted Chins",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "Add weight. Warm up with lat pulldowns."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Barbell Rows",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Cable Pulley Rows",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Bent Laterals",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Bent over, raising to the sides."
+        },
+        {
+          "exercise": "barbell-shrugs",
+          "name": "Barbell Shrugs",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Behind-the-Neck Presses",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "In front of the neck is easier on the shoulders."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Side Laterals",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "dorian-yates-olympia-1",
+      "revision": 1,
+      "name": "Dorian Yates Mr. Olympia: Delts, Traps, Triceps, Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Dorian Yates Programs",
+      "description": "Day 1 of a 7-day cycle. Warm up, then one set per move taken to failure, plus 2 to 4 forced reps or rest-pause. Controlled reps.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dorian-yates-workout-plan-4-programs",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Smith Machine Presses",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "On a Smith machine. The first 2 sets are warm-ups (15, then 12), then one all-out set of 8 to 10."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Seated Dumbbell Laterals",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Seated. The first 1 set is a warm-up (12), then one all-out set of 8 to 10."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "One-Arm Cable Laterals",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "One arm, with a cable. The first 1 set is a warm-up (20), then one all-out set of 8 to 10."
+        },
+        {
+          "exercise": "db-shrugs",
+          "name": "Dumbbell Shrugs",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "The first 1 set is a warm-up (12), then one all-out set of 10 to 12."
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdowns",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "The first 2 sets are warm-ups (15, then 12), then one all-out set of 8 to 10."
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Lying EZ-Bar Extensions",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "EZ bar. The first 1 set is a warm-up (12), then one all-out set of 8 to 10."
+        },
+        {
+          "name": "One-Arm Pushdowns",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Or a triceps machine."
+        },
+        {
+          "exercise": "crunches",
+          "name": "Forward Crunches",
+          "sets": 3,
+          "reps": 20,
+          "repsMax": 25,
+          "rest": 60
+        },
+        {
+          "name": "Reverse Crunches",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "dorian-yates-olympia-2",
+      "revision": 1,
+      "name": "Dorian Yates Mr. Olympia: Back and Rear Delts",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Dorian Yates Programs",
+      "description": "Day 2 of a 7-day cycle. Warm up, then one set per move to failure, plus forced reps or rest-pause.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dorian-yates-workout-plan-4-programs",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Machine Pulldowns",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "Alternate grips. The first 2 sets are warm-ups (15, then 12), then one all-out set of 8 to 10."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Barbell Rows",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "The first 1 set is a warm-up (12), then one all-out set of 8 to 10."
+        },
+        {
+          "name": "One-Arm Machine Rows",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Cable Rows, Overhand Grip",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Overhand grip."
+        },
+        {
+          "name": "Rear Delt Machine",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Bent-Over Dumbbell Raises",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Bent over, raising to the sides."
+        },
+        {
+          "exercise": "reverse-hyperextensions",
+          "name": "Hyperextensions",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlifts",
+          "sets": 2,
+          "reps": 8,
+          "rest": 180
+        }
+      ]
+    },
+    {
+      "id": "dorian-yates-olympia-3",
+      "revision": 1,
+      "name": "Dorian Yates Mr. Olympia: Chest, Biceps, Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Dorian Yates Programs",
+      "description": "Day 4 of a 7-day cycle. Warm up, then one set per move to failure, plus forced reps or rest-pause.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dorian-yates-workout-plan-4-programs",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Barbell Presses",
+          "sets": 4,
+          "reps": 8,
+          "rest": 120,
+          "notes": "With a barbell. 12, 10, then two all-out sets of 8."
+        },
+        {
+          "name": "Machine Bench Press",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "The first 1 set is a warm-up (10), then one all-out set of 6 to 8."
+        },
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Incline Dumbbell Flyes",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "notes": "The first 1 set is a warm-up (10), then one all-out set of 8."
+        },
+        {
+          "exercise": "cable-crossover",
+          "name": "Cable Crossovers",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "db-60-incline-curls",
+          "name": "Incline Dumbbell Curls",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "The first 1 set is a warm-up (10), then one all-out set of 6 to 8."
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "EZ-Bar Curls",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "EZ bar. The first 1 set is a warm-up (10), then one all-out set of 6 to 8."
+        },
+        {
+          "name": "Machine Curls",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "crunches",
+          "name": "Forward Crunches",
+          "sets": 3,
+          "reps": 20,
+          "repsMax": 25,
+          "rest": 60
+        },
+        {
+          "name": "Reverse Crunches",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "dorian-yates-olympia-4",
+      "revision": 1,
+      "name": "Dorian Yates Mr. Olympia: Quads, Hamstrings, Calves",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Dorian Yates Programs",
+      "description": "Day 6 of a 7-day cycle. Warm up, then one set per move to failure, plus forced reps or rest-pause.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dorian-yates-workout-plan-4-programs",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Leg Extensions",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Pre-exhaust. The first 2 sets are warm-ups (15, then 12), then one all-out set of 10 to 12."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 120,
+          "notes": "The first 2 sets are warm-ups (12, then 12), then one all-out set of 10 to 12."
+        },
+        {
+          "name": "Hack Squats",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "The first 1 set is a warm-up (12), then one all-out set of 8 to 10."
+        },
+        {
+          "name": "Lying Leg Curls",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Pre-exhaust."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Stiff-Leg Deadlifts",
+          "sets": 1,
+          "reps": 10,
+          "rest": 120,
+          "notes": "Stiff legs, barbell or dumbbells."
+        },
+        {
+          "name": "Single-Leg Curls",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raises",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Seated Calf Raises",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "mentzer-2-day-a",
+      "revision": 1,
+      "name": "Heavy Duty 2-Day: Workout A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Mentzer's original Heavy Duty, twice a week. Every set goes to failure in 6 to 8 strict reps; paired moves are done back to back.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 0,
+          "rounds": 1
+        },
+        {
+          "name": "Leg Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "link": true
+        },
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Squat",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 180
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Dumbbell Fly",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Flat bench."
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Press",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "Barbell or dumbbells. Barbell or dumbbells."
+        },
+        {
+          "exercise": "dips",
+          "name": "Bodyweight Dip",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Pushdown",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 0,
+          "rounds": 1
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Lying Triceps Extension",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "mentzer-2-day-b",
+      "revision": 1,
+      "name": "Heavy Duty 2-Day: Workout B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Mentzer's original Heavy Duty, twice a week. Every set goes to failure in 6 to 8 strict reps; paired moves are done back to back.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "db-pullovers",
+          "name": "Machine Pullover",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 0,
+          "notes": "Machine or dumbbell.",
+          "rounds": 2
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Close-Grip Underhand Lat Pulldown",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "link": true,
+          "notes": "Close, underhand grip."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Barbell Row",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "name": "Machine Shrug",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 0,
+          "rounds": 2
+        },
+        {
+          "name": "Upright Row",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Side Lateral Raise",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 0,
+          "rounds": 2
+        },
+        {
+          "name": "Machine Shoulder Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Rear Dumbbell Lateral Raise",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Bent over, raising to the sides."
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "Standing Barbell Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "name": "Dumbbell Concentration Curl",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "mentzer-way-1",
+      "revision": 1,
+      "name": "The Mentzer Way: Chest and Back",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Run workouts 1, 2, 3, then 2 again, with 4 to 7 days' rest between. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Dumbbell Fly",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 0,
+          "notes": "Flat bench.",
+          "rounds": 1
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Barbell or Smith Machine Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120,
+          "link": true,
+          "notes": "Barbell or Smith machine."
+        },
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Straight-Arm Pulldown or Machine Pullover",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 0,
+          "notes": "A machine pullover works too.",
+          "rounds": 1
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Close-Grip Palms-Up Pulldown",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120,
+          "link": true,
+          "notes": "Close, underhand grip."
+        },
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 180
+        }
+      ]
+    },
+    {
+      "id": "mentzer-way-2",
+      "revision": 1,
+      "name": "The Mentzer Way: Legs and Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Run workouts 1, 2, 3, then 2 again, with 4 to 7 days' rest between. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 15,
+          "rest": 0,
+          "rounds": 1
+        },
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat or Leg Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 180,
+          "link": true,
+          "notes": "A leg press works too."
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 20,
+          "rest": 90
+        },
+        {
+          "name": "Weighted Decline Sit-Up",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 20,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "mentzer-way-3",
+      "revision": 1,
+      "name": "The Mentzer Way: Shoulders and Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Run workouts 1, 2, 3, then 2 again, with 4 to 7 days' rest between. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "db-side-laterals",
+          "name": "Dumbbell Lateral Raise",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Bent-Over Lateral Raise",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Bent over, raising to the sides. Or a reverse pec deck."
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "Barbell Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pressdown",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "dips",
+          "name": "Weighted Dip",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Add weight."
+        }
+      ]
+    },
+    {
+      "id": "mentzer-ideal-a",
+      "revision": 1,
+      "name": "Mentzer Ideal Program: Push",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Three sessions with 4 to 7 days' rest between. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Dumbbell Fly",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Flat bench. Or cable cross or pec deck."
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Barbell or Machine Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "Barbell or machine."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Bent-Over Lateral Raise",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Bent over, raising to the sides. Or a reverse pec deck."
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Lying Triceps Extension",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Or a pressdown or triceps machine."
+        },
+        {
+          "exercise": "dips",
+          "name": "Dip",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "mentzer-ideal-b",
+      "revision": 1,
+      "name": "Mentzer Ideal Program: Pull",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Three sessions with 4 to 7 days' rest between. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "db-pullovers",
+          "name": "Machine Pullover",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Machine or dumbbell."
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Close-Grip Supinated Pulldown",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "Close, underhand grip."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120
+        },
+        {
+          "exercise": "barbell-shrugs",
+          "name": "Shrug",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 180,
+          "notes": "Or hyperextensions."
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Any curl."
+        }
+      ]
+    },
+    {
+      "id": "mentzer-ideal-c",
+      "revision": 1,
+      "name": "Mentzer Ideal Program: Legs and Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Three sessions with 4 to 7 days' rest between. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Pre-exhaust: go straight into the squat."
+        },
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat or Leg Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 180,
+          "notes": "A leg press works too."
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "crunches",
+          "name": "Crunch",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "mentzer-consolidated-1",
+      "revision": 1,
+      "name": "Mentzer Consolidated: Workout 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Alternate with Workout 2 every 5 to 7 days, sometimes longer. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Squat",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 15,
+          "rest": 180
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Close-Grip Palms-Up Pulldown",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "Close, underhand grip."
+        },
+        {
+          "exercise": "dips",
+          "name": "Dip",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "Optional."
+        }
+      ]
+    },
+    {
+      "id": "mentzer-consolidated-2",
+      "revision": 1,
+      "name": "Mentzer Consolidated: Workout 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Alternate with Workout 1 every 5 to 7 days, sometimes longer. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 180
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Overhead Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "Barbell or dumbbells. In front of the neck."
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "mentzer-5-day-chest",
+      "revision": 1,
+      "name": "Mentzer 5-Day: Chest",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "A high-volume split Mentzer used before Heavy Duty, one muscle group a day. Most lifters will want to cut some of the sets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Incline Dumbbell Fly",
+          "sets": 5,
+          "reps": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "dips",
+          "name": "Bodyweight Dip",
+          "sets": 5,
+          "reps": 6,
+          "rest": 60
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Bench Press",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Flat Barbell Bench Press",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Flat Dumbbell Fly",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Flat bench."
+        }
+      ]
+    },
+    {
+      "id": "mentzer-5-day-back",
+      "revision": 1,
+      "name": "Mentzer 5-Day: Back",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "A high-volume split Mentzer used before Heavy Duty, one muscle group a day. Most lifters will want to cut some of the sets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Straight-Arm Lat Pulldown",
+          "sets": 5,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Reverse Close-Grip Cable Pulldown",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Close, underhand grip."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Barbell Bent-Over Row",
+          "sets": 5,
+          "reps": 5,
+          "rest": 120
+        },
+        {
+          "exercise": "barbell-shrugs",
+          "name": "Standing Barbell or Dumbbell Shrug",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "name": "Barbell Upright Row",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "mentzer-5-day-shoulders",
+      "revision": 1,
+      "name": "Mentzer 5-Day: Shoulders",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "A high-volume split Mentzer used before Heavy Duty, one muscle group a day. Most lifters will want to cut some of the sets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "db-raises",
+          "name": "Bent-Over Dumbbell Raise",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Bent over, raising to the sides."
+        },
+        {
+          "name": "Seated Machine Press",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Dumbbell Side Lateral Raise",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Overhead Press",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "Barbell or dumbbells. In front of the neck."
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Front Barbell Raise",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "With a barbell, to the front."
+        }
+      ]
+    },
+    {
+      "id": "mentzer-5-day-legs",
+      "revision": 1,
+      "name": "Mentzer 5-Day: Legs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "A high-volume split Mentzer used before Heavy Duty, one muscle group a day. Most lifters will want to cut some of the sets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Single-Leg Extension",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Single-Leg Hamstring Curl",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Barbell Squat",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 180
+        },
+        {
+          "name": "Leg Press",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 5,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "alt-rev-db-lunges",
+          "name": "Walking Dumbbell Lunge",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Walking, not reverse."
+        }
+      ]
+    },
+    {
+      "id": "mentzer-5-day-arms",
+      "revision": 1,
+      "name": "Mentzer 5-Day: Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "A high-volume split Mentzer used before Heavy Duty, one muscle group a day. Most lifters will want to cut some of the sets.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "chin-ups",
+          "name": "Reverse-Grip Chin-Up",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "dips",
+          "name": "Bodyweight Dip",
+          "sets": 5,
+          "reps": 10,
+          "rest": 90
+        },
+        {
+          "name": "Barbell Preacher Curl",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Cable Pushdown",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Standing Dumbbell Curl",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "overhead-tricep-extensions",
+          "name": "Overhead Triceps Cable Extension",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Barbell Reverse-Grip Forearm Curl",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "mentzer-upper-lower-upper-1",
+      "revision": 1,
+      "name": "Heavy Duty Upper/Lower: Upper 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Set for Set's own Heavy Duty-style template, four days spread over the week with extra rest. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "horizontal-cable-crossover",
+          "name": "Pec Deck",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Pec deck machine, or cables."
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Bench Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Dumbbell Overhead Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Close-Grip Underhand Pulldown",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "Close, underhand grip."
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Row",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "name": "Arm Isolation of Your Choice",
+          "sets": 1,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "mentzer-upper-lower-lower-1",
+      "revision": 1,
+      "name": "Heavy Duty Upper/Lower: Lower 1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Set for Set's own Heavy Duty-style template, four days spread over the week with extra rest. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Squat",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 180
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "name": "Glute-Ham Raise",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "cable-crunch",
+          "name": "Rope Crunch",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "mentzer-upper-lower-upper-2",
+      "revision": 1,
+      "name": "Heavy Duty Upper/Lower: Upper 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Set for Set's own Heavy Duty-style template, four days spread over the week with extra rest. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "db-raises",
+          "name": "Reverse Fly",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Bent over, raising to the sides. Or a pec deck."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Wide-Grip Lat Pulldown",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "Wide grip."
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdown",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "dips",
+          "name": "Dip",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Close-Grip Bench Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        }
+      ]
+    },
+    {
+      "id": "mentzer-upper-lower-lower-2",
+      "revision": 1,
+      "name": "Heavy Duty Upper/Lower: Lower 2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Mike Mentzer Programs",
+      "description": "Set for Set's own Heavy Duty-style template, four days spread over the week with extra rest. One set to failure, strict and controlled.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/mike-mentzer-workout-split",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 180,
+          "notes": "No reps past failure."
+        },
+        {
+          "name": "Lying Leg Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "good-mornings",
+          "name": "Good Morning",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Add a bar when bodyweight is easy."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "name": "Reverse Incline Crunch",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "doggcrapp-a1",
+      "revision": 1,
+      "name": "DoggCrapp A1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set DoggCrapp",
+      "description": "Three days a week: A1, B1, A2, then B2, A3, B3. This one is chest, shoulders, triceps and back, one all-out set each. Swap a move when it stalls. For experienced lifters.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dante-trudels-doggcrapp-training",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Bench Press",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Barbell or dumbbells. Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Military Press",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "dips",
+          "name": "Triceps Dips",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "pullups",
+          "name": "Pull-Up",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "name": "Snatch-Grip Rack Pull",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 180,
+          "notes": "One straight set to failure, no rest-pause. Then hold a loaded stretch for 60 to 90 seconds."
+        }
+      ]
+    },
+    {
+      "id": "doggcrapp-b1",
+      "revision": 1,
+      "name": "DoggCrapp B1",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set DoggCrapp",
+      "description": "Three days a week: A1, B1, A2, then B2, A3, B3. This one is biceps, forearms, calves, hamstrings and quads, one all-out set each. Swap a move when it stalls. For experienced lifters.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dante-trudels-doggcrapp-training",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-curls",
+          "name": "Barbell Curl",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "db-suitcase-carry",
+          "name": "Farmer Carry",
+          "sets": 1,
+          "seconds": 45,
+          "rest": 90,
+          "notes": "A dumbbell in each hand. Heavy."
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Seated Calf Raise",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 90,
+          "notes": "One set. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 90,
+          "notes": "One set. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 180,
+          "notes": "One straight set to failure, no rest-pause. Then hold a loaded stretch for 60 to 90 seconds."
+        }
+      ]
+    },
+    {
+      "id": "doggcrapp-a2",
+      "revision": 1,
+      "name": "DoggCrapp A2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set DoggCrapp",
+      "description": "Three days a week: A1, B1, A2, then B2, A3, B3. This one is chest, shoulders, triceps and back, one all-out set each. Swap a move when it stalls. For experienced lifters.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dante-trudels-doggcrapp-training",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Decline Dumbbell Press",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "name": "Seated Smith Machine Press",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Close-Grip Bench Press",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Up",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 1,
+          "reps": 5,
+          "repsMax": 8,
+          "rest": 120,
+          "notes": "T-bar or landmine. Heavy, one set. Then hold a loaded stretch for 60 to 90 seconds."
+        }
+      ]
+    },
+    {
+      "id": "doggcrapp-b2",
+      "revision": 1,
+      "name": "DoggCrapp B2",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set DoggCrapp",
+      "description": "Three days a week: A1, B1, A2, then B2, A3, B3. This one is biceps, forearms, calves, hamstrings and quads, one all-out set each. Swap a move when it stalls. For experienced lifters.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dante-trudels-doggcrapp-training",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-curls",
+          "name": "Alternating Dumbbell Curl",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Alternate arms. Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "db-hammer-curls",
+          "name": "Hammer Curl",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "name": "Donkey Calf Raise",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 90,
+          "notes": "One set. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 180,
+          "notes": "Barbell or dumbbells. One straight set to failure, no rest-pause. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "name": "Belt Squat",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 180,
+          "notes": "One straight set to failure, no rest-pause. Then hold a loaded stretch for 60 to 90 seconds."
+        }
+      ]
+    },
+    {
+      "id": "doggcrapp-a3",
+      "revision": 1,
+      "name": "DoggCrapp A3",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set DoggCrapp",
+      "description": "Three days a week: A1, B1, A2, then B2, A3, B3. This one is chest, shoulders, triceps and back, one all-out set each. Swap a move when it stalls. For experienced lifters.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dante-trudels-doggcrapp-training",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Wide-Grip Smith Machine Press",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "db-flat-bench-press",
+          "name": "Dumbbell Press",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "name": "Reverse-Grip Smith Machine Press",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Lat Pulldown",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "name": "2-Inch Deadlift",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 180,
+          "notes": "One straight set to failure, no rest-pause. Then hold a loaded stretch for 60 to 90 seconds."
+        }
+      ]
+    },
+    {
+      "id": "doggcrapp-b3",
+      "revision": 1,
+      "name": "DoggCrapp B3",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set DoggCrapp",
+      "description": "Three days a week: A1, B1, A2, then B2, A3, B3. This one is biceps, forearms, calves, hamstrings and quads, one all-out set each. Swap a move when it stalls. For experienced lifters.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/dante-trudels-doggcrapp-training",
+        "label": "Read the article"
+      },
+      "accent": "purple",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Cable Curl",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "name": "Reverse EZ-Bar Cable Curl",
+          "sets": 1,
+          "reps": 11,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Rest-pause: 10 to 12 reps to failure, 15 deep breaths, 2 to 4 more, 15 breaths, then 1 to 3 more with a slow lowering. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 90,
+          "notes": "One set. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "name": "Glute-Ham Raise",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 90,
+          "notes": "One set. Then hold a loaded stretch for 60 to 90 seconds."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 180,
+          "notes": "One straight set to failure, no rest-pause. Then hold a loaded stretch for 60 to 90 seconds."
+        }
+      ]
+    },
+    {
+      "id": "sam-sulek-chest",
+      "revision": 1,
+      "name": "Sam Sulek Style: Chest and Side Delts",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Sam Sulek Style",
+      "description": "Four sessions in rotation (chest, back, legs, arms), about 45 minutes each. Take the last set of each move to failure. Beginners: 3 days a week and stop 1 to 2 reps short.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/sam-sulek-training-program",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 120
+        },
+        {
+          "name": "Machine Neutral-Grip Chest Press",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "horizontal-cable-crossover",
+          "name": "Pec Deck Fly",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Pec deck machine, or cables."
+        },
+        {
+          "exercise": "cable-crossover",
+          "name": "High Cable Chest Fly",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raises",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "sam-sulek-back",
+      "revision": 1,
+      "name": "Sam Sulek Style: Back and Rear Delts",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Sam Sulek Style",
+      "description": "Four sessions in rotation (chest, back, legs, arms), about 45 minutes each. Take the last set of each move to failure. Beginners: 3 days a week and stop 1 to 2 reps short.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/sam-sulek-training-program",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "chin-ups",
+          "name": "Weighted Chin-Up",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 120,
+          "notes": "Add weight if you can."
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Wide-Grip Lat Pulldown",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Wide grip."
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated V-Bar Cable Row",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "V-bar."
+        },
+        {
+          "name": "Single-Arm Bent-Over Cable Row",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Rear Delt Fly",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Bent over, raising to the sides.",
+          "rounds": 1
+        },
+        {
+          "name": "Cable Pullover",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "sam-sulek-legs",
+      "revision": 1,
+      "name": "Sam Sulek Style: Legs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Sam Sulek Style",
+      "description": "Four sessions in rotation (chest, back, legs, arms), about 45 minutes each. Take the last set of each move to failure. Beginners: 3 days a week and stop 1 to 2 reps short.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/sam-sulek-training-program",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Lying Hamstring Curl",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Cable Romanian Deadlift",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Smith Machine Front Squat",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 120,
+          "notes": "Or a hack squat."
+        },
+        {
+          "name": "Leg Press",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 120
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Calf Raise",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "sam-sulek-arms",
+      "revision": 1,
+      "name": "Sam Sulek Style: Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Sam Sulek Style",
+      "description": "Four sessions in rotation (chest, back, legs, arms), about 45 minutes each. Take the last set of each move to failure. Beginners: 3 days a week and stop 1 to 2 reps short.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/sam-sulek-training-program",
+        "label": "Read the article"
+      },
+      "accent": "blue",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdown",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "name": "Cable Preacher Curl",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "Overhead Triceps Extension",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "name": "Cable Hammer Curl",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "name": "Cross-Cable Triceps Extension",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "name": "Single-Arm Preacher Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Each side."
+        }
+      ]
+    },
+    {
+      "id": "steve-kuclo-hiit",
+      "revision": 1,
+      "name": "Steve Kuclo HIIT (Timed)",
+      "apps": [
+        "eet"
+      ],
+      "style": "timed",
+      "kind": "cardio",
+      "description": "A strongman-style circuit, timed version: 30 seconds on, 30 off at each of four stations, three rounds. No sled: reverse lunges for the drag, an incline walk for the push, heavy dumbbells for the carry.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/steve-kuclo-hiit-build-muscle-burn-fat-and-improve-conditioning-nbsp",
+        "label": "Read the article"
+      },
+      "accent": "orange",
+      "icon": "figure.highintensity.intervaltraining",
+      "steps": [
+        {
+          "name": "Reverse Sled Drag",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Frame Carry",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Air Bike",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Sled Push",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Reverse Sled Drag",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Frame Carry",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Air Bike",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Sled Push",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Reverse Sled Drag",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Frame Carry",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Air Bike",
+          "seconds": 30,
+          "rest": 30,
+          "sides": 1,
+          "move": "move"
+        },
+        {
+          "name": "Sled Push",
+          "seconds": 30,
+          "rest": 0,
+          "sides": 1,
+          "move": "move"
+        }
+      ]
+    },
+    {
+      "id": "beginner-dumbbell-plan",
+      "revision": 1,
+      "name": "Beginner Dumbbell Plan (8 Weeks)",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "description": "Twice a week for eight weeks, the same full-body session. Leave about 4 reps in reserve in weeks 1 and 2, working down to 1 or 2 by weeks 7 and 8.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/beginner-dumbbell-workout-plan",
+        "label": "Read the article"
+      },
+      "accent": "green",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "chest-supported-rows",
+          "name": "Chest-Supported Row",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75,
+          "notes": "3 sets: 15, 12, then 10 reps, a little heavier each set."
+        },
+        {
+          "exercise": "db-squats",
+          "name": "Dumbbell Squat",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75,
+          "notes": "3 sets: 15, 12, then 10 reps, a little heavier each set."
+        },
+        {
+          "name": "Wall Sit",
+          "sets": 3,
+          "seconds": 30,
+          "rest": 60,
+          "notes": "Hold dumbbells once it's easy."
+        },
+        {
+          "exercise": "db-flat-bench-press",
+          "name": "Dumbbell Bench Press",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75,
+          "notes": "3 sets: 15, 12, then 10 reps, a little heavier each set."
+        },
+        {
+          "exercise": "push-ups",
+          "name": "Push-Up",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75,
+          "notes": "3 sets: 15, 12, then 10 reps, a little heavier each set. Hands on a bench if 15 is too many."
+        },
+        {
+          "name": "Arnold Press",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75,
+          "notes": "3 sets: 15, 12, then 10 reps, a little heavier each set."
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Alternating Dumbbell Curl",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75,
+          "notes": "Alternate arms. 3 sets: 15, 12, then 10 reps, a little heavier each set. Each arm."
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Lying Triceps Extension",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 75,
+          "notes": "3 sets: 15, 12, then 10 reps, a little heavier each set."
+        }
+      ]
+    },
+    {
+      "id": "over-40-monday",
+      "revision": 1,
+      "name": "Over-40 Muscle Plan: Monday: Chest, Back, Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Over-40 Muscle Plan",
+      "description": "Three lifting days a week with HIIT cardio on Saturday and easy cardio on rest days. Add weight gradually.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/muscle-building-workout-plan-for-men-in-their-40s",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "cable-crossover",
+          "name": "Cable Crossover",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Cable Lat Extension",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Bench Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 120
+        },
+        {
+          "exercise": "db-single-arm-row",
+          "name": "Dumbbell Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "push-ups",
+          "name": "Bodyweight Push-Up",
+          "sets": 3,
+          "rest": 90,
+          "notes": "As many good reps as you can."
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Neutral-Grip Lat Pulldown",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Neutral grip. Core: 1 or 2 moves of your choice, 3 to 4 sets."
+        }
+      ]
+    },
+    {
+      "id": "over-40-wednesday",
+      "revision": 1,
+      "name": "Over-40 Muscle Plan: Wednesday: Legs, Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Over-40 Muscle Plan",
+      "description": "Three lifting days a week with HIIT cardio on Saturday and easy cardio on rest days. Add weight gradually.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/muscle-building-workout-plan-for-men-in-their-40s",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Leg Extension",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat or Leg Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 180,
+          "notes": "A leg press works too."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 120,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "alt-rev-db-lunges",
+          "name": "Dumbbell Reverse Lunge",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Each leg."
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Seated or Standing Calf Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Seated or standing. Core: 1 or 2 moves of your choice, 3 to 4 sets."
+        }
+      ]
+    },
+    {
+      "id": "over-40-friday",
+      "revision": 1,
+      "name": "Over-40 Muscle Plan: Friday: Shoulders, Arms, Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Over-40 Muscle Plan",
+      "description": "Three lifting days a week with HIIT cardio on Saturday and easy cardio on rest days. Add weight gradually.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/muscle-building-workout-plan-for-men-in-their-40s",
+        "label": "Read the article"
+      },
+      "accent": "teal",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-side-laterals",
+          "name": "Dumbbell Lateral Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "db-single-arm-ohp",
+          "name": "Standing One-Arm Dumbbell Shoulder Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Each side."
+        },
+        {
+          "exercise": "db-60-incline-curls",
+          "name": "Incline Dumbbell Curl",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "exercise": "overhead-tricep-extensions",
+          "name": "Cable Overhead Triceps Extension",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "name": "Preacher Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "EZ-Bar Lying Triceps Extension",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60,
+          "notes": "EZ bar. Core: 1 or 2 moves of your choice, 3 to 4 sets."
+        }
+      ]
+    },
+    {
+      "id": "greek-god-upper-a",
+      "revision": 1,
+      "name": "Greek God Physique: Upper A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Greek God Physique",
+      "description": "Five days in blocks of two and three, upper and lower alternating. Weeks 1 to 4 learn the lifts, 5 to 8 add reps then weight, 9 to 11 push accessories harder, week 12 deloads.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/greek-god-body-workout-diet-plan",
+        "label": "Read the article"
+      },
+      "accent": "yellow",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-push-press",
+          "name": "Push Press",
+          "sets": 3,
+          "reps": 3,
+          "rest": 180,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Weighted Chin-Up",
+          "sets": 4,
+          "reps": 4,
+          "rest": 180,
+          "notes": "Add weight if you can."
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 3,
+          "rest": 90,
+          "notes": "Stop at RPE 7 to 8. As many good reps as you can."
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pull",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 45
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Cable Reverse Fly",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 45,
+          "notes": "With cables, bent over."
+        }
+      ]
+    },
+    {
+      "id": "greek-god-lower-a",
+      "revision": 1,
+      "name": "Greek God Physique: Lower A",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Greek God Physique",
+      "description": "Five days in blocks of two and three, upper and lower alternating. Weeks 1 to 4 learn the lifts, 5 to 8 add reps then weight, 9 to 11 push accessories harder, week 12 deloads.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/greek-god-body-workout-diet-plan",
+        "label": "Read the article"
+      },
+      "accent": "yellow",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Back Squat",
+          "sets": 4,
+          "reps": 4,
+          "rest": 180
+        },
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deficit Deadlift",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180,
+          "notes": "Stand on a low plate or step."
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Hip Thrust",
+          "sets": 4,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "alternating-split-squats",
+          "name": "Split Squat",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Each leg."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Dumbbell Stiff-Leg Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Stiff legs."
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 45
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 45
+        }
+      ]
+    },
+    {
+      "id": "greek-god-upper-b",
+      "revision": 1,
+      "name": "Greek God Physique: Upper B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Greek God Physique",
+      "description": "Five days in blocks of two and three, upper and lower alternating. Weeks 1 to 4 learn the lifts, 5 to 8 add reps then weight, 9 to 11 push accessories harder, week 12 deloads.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/greek-god-body-workout-diet-plan",
+        "label": "Read the article"
+      },
+      "accent": "yellow",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Single Dumbbell Snatch",
+          "sets": 3,
+          "reps": 5,
+          "rest": 120,
+          "notes": "Each arm."
+        },
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Press",
+          "sets": 4,
+          "reps": 4,
+          "rest": 180
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Seated Military Press",
+          "sets": 4,
+          "reps": 6,
+          "rest": 120,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "push-ups",
+          "name": "Weighted Push-Up",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Add weight."
+        },
+        {
+          "name": "Upright Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "horizontal-cable-crossover",
+          "name": "Cable Chest Fly",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 45
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 45
+        }
+      ]
+    },
+    {
+      "id": "greek-god-lower-b",
+      "revision": 1,
+      "name": "Greek God Physique: Lower B",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Greek God Physique",
+      "description": "Five days in blocks of two and three, upper and lower alternating. Weeks 1 to 4 learn the lifts, 5 to 8 add reps then weight, 9 to 11 push accessories harder, week 12 deloads.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/greek-god-body-workout-diet-plan",
+        "label": "Read the article"
+      },
+      "accent": "yellow",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Conventional Deadlift",
+          "sets": 5,
+          "reps": 5,
+          "rest": 180
+        },
+        {
+          "exercise": "pullups",
+          "name": "Pull-Up",
+          "sets": 3,
+          "rest": 120,
+          "notes": "Stop at RPE 7 to 8. As many good reps as you can."
+        },
+        {
+          "name": "Front Squat",
+          "sets": 4,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 120
+        },
+        {
+          "exercise": "db-single-arm-row",
+          "name": "Kroc Row",
+          "sets": 3,
+          "reps": 12,
+          "rest": 90,
+          "notes": "Heavy, high reps. 12 or more each side."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Dumbbell Romanian Deadlift",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 45
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Row",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 45
+        },
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Straight-Arm Pushdown (Swimmer)",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 45
+        }
+      ]
+    },
+    {
+      "id": "greek-god-arms",
+      "revision": 1,
+      "name": "Greek God Physique: Core, Arms, Accessory",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Greek God Physique",
+      "description": "Five days in blocks of two and three, upper and lower alternating. Weeks 1 to 4 learn the lifts, 5 to 8 add reps then weight, 9 to 11 push accessories harder, week 12 deloads.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/greek-god-body-workout-diet-plan",
+        "label": "Read the article"
+      },
+      "accent": "yellow",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-suitcase-carry",
+          "name": "Farmer Carry",
+          "sets": 5,
+          "seconds": 30,
+          "rest": 60,
+          "notes": "A dumbbell in each hand."
+        },
+        {
+          "name": "Sled Push",
+          "sets": 5,
+          "seconds": 20,
+          "rest": 60,
+          "notes": "10 to 15 meters."
+        },
+        {
+          "name": "Front-Loaded Carry",
+          "sets": 3,
+          "seconds": 30,
+          "rest": 60,
+          "notes": "Sandbag, medicine ball or heavy dumbbell."
+        },
+        {
+          "name": "EZ-Bar Preacher Curl",
+          "sets": 4,
+          "reps": 8,
+          "rest": 90,
+          "notes": "8 or more."
+        },
+        {
+          "exercise": "overhead-tricep-extensions",
+          "name": "Overhead Rope Triceps Extension",
+          "sets": 4,
+          "reps": 8,
+          "rest": 90,
+          "notes": "8 or more."
+        },
+        {
+          "name": "Reverse Barbell Curl",
+          "sets": 4,
+          "reps": 8,
+          "rest": 90,
+          "notes": "8 or more."
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pressdown",
+          "sets": 4,
+          "reps": 8,
+          "rest": 90,
+          "notes": "8 or more."
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps 21s",
+          "sets": 4,
+          "reps": 21,
+          "rest": 90,
+          "notes": "7 bottom-half reps, 7 top-half, 7 full."
+        }
+      ]
+    },
+    {
+      "id": "the-rock-back",
+      "revision": 1,
+      "name": "The Rock Style: Monday: Back",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set The Rock Style",
+      "description": "Six days a week of straight sets that get heavier each week, then giant sets with 30 to 45 seconds between moves and 1 to 1.5 minutes between rounds.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/the-rock-workout",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 4,
+          "reps": 12,
+          "rest": 120,
+          "notes": "Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 4,
+          "reps": 12,
+          "rest": 120,
+          "notes": "T-bar or landmine. Medium grip. Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "exercise": "barbell-shrugs",
+          "name": "Barbell Front Shrug",
+          "sets": 4,
+          "reps": 12,
+          "rest": 90,
+          "notes": "Bar in front. Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Lat Pulldown",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "rounds": 3
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Single-Arm Lat Pulldown",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "link": true,
+          "notes": "One arm at a time."
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Cable Row (Wide Grip)",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "link": true,
+          "notes": "Wide grip."
+        },
+        {
+          "exercise": "seated-cable-rows",
+          "name": "Seated Cable Row (Neutral Grip)",
+          "sets": 1,
+          "reps": 15,
+          "rest": 75,
+          "link": true,
+          "notes": "Neutral grip."
+        }
+      ]
+    },
+    {
+      "id": "the-rock-legs-1",
+      "revision": 1,
+      "name": "The Rock Style: Tuesday: Legs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set The Rock Style",
+      "description": "Six days a week of straight sets that get heavier each week, then giant sets with 30 to 45 seconds between moves and 1 to 1.5 minutes between rounds.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/the-rock-workout",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Safety Squat Bar Squat",
+          "sets": 4,
+          "reps": 12,
+          "rest": 180,
+          "notes": "Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "sets": 4,
+          "reps": 12,
+          "rest": 120,
+          "notes": "Barbell or dumbbells. Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "name": "Hack Squat",
+          "sets": 4,
+          "reps": 12,
+          "rest": 120,
+          "notes": "Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "name": "Belt Squat",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "rounds": 3
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "exercise": "alt-rev-db-lunges",
+          "name": "Barbell Walking Lunge",
+          "sets": 1,
+          "reps": 15,
+          "rest": 75,
+          "link": true,
+          "notes": "Walking, with a barbell."
+        }
+      ]
+    },
+    {
+      "id": "the-rock-chest",
+      "revision": 1,
+      "name": "The Rock Style: Wednesday: Chest",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set The Rock Style",
+      "description": "Six days a week of straight sets that get heavier each week, then giant sets with 30 to 45 seconds between moves and 1 to 1.5 minutes between rounds.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/the-rock-workout",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Bench Press",
+          "sets": 4,
+          "reps": 12,
+          "rest": 120,
+          "notes": "Barbell or dumbbells. Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "name": "Swiss Bar Bench Press",
+          "sets": 4,
+          "reps": 12,
+          "rest": 120,
+          "notes": "Neutral then medium grip. Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 4,
+          "reps": 12,
+          "rest": 90,
+          "notes": "Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "name": "Dumbbell Cable Fly",
+          "sets": 1,
+          "reps": 10,
+          "rest": 40,
+          "rounds": 3
+        },
+        {
+          "exercise": "db-pullovers",
+          "name": "Dumbbell Pullover",
+          "sets": 1,
+          "reps": 10,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "exercise": "cable-crossover",
+          "name": "Cable Fly (Downward Angle)",
+          "sets": 1,
+          "reps": 10,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "exercise": "low-to-high-cable-crossover",
+          "name": "Cable Fly (Upward Angle)",
+          "sets": 1,
+          "reps": 10,
+          "rest": 75,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "the-rock-shoulders-arms",
+      "revision": 1,
+      "name": "The Rock Style: Thursday: Shoulders, Arms, Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set The Rock Style",
+      "description": "Six days a week of straight sets that get heavier each week, then giant sets with 30 to 45 seconds between moves and 1 to 1.5 minutes between rounds.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/the-rock-workout",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Standing Military Press",
+          "sets": 3,
+          "reps": 12,
+          "rest": 120,
+          "notes": "Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Cable Side Lateral Raise",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 40,
+          "notes": "With a cable.",
+          "rounds": 3
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pull",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "link": true
+        },
+        {
+          "name": "Preacher Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 40,
+          "rounds": 3
+        },
+        {
+          "exercise": "db-hammer-curls",
+          "name": "Hammer Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "EZ-Bar Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "link": true,
+          "notes": "EZ bar."
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdown",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 40,
+          "rounds": 3
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Skull Crusher",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "Overhead Triceps Extension",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 75,
+          "link": true
+        },
+        {
+          "exercise": "hanging-leg-raises",
+          "name": "Hanging Leg Raise",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 40,
+          "rounds": 3
+        },
+        {
+          "exercise": "cable-crunch",
+          "name": "Rope Crunch",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "exercise": "russian-v-twists",
+          "name": "Russian Twist",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "name": "Flutter Kicks",
+          "sets": 1,
+          "reps": 15,
+          "repsMax": 20,
+          "rest": 75,
+          "link": true
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps 21s",
+          "sets": 1,
+          "rest": 0,
+          "notes": "7 bottom-half reps, 7 top-half, 7 full. As many good reps as you can."
+        }
+      ]
+    },
+    {
+      "id": "the-rock-back-chest",
+      "revision": 1,
+      "name": "The Rock Style: Friday: Back and Chest",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set The Rock Style",
+      "description": "Six days a week of straight sets that get heavier each week, then giant sets with 30 to 45 seconds between moves and 1 to 1.5 minutes between rounds.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/the-rock-workout",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Barbell Bench Press",
+          "sets": 4,
+          "reps": 12,
+          "rest": 120,
+          "notes": "With a barbell. Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 4,
+          "reps": 12,
+          "rest": 120,
+          "notes": "Week 1: 12 reps. Weeks 2 to 4: 10, 8, then 6, heavier each week. Week 5: lighter, 12 reps."
+        },
+        {
+          "exercise": "db-flat-bench-press",
+          "name": "Dumbbell Chest Press",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "rounds": 3
+        },
+        {
+          "exercise": "decline-push-ups",
+          "name": "Decline Push-Ups",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Close-Grip Bench Press",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "exercise": "dips",
+          "name": "Dips (to failure)",
+          "sets": 1,
+          "rest": 75,
+          "link": true,
+          "notes": "As many good reps as you can."
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Lat Pulldown",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "rounds": 3
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Single-Arm Lat Pulldown",
+          "sets": 1,
+          "reps": 15,
+          "rest": 40,
+          "link": true,
+          "notes": "One arm at a time."
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Reverse Dumbbell Raise",
+          "sets": 1,
+          "reps": 15,
+          "rest": 75,
+          "link": true,
+          "notes": "Bent over, raising to the sides."
+        },
+        {
+          "exercise": "push-ups",
+          "name": "Push-Ups",
+          "sets": 1,
+          "rest": 60,
+          "notes": "Finisher. As many good reps as you can."
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Ups",
+          "sets": 1,
+          "rest": 0,
+          "notes": "Finisher. As many good reps as you can."
+        }
+      ]
+    },
+    {
+      "id": "the-rock-legs-2",
+      "revision": 1,
+      "name": "The Rock Style: Saturday: Legs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set The Rock Style",
+      "description": "Six days a week of straight sets that get heavier each week, then giant sets with 30 to 45 seconds between moves and 1 to 1.5 minutes between rounds.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/the-rock-workout",
+        "label": "Read the article"
+      },
+      "accent": "red",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Hip Thrust",
+          "sets": 4,
+          "reps": 12,
+          "rest": 120
+        },
+        {
+          "name": "Leg Press",
+          "sets": 4,
+          "reps": 12,
+          "rest": 120
+        },
+        {
+          "exercise": "alt-rev-db-lunges",
+          "name": "Walking Lunge (Weighted as Needed)",
+          "sets": 4,
+          "reps": 25,
+          "rest": 90,
+          "notes": "Walking; add weight as needed."
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Seated Calf Raises",
+          "sets": 1,
+          "reps": 25,
+          "rest": 40,
+          "rounds": 3
+        },
+        {
+          "name": "Thigh Abductor",
+          "sets": 1,
+          "reps": 25,
+          "rest": 40,
+          "link": true
+        },
+        {
+          "name": "Standing Leg Raise",
+          "sets": 1,
+          "reps": 25,
+          "rest": 75,
+          "link": true
+        },
+        {
+          "name": "Belt Squat",
+          "sets": 3,
+          "reps": 15,
+          "repsMax": 25,
+          "rest": 90,
+          "notes": "Finisher, to failure."
+        }
+      ]
+    },
+    {
+      "id": "arnold-split-chest-back",
+      "revision": 1,
+      "name": "Arnold Split: Chest, Back, Abs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Arnold Split",
+      "description": "Six days a week, each muscle twice. Mondays and Thursdays. Rest long enough to repeat your reps; after four weeks, deload for a week.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/arnold-split",
+        "label": "Read the article"
+      },
+      "accent": "yellow",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Flat Barbell Bench Press",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 120,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10."
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Barbell Bench Press",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 120,
+          "notes": "With a barbell. Change the angle each week, low to high. Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10."
+        },
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Dumbbell Fly",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Flat bench. Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10.",
+          "rounds": 5
+        },
+        {
+          "exercise": "db-pullovers",
+          "name": "Dumbbell Pullover",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "pullups",
+          "name": "Wide-Grip Chin-Ups",
+          "sets": 4,
+          "rest": 120,
+          "notes": "Wide grip. As many good reps as you can."
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10.",
+          "rounds": 5
+        },
+        {
+          "exercise": "db-single-arm-row",
+          "name": "Dumbbell Row",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 120,
+          "link": true,
+          "notes": "T-bar or landmine."
+        },
+        {
+          "exercise": "crunches",
+          "name": "Decline Sit-Ups",
+          "sets": 5,
+          "reps": 25,
+          "rest": 60,
+          "notes": "Full sit-ups on a decline bench."
+        }
+      ]
+    },
+    {
+      "id": "arnold-split-shoulders-arms-1",
+      "revision": 1,
+      "name": "Arnold Split: Shoulders and Arms (Tuesday)",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Arnold Split",
+      "description": "Six days a week, each muscle twice. Tuesdays. Rest long enough to repeat your reps; after four weeks, deload for a week.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/arnold-split",
+        "label": "Read the article"
+      },
+      "accent": "yellow",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Clean and Press",
+          "sets": 5,
+          "reps": 5,
+          "rest": 120
+        },
+        {
+          "exercise": "db-flat-bench-press",
+          "name": "Dumbbell Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10.",
+          "rounds": 5
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Front Raise",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10.",
+          "rounds": 5
+        },
+        {
+          "name": "Upright Row",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "Barbell Curl",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10."
+        },
+        {
+          "exercise": "db-60-incline-curls",
+          "name": "Seated Incline Dumbbell Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10.",
+          "rounds": 5
+        },
+        {
+          "name": "Concentration Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Close-Grip Bench Press",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 120,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10."
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Skull Crusher",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10.",
+          "rounds": 5
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "One-Arm Overhead Dumbbell Extension",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true,
+          "notes": "One arm at a time."
+        },
+        {
+          "name": "Wrist Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 30,
+          "rest": 0,
+          "notes": "30, 12, 10, 8, then 6.",
+          "rounds": 5
+        },
+        {
+          "name": "Reverse Wrist Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 30,
+          "rest": 60,
+          "link": true
+        },
+        {
+          "exercise": "hanging-leg-raises",
+          "name": "Leg Raises",
+          "sets": 5,
+          "reps": 25,
+          "rest": 60,
+          "notes": "Hanging or lying."
+        }
+      ]
+    },
+    {
+      "id": "arnold-split-shoulders-arms-2",
+      "revision": 1,
+      "name": "Arnold Split: Shoulders and Arms (Friday)",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Arnold Split",
+      "description": "Six days a week, each muscle twice. Fridays. Rest long enough to repeat your reps; after four weeks, deload for a week.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/arnold-split",
+        "label": "Read the article"
+      },
+      "accent": "yellow",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Arnold Press",
+          "sets": 5,
+          "reps": 5,
+          "rest": 120
+        },
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Behind-the-Neck Press",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "In front of the neck is easier on the shoulders. Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10.",
+          "rounds": 5
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Front Raise",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Rear Delt Fly",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Bent over, raising to the sides. Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10.",
+          "rounds": 5
+        },
+        {
+          "name": "Upright Row",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "Barbell Curl",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10."
+        },
+        {
+          "exercise": "db-60-incline-curls",
+          "name": "Seated Incline Dumbbell Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10.",
+          "rounds": 5
+        },
+        {
+          "name": "Concentration Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Close-Grip Bench Press",
+          "sets": 5,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 120,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10."
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Triceps Pushdown",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Weekly scheme. Week 1: 30 (warm-up), 12, 10, 8, 6. Week 2: 30, 8, 6, 4, 2. Week 3: 30, then 5s. Week 4: 20, 15, 12, 10.",
+          "rounds": 5
+        },
+        {
+          "exercise": "db-overhead-tricep-extensions",
+          "name": "One-Arm Overhead Dumbbell Extension",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true,
+          "notes": "One arm at a time."
+        },
+        {
+          "name": "Wrist Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 30,
+          "rest": 0,
+          "notes": "30, 12, 10, 8, then 6.",
+          "rounds": 5
+        },
+        {
+          "name": "Reverse Wrist Curl",
+          "sets": 1,
+          "reps": 6,
+          "repsMax": 30,
+          "rest": 60,
+          "link": true
+        },
+        {
+          "exercise": "hanging-leg-raises",
+          "name": "Leg Raises",
+          "sets": 5,
+          "reps": 25,
+          "rest": 60,
+          "notes": "Hanging or lying."
+        }
+      ]
+    },
+    {
+      "id": "arnold-split-legs-1",
+      "revision": 1,
+      "name": "Arnold Split: Legs (Wednesday)",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Arnold Split",
+      "description": "Six days a week, each muscle twice. Wednesdays. Rest long enough to repeat your reps; after four weeks, deload for a week.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/arnold-split",
+        "label": "Read the article"
+      },
+      "accent": "yellow",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Squat",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 180
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Stiff-Legged Deadlift",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 180,
+          "notes": "Stiff legs, barbell or dumbbells."
+        },
+        {
+          "exercise": "good-mornings",
+          "name": "Good Morning",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Add a bar when bodyweight is easy. Do these on one leg day a week."
+        },
+        {
+          "exercise": "standing-alternating-reverse-lunges",
+          "name": "Lunges",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Hold dumbbells to add load."
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 5
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 5
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Seated Calf Raise",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60,
+          "link": true
+        },
+        {
+          "exercise": "cable-crunch",
+          "name": "Kneeling Cable Crunch",
+          "sets": 4,
+          "reps": 25,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "arnold-split-legs-2",
+      "revision": 1,
+      "name": "Arnold Split: Legs (Saturday)",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Arnold Split",
+      "description": "Six days a week, each muscle twice. Saturdays. Rest long enough to repeat your reps; after four weeks, deload for a week.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/arnold-split",
+        "label": "Read the article"
+      },
+      "accent": "yellow",
+      "icon": "figure.strengthtraining.traditional",
+      "steps": [
+        {
+          "name": "Front Squat",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 180
+        },
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 180,
+          "notes": "Or 5 x 5."
+        },
+        {
+          "exercise": "standing-alternating-reverse-lunges",
+          "name": "Lunges",
+          "sets": 5,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Hold dumbbells to add load."
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 5
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-calf-raises-toes-out",
+          "name": "Standing Calf Raise",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 0,
+          "rounds": 5
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Seated Calf Raise",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 60,
+          "link": true
+        },
+        {
+          "exercise": "cable-crunch",
+          "name": "Kneeling Cable Crunch",
+          "sets": 4,
+          "reps": 25,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "chris-bumstead-day-1",
+      "revision": 1,
+      "name": "Chris Bumstead Split: Day 1: Quads and Calves",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Chris Bumstead Split",
+      "description": "An 8-day cycle: three training days, a rest day, three more, a rest day. Low sets, hard effort, drop sets where marked.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/chris-bumstead-workout",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Leg Extension",
+          "sets": 2,
+          "reps": 20,
+          "rest": 90,
+          "notes": "Drop set on the last set."
+        },
+        {
+          "name": "Smith Machine Squat",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 180
+        },
+        {
+          "name": "Unilateral Leg Press",
+          "sets": 1,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "name": "Sissy Squat",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 0,
+          "link": true
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Seated Calf Raise",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true
+        }
+      ]
+    },
+    {
+      "id": "chris-bumstead-day-2",
+      "revision": 1,
+      "name": "Chris Bumstead Split: Day 2: Chest and Triceps",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Chris Bumstead Split",
+      "description": "An 8-day cycle: three training days, a rest day, three more, a rest day. Low sets, hard effort, drop sets where marked.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/chris-bumstead-workout",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 120
+        },
+        {
+          "exercise": "db-30-incline-bench-fly",
+          "name": "Incline Dumbbell Fly",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Machine Incline Press",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Drop set on the last set."
+        },
+        {
+          "exercise": "horizontal-cable-crossover",
+          "name": "Pec Deck",
+          "sets": 3,
+          "reps": 15,
+          "rest": 60,
+          "notes": "Pec deck machine, or cables."
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "EZ Bar Skull Crushers",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "EZ bar."
+        },
+        {
+          "exercise": "push-ups",
+          "name": "Push-Ups",
+          "sets": 2,
+          "rest": 60,
+          "notes": "As many good reps as you can."
+        }
+      ]
+    },
+    {
+      "id": "chris-bumstead-day-3",
+      "revision": 1,
+      "name": "Chris Bumstead Split: Day 3: Back Thickness and Biceps",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Chris Bumstead Split",
+      "description": "An 8-day cycle: three training days, a rest day, three more, a rest day. Low sets, hard effort, drop sets where marked.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/chris-bumstead-workout",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "pulldowns",
+          "name": "Close-Grip Underhand Lat Pulldown",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Close, underhand grip."
+        },
+        {
+          "exercise": "chest-supported-rows",
+          "name": "Chest-Supported Dumbbell Row",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Chest-Supported T-Bar Row",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Drop set on the last set."
+        },
+        {
+          "name": "Machine Chest-Supported Row",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Cable Lat Extension",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Machine Preacher Curl",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "chris-bumstead-day-5",
+      "revision": 1,
+      "name": "Chris Bumstead Split: Day 5: Shoulders and Chest",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Chris Bumstead Split",
+      "description": "An 8-day cycle: three training days, a rest day, three more, a rest day. Low sets, hard effort, drop sets where marked.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/chris-bumstead-workout",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Shoulder Press",
+          "sets": 2,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 120,
+          "notes": "Seated."
+        },
+        {
+          "name": "Machine Shoulder Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Drop set on the last set."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Seated Dumbbell Lateral Raise",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60,
+          "notes": "Seated. Drop set on the last set."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Machine Lateral Raise",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Machine, cable or dumbbells."
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Reverse Pec Deck",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 0,
+          "notes": "Reverse pec deck, or bent-over raises.",
+          "rounds": 2
+        },
+        {
+          "exercise": "horizontal-cable-crossover",
+          "name": "Machine Fly",
+          "sets": 1,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "link": true,
+          "notes": "Machine or cables."
+        }
+      ]
+    },
+    {
+      "id": "chris-bumstead-day-6",
+      "revision": 1,
+      "name": "Chris Bumstead Split: Day 6: Hamstrings and Back Width",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Chris Bumstead Split",
+      "description": "An 8-day cycle: three training days, a rest day, three more, a rest day. Low sets, hard effort, drop sets where marked.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/chris-bumstead-workout",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "name": "Lying Leg Curl",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 2,
+          "reps": 4,
+          "repsMax": 8,
+          "rest": 180
+        },
+        {
+          "name": "Seated Leg Curl",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "name": "Standing Leg Curl",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Wide-Grip Lat Pulldown",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Wide grip."
+        },
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Cable Lat Extension",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "chris-bumstead-day-7",
+      "revision": 1,
+      "name": "Chris Bumstead Split: Day 7: Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Chris Bumstead Split",
+      "description": "An 8-day cycle: three training days, a rest day, three more, a rest day. Low sets, hard effort, drop sets where marked.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/chris-bumstead-workout",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Rope Triceps Pressdown",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60,
+          "notes": "Rope attachment. Drop set on the last set."
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Incline Dumbbell Skull Crusher",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60,
+          "notes": "On an incline bench."
+        },
+        {
+          "name": "EZ Bar Preacher Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 60,
+          "notes": "Drop set on the last set."
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Dumbbell Curl",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        },
+        {
+          "name": "Cable Cross-Body Triceps Extension",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "name": "Low-Pulley V-Bar Cable Curl",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Drop set on the last set."
+        }
+      ]
+    },
+    {
+      "id": "chris-bumstead-3-day-a",
+      "revision": 1,
+      "name": "Bumstead 3-Day: Legs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Chris Bumstead Split",
+      "description": "Set for Set's 3-day version of the split: legs, push and pull on non-consecutive days, repeated weekly.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/chris-bumstead-workout",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Squat or Leg Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 180,
+          "notes": "A leg press works too."
+        },
+        {
+          "name": "Lying or Seated Leg Curl",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Seated Calf Raise",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "chris-bumstead-3-day-b",
+      "revision": 1,
+      "name": "Bumstead 3-Day: Push",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Chris Bumstead Split",
+      "description": "Set for Set's 3-day version of the split: legs, push and pull on non-consecutive days, repeated weekly.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/chris-bumstead-workout",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 120
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Shoulder Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Dumbbell Lateral Raise",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 60
+        },
+        {
+          "exercise": "triceps-pushdowns",
+          "name": "Rope Pressdown",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60,
+          "notes": "Rope attachment."
+        }
+      ]
+    },
+    {
+      "id": "chris-bumstead-3-day-c",
+      "revision": 1,
+      "name": "Bumstead 3-Day: Pull",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Chris Bumstead Split",
+      "description": "Set for Set's 3-day version of the split: legs, push and pull on non-consecutive days, repeated weekly.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/chris-bumstead-workout",
+        "label": "Read the article"
+      },
+      "accent": "indigo",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "pulldowns",
+          "name": "Lat Pulldown",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "chest-supported-rows",
+          "name": "Chest-Supported Dumbbell Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Straight-Arm Pulldown",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Dumbbell Curl",
+          "sets": 2,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "bro-split-day-1",
+      "revision": 1,
+      "name": "Bro Split: Day 1: Deadlift and Legs",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bro Split",
+      "description": "Five days, one main lift and body part each. Rest 2 minutes between heavy sets and 90 seconds on the rest; add rest days as you need.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bro-split",
+        "label": "Read the article"
+      },
+      "accent": "pink",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-deadlifts",
+          "name": "Deadlift",
+          "sets": 3,
+          "reps": 5,
+          "rest": 120
+        },
+        {
+          "exercise": "barbell-hip-thrusts",
+          "name": "Hip Thrusts",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "name": "Leg Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Finish each set with calf raises to failure."
+        },
+        {
+          "exercise": "db-romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Barbell or dumbbells. Lower slowly."
+        },
+        {
+          "exercise": "db-bulgarian-split-squats",
+          "name": "Bulgarian Split Squat",
+          "sets": 3,
+          "reps": 10,
+          "repsMax": 12,
+          "rest": 90,
+          "notes": "Each side, 30 seconds between sides."
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 1,
+          "reps": 15,
+          "rest": 0,
+          "notes": "Light, for a pump: 30 to 60 seconds' rest.",
+          "rounds": 3
+        },
+        {
+          "name": "Leg Curl",
+          "sets": 1,
+          "reps": 15,
+          "rest": 45,
+          "link": true
+        },
+        {
+          "exercise": "db-seated-calf-raises",
+          "name": "Seated Calf Raises",
+          "sets": 2,
+          "reps": 15,
+          "rest": 45,
+          "notes": "Light, for a pump: 30 to 60 seconds' rest."
+        },
+        {
+          "name": "V-Ups",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 45
+        }
+      ]
+    },
+    {
+      "id": "bro-split-day-2",
+      "revision": 1,
+      "name": "Bro Split: Day 2: Overhead Press and Chest",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bro Split",
+      "description": "Five days, one main lift and body part each. Rest 2 minutes between heavy sets and 90 seconds on the rest; add rest days as you need.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bro-split",
+        "label": "Read the article"
+      },
+      "accent": "pink",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-overhead-press",
+          "name": "Overhead Press",
+          "sets": 3,
+          "reps": 5,
+          "rest": 120,
+          "notes": "Barbell or dumbbells."
+        },
+        {
+          "exercise": "db-30-incline-bench-press",
+          "name": "Incline Dumbbell Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "name": "Decline Barbell Press",
+          "sets": 2,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-pullovers",
+          "name": "Dumbbell Pullovers",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "horizontal-cable-crossover",
+          "name": "Pec Deck Flys",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Pec deck machine, or cables. One drop set."
+        },
+        {
+          "exercise": "cable-crossover",
+          "name": "Cable Flys (Incline or Decline)",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Alternate incline and decline each week. Alternate incline and decline each week."
+        },
+        {
+          "exercise": "pallof-press",
+          "name": "Pallof Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 60,
+          "notes": "Each side."
+        }
+      ]
+    },
+    {
+      "id": "bro-split-day-3",
+      "revision": 1,
+      "name": "Bro Split: Day 3: Dips, Chin-Ups and Arms",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bro Split",
+      "description": "Five days, one main lift and body part each. Rest 2 minutes between heavy sets and 90 seconds on the rest; add rest days as you need.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bro-split",
+        "label": "Read the article"
+      },
+      "accent": "pink",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "dips",
+          "name": "Dips",
+          "sets": 3,
+          "reps": 5,
+          "rest": 120,
+          "notes": "Add weight if needed."
+        },
+        {
+          "exercise": "chin-ups",
+          "name": "Chin-Ups",
+          "sets": 3,
+          "reps": 5,
+          "rest": 120,
+          "notes": "Add weight if needed."
+        },
+        {
+          "exercise": "close-grip-bench-press",
+          "name": "Close-Grip Bench Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "barbell-curls",
+          "name": "EZ-Bar Curl or Rope Hammer Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Alternate with rope hammer curls each week. One drop set."
+        },
+        {
+          "exercise": "db-lying-triceps-extensions",
+          "name": "Skull Crushers or Cable Kickback",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Alternate with cable kickbacks each week."
+        },
+        {
+          "name": "Preacher Curl or Reverse Curl",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "Alternate each week."
+        },
+        {
+          "exercise": "overhead-tricep-extensions",
+          "name": "Standing Overhead Rope Extension or Triceps Pushdown",
+          "sets": 3,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "notes": "Alternate with pushdowns each week. One drop set."
+        },
+        {
+          "exercise": "db-curls",
+          "name": "Biceps 21s",
+          "sets": 3,
+          "reps": 21,
+          "rest": 90,
+          "notes": "7 bottom-half reps, 7 top-half, 7 full."
+        },
+        {
+          "name": "Reverse Crunches",
+          "sets": 3,
+          "reps": 15,
+          "rest": 45,
+          "notes": "Light, for a pump: 30 to 60 seconds' rest."
+        }
+      ]
+    },
+    {
+      "id": "bro-split-day-4",
+      "revision": 1,
+      "name": "Bro Split: Day 4: Squat and Back",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bro Split",
+      "description": "Five days, one main lift and body part each. Rest 2 minutes between heavy sets and 90 seconds on the rest; add rest days as you need.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bro-split",
+        "label": "Read the article"
+      },
+      "accent": "pink",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-back-squats",
+          "name": "Squat",
+          "sets": 3,
+          "reps": 5,
+          "rest": 120
+        },
+        {
+          "exercise": "barbell-rows",
+          "name": "Bent-Over Row",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "exercise": "pulldowns",
+          "name": "Lat Pulldown",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 12,
+          "rest": 90
+        },
+        {
+          "exercise": "landmine-row",
+          "name": "T-Bar Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "T-bar or landmine. Neutral grip, one drop set."
+        },
+        {
+          "name": "Standing Single-Arm Cable Row",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "One drop set."
+        },
+        {
+          "exercise": "cable-face-pulls",
+          "name": "Face Pulls",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "straight-arm-pushdowns",
+          "name": "Straight-Arm Pulldowns",
+          "sets": 2,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90
+        },
+        {
+          "exercise": "tubing-woodchopper-pushdowns",
+          "name": "Woodchoppers",
+          "sets": 3,
+          "reps": 15,
+          "rest": 45,
+          "notes": "Light, for a pump: 30 to 60 seconds' rest."
+        }
+      ]
+    },
+    {
+      "id": "bro-split-day-5",
+      "revision": 1,
+      "name": "Bro Split: Day 5: Bench Press and Shoulders",
+      "apps": [
+        "eet"
+      ],
+      "style": "sets",
+      "kind": "workout",
+      "series": "Set for Set Bro Split",
+      "description": "Five days, one main lift and body part each. Rest 2 minutes between heavy sets and 90 seconds on the rest; add rest days as you need.",
+      "credit": {
+        "name": "Set For Set",
+        "url": "https://www.setforset.com/blogs/news/bro-split",
+        "label": "Read the article"
+      },
+      "accent": "pink",
+      "icon": "dumbbell.fill",
+      "steps": [
+        {
+          "exercise": "barbell-bench-press",
+          "name": "Bench Press",
+          "sets": 3,
+          "reps": 5,
+          "rest": 120
+        },
+        {
+          "exercise": "db-overhead-press",
+          "name": "Seated Dumbbell Shoulder Press",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90,
+          "notes": "Seated."
+        },
+        {
+          "exercise": "db-shrugs",
+          "name": "Dumbbell Front Shrug",
+          "sets": 3,
+          "reps": 6,
+          "repsMax": 8,
+          "rest": 90
+        },
+        {
+          "name": "Arnold Press",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90,
+          "notes": "One drop set."
+        },
+        {
+          "name": "Cable High Pulls",
+          "sets": 3,
+          "reps": 8,
+          "repsMax": 10,
+          "rest": 90
+        },
+        {
+          "exercise": "db-side-laterals",
+          "name": "Lateral Raise",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 0,
+          "rounds": 3
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Front Raise",
+          "sets": 1,
+          "reps": 12,
+          "repsMax": 15,
+          "rest": 90,
+          "link": true
+        },
+        {
+          "exercise": "db-raises",
+          "name": "Cable Reverse Fly",
+          "sets": 2,
+          "reps": 15,
+          "rest": 45,
+          "notes": "With cables, bent over. Three directions in a row: down, up, middle. Light, for a pump: 30 to 60 seconds' rest."
+        },
+        {
+          "exercise": "ab-roller",
+          "name": "Barbell Rollouts",
+          "sets": 3,
+          "reps": 5,
+          "rest": 60,
+          "notes": "With a barbell."
         }
       ]
     },
