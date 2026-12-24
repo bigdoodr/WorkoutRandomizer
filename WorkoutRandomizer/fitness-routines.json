@@ -1,7 +1,7 @@
 {
   "format": 1,
   "minFormat": 1,
-  "revision": "2026-12-24",
+  "revision": "2026-12-24.2",
   "about": "Routines for Bodyweight WorkoutRandomizer (bwwr) and ExpandableExerciseTimer (eet). Edit by hand, bump the routine's revision when its steps change, then run fitness/_src/check_routines.py.",
   "routines": [
     {
@@ -4913,7 +4913,7 @@
     },
     {
       "id": "fat-burning-home-workout-beginner",
-      "revision": 1,
+      "revision": 2,
       "name": "Fat Burning Home Workout: Beginner",
       "apps": [
         "bwwr",
@@ -4940,7 +4940,8 @@
           "move": "move"
         },
         {
-          "name": "Jumping Ratchet Squats",
+          "exercise": "hip-switch-ratchet-squats",
+          "name": "Hip Switch Ratchet Squats",
           "seconds": 15,
           "rest": 15,
           "sides": 1,
@@ -5004,6 +5005,7 @@
           "move": "move"
         },
         {
+          "exercise": "mountain-climbers",
           "name": "Lateral Mountain Climbers",
           "seconds": 15,
           "rest": 15,
@@ -5021,7 +5023,7 @@
     },
     {
       "id": "fat-burning-home-workout-intermediate",
-      "revision": 1,
+      "revision": 2,
       "name": "Fat Burning Home Workout: Intermediate",
       "apps": [
         "bwwr",
@@ -5048,7 +5050,8 @@
           "move": "move"
         },
         {
-          "name": "Jumping Ratchet Squats",
+          "exercise": "hip-switch-ratchet-squats",
+          "name": "Hip Switch Ratchet Squats",
           "seconds": 20,
           "rest": 10,
           "sides": 1,
@@ -5112,6 +5115,7 @@
           "move": "move"
         },
         {
+          "exercise": "mountain-climbers",
           "name": "Lateral Mountain Climbers",
           "seconds": 20,
           "rest": 10,
@@ -5133,7 +5137,8 @@
           "move": "move"
         },
         {
-          "name": "Jumping Ratchet Squats",
+          "exercise": "hip-switch-ratchet-squats",
+          "name": "Hip Switch Ratchet Squats",
           "seconds": 20,
           "rest": 10,
           "sides": 1,
@@ -5197,6 +5202,7 @@
           "move": "move"
         },
         {
+          "exercise": "mountain-climbers",
           "name": "Lateral Mountain Climbers",
           "seconds": 20,
           "rest": 10,
@@ -5214,7 +5220,7 @@
     },
     {
       "id": "fat-burning-home-workout-advanced",
-      "revision": 1,
+      "revision": 2,
       "name": "Fat Burning Home Workout: Advanced",
       "apps": [
         "bwwr",
@@ -5241,7 +5247,8 @@
           "move": "move"
         },
         {
-          "name": "Jumping Ratchet Squats",
+          "exercise": "hip-switch-ratchet-squats",
+          "name": "Hip Switch Ratchet Squats",
           "seconds": 25,
           "rest": 5,
           "sides": 1,
@@ -5305,6 +5312,7 @@
           "move": "move"
         },
         {
+          "exercise": "mountain-climbers",
           "name": "Lateral Mountain Climbers",
           "seconds": 25,
           "rest": 5,
@@ -5326,7 +5334,8 @@
           "move": "move"
         },
         {
-          "name": "Jumping Ratchet Squats",
+          "exercise": "hip-switch-ratchet-squats",
+          "name": "Hip Switch Ratchet Squats",
           "seconds": 25,
           "rest": 5,
           "sides": 1,
@@ -5390,6 +5399,7 @@
           "move": "move"
         },
         {
+          "exercise": "mountain-climbers",
           "name": "Lateral Mountain Climbers",
           "seconds": 25,
           "rest": 5,
@@ -5411,7 +5421,8 @@
           "move": "move"
         },
         {
-          "name": "Jumping Ratchet Squats",
+          "exercise": "hip-switch-ratchet-squats",
+          "name": "Hip Switch Ratchet Squats",
           "seconds": 25,
           "rest": 5,
           "sides": 1,
@@ -5475,6 +5486,7 @@
           "move": "move"
         },
         {
+          "exercise": "mountain-climbers",
           "name": "Lateral Mountain Climbers",
           "seconds": 25,
           "rest": 5,
@@ -5492,7 +5504,7 @@
     },
     {
       "id": "bodyweight-leg-workout-beginner",
-      "revision": 1,
+      "revision": 2,
       "name": "Bodyweight Leg Workout: Beginner",
       "apps": [
         "bwwr",
@@ -5629,7 +5641,8 @@
           "move": "move"
         },
         {
-          "name": "Long Leg Bridges",
+          "exercise": "walking-marches",
+          "name": "Walking Marches",
           "seconds": 15,
           "rest": 15,
           "sides": 1,
@@ -5661,7 +5674,7 @@
     },
     {
       "id": "bodyweight-leg-workout-intermediate",
-      "revision": 1,
+      "revision": 2,
       "name": "Bodyweight Leg Workout: Intermediate",
       "apps": [
         "bwwr",
@@ -5798,7 +5811,8 @@
           "move": "move"
         },
         {
-          "name": "Long Leg Bridges",
+          "exercise": "walking-marches",
+          "name": "Walking Marches",
           "seconds": 20,
           "rest": 10,
           "sides": 1,
@@ -5830,7 +5844,7 @@
     },
     {
       "id": "bodyweight-leg-workout-advanced",
-      "revision": 1,
+      "revision": 2,
       "name": "Bodyweight Leg Workout: Advanced",
       "apps": [
         "bwwr",
@@ -5967,7 +5981,8 @@
           "move": "move"
         },
         {
-          "name": "Long Leg Bridges",
+          "exercise": "walking-marches",
+          "name": "Walking Marches",
           "seconds": 25,
           "rest": 5,
           "sides": 1,
@@ -6052,7 +6067,7 @@
     },
     {
       "id": "bodyweight-shoulder-circuit",
-      "revision": 1,
+      "revision": 2,
       "name": "Bodyweight Shoulder Circuit",
       "apps": [
         "bwwr",
@@ -6071,6 +6086,7 @@
       "icon": "figure.strengthtraining.functional",
       "steps": [
         {
+          "exercise": "pike-push-ups",
           "name": "Explosive Pike Push-Ups",
           "seconds": 30,
           "rest": 15,
@@ -6109,6 +6125,7 @@
           "move": "move"
         },
         {
+          "exercise": "pike-push-ups",
           "name": "Explosive Pike Push-Ups",
           "seconds": 30,
           "rest": 15,
@@ -6147,6 +6164,7 @@
           "move": "move"
         },
         {
+          "exercise": "pike-push-ups",
           "name": "Explosive Pike Push-Ups",
           "seconds": 30,
           "rest": 15,
@@ -6185,6 +6203,7 @@
           "move": "move"
         },
         {
+          "exercise": "pike-push-ups",
           "name": "Explosive Pike Push-Ups",
           "seconds": 30,
           "rest": 15,
@@ -6226,7 +6245,7 @@
     },
     {
       "id": "30-minute-home-workout",
-      "revision": 1,
+      "revision": 2,
       "name": "30-Minute Home Workout",
       "apps": [
         "bwwr",
@@ -6245,7 +6264,8 @@
       "icon": "house.fill",
       "steps": [
         {
-          "name": "March in Place",
+          "exercise": "slow-high-knees",
+          "name": "Slow High Knees",
           "seconds": 60,
           "rest": 0,
           "sides": 1,
@@ -6384,7 +6404,8 @@
           "move": "move"
         },
         {
-          "name": "Reverse Snow Angels",
+          "exercise": "angels-and-devils",
+          "name": "Angels and Devils",
           "seconds": 40,
           "rest": 35,
           "sides": 1,
@@ -6399,7 +6420,8 @@
           "move": "move"
         },
         {
-          "name": "Reverse Snow Angels",
+          "exercise": "angels-and-devils",
+          "name": "Angels and Devils",
           "seconds": 40,
           "rest": 35,
           "sides": 1,
@@ -6644,7 +6666,7 @@
     },
     {
       "id": "perfect-pushup-workout-intermediate",
-      "revision": 1,
+      "revision": 2,
       "name": "Perfect Pushup Workout: Intermediate",
       "apps": [
         "eet"
@@ -6662,6 +6684,7 @@
       "icon": "figure.strengthtraining.functional",
       "steps": [
         {
+          "exercise": "push-ups",
           "name": "Prowler Push-Ups",
           "sets": 1,
           "rest": 0,
@@ -6719,6 +6742,7 @@
           "link": true
         },
         {
+          "exercise": "hand-release-push-ups",
           "name": "Double Hand Release Push-Ups",
           "sets": 1,
           "rest": 0,
@@ -6831,7 +6855,7 @@
     },
     {
       "id": "beginner-full-body-a",
-      "revision": 1,
+      "revision": 2,
       "name": "Beginner Full Body: Workout A",
       "apps": [
         "eet"
@@ -6873,6 +6897,7 @@
           "rest": 60
         },
         {
+          "exercise": "alternating-split-squats",
           "name": "Bodyweight Split Squats",
           "sets": 3,
           "reps": 12,
@@ -6978,7 +7003,7 @@
     },
     {
       "id": "full-body-plan-a",
-      "revision": 1,
+      "revision": 2,
       "name": "Full Body Plan: Workout A",
       "apps": [
         "eet"
@@ -7037,11 +7062,12 @@
           "notes": "Add weight once bodyweight is easy. No kipping."
         },
         {
+          "exercise": "db-suitcase-carry",
           "name": "DB Farmer's Carry",
           "sets": 1,
           "reps": 50,
           "rest": 90,
-          "notes": "50 steps, with about half your bodyweight in total."
+          "notes": "50 steps, with about half your bodyweight in total. A dumbbell in each hand."
         },
         {
           "exercise": "cable-face-pulls",
@@ -7188,7 +7214,7 @@
     },
     {
       "id": "bodyweight-plan-weeks-1-4-session-2",
-      "revision": 1,
+      "revision": 2,
       "name": "Bodyweight Plan Wk 1-4: Session 2",
       "apps": [
         "eet"
@@ -7206,6 +7232,7 @@
       "icon": "figure.strengthtraining.functional",
       "steps": [
         {
+          "exercise": "alternating-split-squats",
           "name": "Split Squats",
           "sets": 5,
           "reps": 15,
@@ -7221,13 +7248,15 @@
           "rest": 90
         },
         {
+          "exercise": "walking-marches",
           "name": "Glute Bridge Marches",
           "sets": 1,
           "reps": 50,
           "rest": 60,
-          "notes": "50 reps total, in as few sets as you can."
+          "notes": "50 reps total, in as few sets as you can. Keep your feet in close for a regular bridge march."
         },
         {
+          "exercise": "standing-alternating-reverse-lunges",
           "name": "Lunges",
           "sets": 1,
           "reps": 50,
@@ -7242,10 +7271,11 @@
           "notes": "As many good reps as you can."
         },
         {
+          "exercise": "db-calf-raises-toes-out",
           "name": "Calf Raises",
           "sets": 5,
           "rest": 60,
-          "notes": "As many good reps as you can."
+          "notes": "As many good reps as you can. Bodyweight is fine; hold dumbbells to add load."
         }
       ]
     },
@@ -7313,7 +7343,7 @@
     },
     {
       "id": "bodyweight-plan-weeks-1-4-session-4",
-      "revision": 1,
+      "revision": 2,
       "name": "Bodyweight Plan Wk 1-4: Session 4",
       "apps": [
         "eet"
@@ -7331,6 +7361,7 @@
       "icon": "figure.strengthtraining.functional",
       "steps": [
         {
+          "exercise": "alternating-split-squats",
           "name": "Split Squats",
           "sets": 5,
           "reps": 5,
@@ -7361,10 +7392,11 @@
           "notes": "As many good reps as you can."
         },
         {
+          "exercise": "db-calf-raises-toes-out",
           "name": "Calf Raises",
           "sets": 5,
           "rest": 60,
-          "notes": "As many good reps as you can."
+          "notes": "As many good reps as you can. Bodyweight is fine; hold dumbbells to add load."
         },
         {
           "name": "Lying Leg Raises",
@@ -7444,7 +7476,7 @@
     },
     {
       "id": "bodyweight-plan-weeks-5-8-session-2",
-      "revision": 1,
+      "revision": 2,
       "name": "Bodyweight Plan Wk 5-8: Session 2",
       "apps": [
         "eet"
@@ -7462,11 +7494,13 @@
       "icon": "figure.strengthtraining.functional",
       "steps": [
         {
+          "exercise": "alternating-split-squats",
           "name": "Jumping Lunges",
           "sets": 5,
           "reps": 10,
           "repsMax": 20,
-          "rest": 90
+          "rest": 90,
+          "notes": "Hop to switch legs each rep."
         },
         {
           "exercise": "squat-jumps",
@@ -7484,6 +7518,7 @@
           "notes": "Each side. As many good reps as you can."
         },
         {
+          "exercise": "standing-alternating-reverse-lunges",
           "name": "Stationary Reverse Lunges",
           "sets": 5,
           "rest": 75,
@@ -7500,7 +7535,7 @@
     },
     {
       "id": "bodyweight-plan-weeks-5-8-session-3",
-      "revision": 1,
+      "revision": 2,
       "name": "Bodyweight Plan Wk 5-8: Session 3",
       "apps": [
         "eet"
@@ -7518,10 +7553,11 @@
       "icon": "figure.strengthtraining.functional",
       "steps": [
         {
+          "exercise": "chin-ups",
           "name": "Close-Grip Chin-Ups",
           "sets": 5,
           "rest": 150,
-          "notes": "As many good reps as you can."
+          "notes": "As many good reps as you can. Hands close together."
         },
         {
           "exercise": "clapping-plyo-push-ups",
@@ -7566,7 +7602,7 @@
     },
     {
       "id": "bodyweight-plan-weeks-5-8-session-4",
-      "revision": 1,
+      "revision": 2,
       "name": "Bodyweight Plan Wk 5-8: Session 4",
       "apps": [
         "eet"
@@ -7584,11 +7620,13 @@
       "icon": "figure.strengthtraining.functional",
       "steps": [
         {
+          "exercise": "alternating-split-squats",
           "name": "Jumping Lunges",
           "sets": 5,
           "reps": 10,
           "repsMax": 20,
-          "rest": 90
+          "rest": 90,
+          "notes": "Hop to switch legs each rep."
         },
         {
           "exercise": "bridges",
@@ -7606,10 +7644,11 @@
           "notes": "Go for as many as you can on the last set."
         },
         {
+          "exercise": "db-calf-raises-toes-out",
           "name": "Calf Raises",
           "sets": 5,
           "rest": 60,
-          "notes": "As many good reps as you can."
+          "notes": "As many good reps as you can. Bodyweight is fine; hold dumbbells to add load."
         },
         {
           "exercise": "squats",
