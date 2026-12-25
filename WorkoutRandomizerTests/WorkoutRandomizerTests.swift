@@ -552,3 +552,31 @@ struct RoutineFeedTests {
         }
     }
 }
+
+// MARK: - Equipment
+
+struct WorkoutEquipmentTests {
+    private func exercise(_ name: String, _ equipment: [String]) -> Exercise {
+        Exercise(name: name, videoPath: nil, equipment: equipment)
+    }
+
+    @Test func buttonsFollowTheCatalog() {
+        let catalog = [
+            exercise("Ball Slam", ["Slam Ball"]),
+            exercise("Pullups", ["Pull-Up Bar"]),
+            exercise("Glute and Ham Raises", ["Exercise Ball", "Chair/Box/Bench"]),
+            exercise("Something New", ["Balance Board"]),
+        ]
+        #expect(WorkoutEquipment.options(for: catalog).map(\.id)
+            == ["None", "Chair/Box/Bench", "Pull-Up Bar", "Exercise Ball", "Slam Ball", "Balance Board"])
+        #expect(WorkoutEquipment.options(for: []).map(\.id) == ["None"])
+    }
+
+    @Test func anExerciseNeedsAllOfItsEquipment() {
+        let raises = exercise("Glute and Ham Raises", ["Exercise Ball", "Chair/Box/Bench"])
+        #expect(!raises.isAvailable(with: ["None", "Exercise Ball"]))
+        #expect(raises.isAvailable(with: ["Exercise Ball", "Chair/Box/Bench"]))
+        #expect(exercise("Squats", ["None"]).isAvailable(with: ["None"]))
+        #expect(!exercise("Squats", ["None"]).isAvailable(with: ["Slam Ball"]))
+    }
+}

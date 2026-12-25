@@ -61,7 +61,7 @@ struct WorkoutGeneratorView: View {
     @AppStorage("enableHaptics_iOS_vision") private var enableHaptics_iOS_vision = true
     @AppStorage("enableSound_macOS") private var enableSound_macOS = true
     
-    @State private var selectedEquipment: Set<String> = ["None"]
+    @State private var selectedEquipment: Set<String> = [WorkoutEquipment.none]
     @State private var selectedIntention: WorkoutIntention = .generalFitness
     /// Last app version the user was walked through. Empty means never — which covers a fresh
     /// install *and* anyone arriving from a build that predates this tracking, so every 1.x
@@ -114,7 +114,10 @@ struct WorkoutGeneratorView: View {
     var focusAreas: [String] { catalog.focusAreas }
     var difficulties: [String] { catalog.difficulties }
     var exercises: [String: [String: [Exercise]]] { catalog.exercises }
-    private var allEquipmentOptions: [String] { ["None", "Ab Roller", "Chair/Box/Bench"] }
+    private var equipmentOptions: [WorkoutEquipment] {
+        let areas = exercises
+        return WorkoutEquipment.options(for: workoutFocusAreas.flatMap { areas[$0]?.values.flatMap { $0 } ?? [] })
+    }
 
     private static let stretchKeywords = ["Stretch", "Recovery", "Cool Down", "Warm-Up"]
     var workoutFocusAreas: [String] {
@@ -174,21 +177,6 @@ struct WorkoutGeneratorView: View {
         }
     }
 
-    private func equipmentIcon(_ item: String) -> String {
-        switch item {
-        case "None": return "nosign"
-        case "Ab Roller": return "circle.dotted.circle"
-        default: return "chair"
-        }
-    }
-
-    private func equipmentLabel(_ item: String) -> String {
-        switch item {
-        case "Chair/Box/Bench": return "Chair / Box"
-        default: return item
-        }
-    }
-
     @ViewBuilder
     private var focusAreaFilterRow: some View {
         OverflowScrollRow(items: quickFilters) { filter in
@@ -230,6 +218,40 @@ struct WorkoutGeneratorView: View {
                 .clipShape(Capsule())
             }
             .buttonStyle(.plain)
+        }
+    }
+
+    /// As many equal columns as fit: four on an iPhone, so eight buttons take two rows.
+    private var equipmentGrid: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 76), spacing: 10)], spacing: 10) {
+            ForEach(equipmentOptions) { item in
+                let isSelected = selectedEquipment.contains(item.id)
+                Button {
+                    if isSelected {
+                        selectedEquipment.remove(item.id)
+                    } else {
+                        selectedEquipment.insert(item.id)
+                    }
+                } label: {
+                    VStack(spacing: 6) {
+                        Image(systemName: item.icon)
+                            .font(.title2)
+                            .frame(minHeight: 28)
+                        Text(item.title)
+                            .font(.caption2)
+                            .multilineTextAlignment(.center)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.8)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 68)
+                    .padding(.horizontal, 4)
+                    .background(isSelected ? Color.blue : Color.gray.opacity(0.1))
+                    .foregroundStyle(isSelected ? .white : .primary)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
         }
     }
 
@@ -403,32 +425,7 @@ struct WorkoutGeneratorView: View {
                                     .font(.title2)
                                     .fontWeight(.semibold)
 
-                                HStack(spacing: 10) {
-                                    ForEach(allEquipmentOptions, id: \.self) { item in
-                                        Button {
-                                            if selectedEquipment.contains(item) {
-                                                selectedEquipment.remove(item)
-                                            } else {
-                                                selectedEquipment.insert(item)
-                                            }
-                                        } label: {
-                                            VStack(spacing: 6) {
-                                                Image(systemName: equipmentIcon(item))
-                                                    .font(.title2)
-                                                Text(equipmentLabel(item))
-                                                    .font(.caption2)
-                                                    .multilineTextAlignment(.center)
-                                                    .lineLimit(2)
-                                            }
-                                            .frame(maxWidth: .infinity)
-                                            .padding(.vertical, 12)
-                                            .background(selectedEquipment.contains(item) ? Color.blue : Color.gray.opacity(0.1))
-                                            .foregroundStyle(selectedEquipment.contains(item) ? .white : .primary)
-                                            .clipShape(RoundedRectangle(cornerRadius: 10))
-                                        }
-                                        .buttonStyle(.plain)
-                                    }
-                                }
+                                equipmentGrid
                             }
 
                             // Difficulty — multi-select: tap to toggle each level
@@ -1089,9 +1086,7 @@ struct WorkoutGeneratorView: View {
             for level in allowedLevels {
                 if let areaExercises = exercises[area],
                    let levelExercises = areaExercises[level] {
-                    let available = levelExercises.filter { ex in
-                        ex.equipment.contains { selectedEquipment.contains($0) }
-                    }
+                    let available = levelExercises.filter { $0.isAvailable(with: selectedEquipment) }
                     pool.append(contentsOf: available)
                 }
             }
@@ -1107,7 +1102,7 @@ struct WorkoutGeneratorView: View {
             for level in allowedLevels {
                 guard let levelExercises = cardioByLevel[level] else { continue }
                 let available = levelExercises.filter { ex in
-                    !poolNames.contains(ex.name) && ex.equipment.contains { selectedEquipment.contains($0) }
+                    !poolNames.contains(ex.name) && ex.isAvailable(with: selectedEquipment)
                 }
                 pool.append(contentsOf: available)
             }
@@ -1115,7 +1110,7 @@ struct WorkoutGeneratorView: View {
 
         // Merge user-defined custom exercises
         for custom in customExerciseStore.exercises {
-            if selectedFocusAreas.contains(custom.focusArea) && allowedLevels.contains(custom.difficulty) && selectedEquipment.contains("None") {
+            if selectedFocusAreas.contains(custom.focusArea) && allowedLevels.contains(custom.difficulty) && selectedEquipment.contains(WorkoutEquipment.none) {
                 pool.append(Exercise(name: custom.name, videoPath: nil, equipment: ["None"]))
             }
         }

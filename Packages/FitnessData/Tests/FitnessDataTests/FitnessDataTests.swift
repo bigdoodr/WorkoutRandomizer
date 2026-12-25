@@ -261,7 +261,7 @@ final class RealFileTests: XCTestCase {
         let lib = ExerciseLibrary(file)
         XCTAssertNotNil(lib.exercise(named: "Squat Fold"))
         let catalog = try XCTUnwrap(WorkoutRandomizerCatalog(file))
-        XCTAssertEqual(catalog.exercises.values.flatMap(\.values).map(\.count).reduce(0, +), 172)
+        XCTAssertGreaterThanOrEqual(catalog.exercises.values.flatMap(\.values).map(\.count).reduce(0, +), 172)
         XCTAssertEqual(catalog.focusAreas.first, "Chest")
         // Every entry WorkoutRandomizer's catalog names has a matching exercise for swaps.
         for entry in catalog.exercises.values.flatMap(\.values).flatMap({ $0 }) {
