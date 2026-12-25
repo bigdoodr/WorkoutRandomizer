@@ -1,7 +1,7 @@
 {
   "format": 1,
   "minFormat": 1,
-  "revision": "2026-12-24.3",
+  "revision": "2026-12-25.1",
   "about": "Routines for Bodyweight WorkoutRandomizer (bwwr) and ExpandableExerciseTimer (eet). Edit by hand, bump the routine's revision when its steps change, then run fitness/_src/check_routines.py.",
   "routines": [
     {
@@ -2075,54 +2075,6 @@
       ]
     },
     {
-      "id": "sample-mobility-break",
-      "revision": 1,
-      "name": "Sample: Mobility Break",
-      "apps": [
-        "bwwr"
-      ],
-      "style": "timed",
-      "kind": "stretch",
-      "category": "Samples",
-      "description": "A sample routine for trying Browse and Add. Take it out of routines.json once you've added your own.",
-      "accent": "teal",
-      "icon": "figure.flexibility",
-      "steps": [
-        {
-          "exercise": "cat-cow-stretch",
-          "name": "Cat-Cow Stretch",
-          "seconds": 45,
-          "rest": 10,
-          "sides": 1,
-          "move": "move"
-        },
-        {
-          "exercise": "worlds-greatest-stretch",
-          "name": "World's Greatest Stretch",
-          "seconds": 30,
-          "rest": 10,
-          "sides": 2,
-          "move": "move"
-        },
-        {
-          "exercise": "pigeon-pose",
-          "name": "Pigeon Pose",
-          "seconds": 45,
-          "rest": 10,
-          "sides": 2,
-          "move": "hold"
-        },
-        {
-          "exercise": "childs-pose",
-          "name": "Child's Pose",
-          "seconds": 60,
-          "rest": 0,
-          "sides": 1,
-          "move": "hold"
-        }
-      ]
-    },
-    {
       "id": "hiit-1-to-1-circuit",
       "revision": 1,
       "name": "HIIT: 1-to-1 Circuit",
@@ -2886,46 +2838,6 @@
           "rest": 0,
           "sides": 1,
           "move": "move"
-        }
-      ]
-    },
-    {
-      "id": "sample-bodyweight-circuit",
-      "revision": 2,
-      "name": "Sample: Bodyweight Circuit",
-      "apps": [
-        "eet"
-      ],
-      "style": "sets",
-      "kind": "workout",
-      "series": "Samples",
-      "description": "A sample routine for trying Browse and Add. Take it out of routines.json once you've added your own.",
-      "accent": "teal",
-      "icon": "figure.strengthtraining.functional",
-      "steps": [
-        {
-          "exercise": "squats",
-          "name": "Bodyweight Squats",
-          "sets": 1,
-          "reps": 15,
-          "rest": 0,
-          "rounds": 3
-        },
-        {
-          "exercise": "push-ups",
-          "name": "Push-Ups",
-          "sets": 1,
-          "reps": 10,
-          "rest": 0,
-          "link": true
-        },
-        {
-          "exercise": "planks",
-          "name": "Planks",
-          "sets": 1,
-          "seconds": 30,
-          "rest": 60,
-          "link": true
         }
       ]
     },
