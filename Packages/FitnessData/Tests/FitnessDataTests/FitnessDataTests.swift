@@ -287,3 +287,58 @@ final class RealFileTests: XCTestCase {
         }
     }
 }
+
+// MARK: - Programs
+
+final class RoutineProgramTests: XCTestCase {
+    private func routine(_ id: String, _ name: String, series: String? = nil, group: String? = nil, credit: String? = nil) -> FeedRoutine {
+        FeedRoutine(id: id, name: name, apps: [.exerciseTimer], style: .sets, series: series, group: group,
+                    credit: credit.flatMap { try? JSONDecoder().decode(Credit.self, from: Data(#"{"name":"\#($0)"}"#.utf8)) }, steps: [FeedStep(name: "Squat", sets: 3, reps: 10)])
+    }
+
+    func testProgramsGroupSeriesInFileOrder() {
+        let programs = RoutineProgram.programs(in: [
+            routine("a1", "Bro Split: Day 1: Legs", series: "Set for Set Bro Split", group: "Weekly Splits", credit: "Set For Set"),
+            routine("solo", "Best Ab Workout", group: "At Home", credit: "Athlean-X"),
+            routine("a2", "Bro Split: Day 2: Chest", series: "Set for Set Bro Split", group: "Weekly Splits", credit: "Set For Set"),
+        ])
+        XCTAssertEqual(programs.map(\.title), ["Bro Split", "Best Ab Workout"])
+        XCTAssertEqual(programs.map(\.routines.count), [2, 1])
+        XCTAssertEqual(programs.map(\.group), ["Weekly Splits", "At Home"])
+        XCTAssertEqual(programs[0].shortNames, ["a1": "Day 1: Legs", "a2": "Day 2: Chest"])
+        XCTAssertEqual(programs[1].shortNames, ["solo": "Best Ab Workout"])
+        XCTAssertTrue(programs[0].matches("set for chest"))
+        XCTAssertFalse(programs[0].matches("bro abs"))
+        XCTAssertTrue(programs[0].matches("  "))
+    }
+
+    func testTitleKeepsASeriesThatIsOnlyItsMaker() {
+        XCTAssertEqual(RoutineProgram.title("Athlean-X", source: "Athlean-X"), "Athlean-X")
+        XCTAssertEqual(RoutineProgram.title("Classic 5×5", source: nil), "Classic 5×5")
+    }
+
+    func testShortNames() {
+        func short(_ names: String...) -> [String] { RoutineProgram.shortened(names) }
+        XCTAssertEqual(short("12-Week Muscle Gain Wk 1-4: Chest", "12-Week Muscle Gain Wk 5-8: Legs"), ["Wk 1-4: Chest", "Wk 5-8: Legs"])
+        XCTAssertEqual(short("Recording Day 1: Push", "Recording Day 2: Pull"), ["Day 1: Push", "Day 2: Pull"])
+        XCTAssertEqual(short("Full Body Plan: Workout A", "Full Body Plan: Workout B"), ["Workout A", "Workout B"])
+        XCTAssertEqual(short("Push Pull Legs: Push A", "Push Pull Legs Strength: Push"), ["Push A", "Strength: Push"])
+        XCTAssertEqual(short("Heavy Duty: A", "Mentzer Way: B"), ["Heavy Duty: A", "Mentzer Way: B"])
+        XCTAssertEqual(short("Same", "Same"), ["Same", "Same"])
+    }
+
+    /// Every program in the site's file, when the tests run beside a checkout of it.
+    func testEveryProgramInTheFileHasDistinctShortNames() throws {
+        guard let dir = ProcessInfo.processInfo.environment["FITNESS_V1_DIR"] else { throw XCTSkip("FITNESS_V1_DIR not set") }
+        let file = try JSONDecoder().decode(RoutineFile.self, from: Data(contentsOf: URL(fileURLWithPath: dir).appendingPathComponent("routines.json")))
+        XCTAssertFalse(file.groups.isEmpty)
+        for app in [FitnessApp.exerciseTimer, .workoutRandomizer] {
+            for program in RoutineProgram.programs(in: file.routines(for: app).filter { $0.builtInID(for: app) == nil }) {
+                let names = program.shortNames.values
+                XCTAssertEqual(Set(names).count, program.routines.count, program.title)
+                XCTAssertFalse(names.contains(""), program.title)
+                XCTAssertTrue(program.group.map(file.groups.contains) ?? false, "\(program.title) has no group")
+            }
+        }
+    }
+}

@@ -70,7 +70,7 @@ nonisolated struct SavedWorkoutRoutine: Identifiable, Codable {
     var feedID: String? = nil
     var feedRevision: Int? = nil
     /// The series this routine was added from in Browse Routines, e.g. "Set for Set HIIT".
-    /// The Saved tab gives each series its own section; see `RoutineFolders.seriesSection`.
+    /// The Saved tab lists each series as one program; see `RoutineFolders.seriesSection`.
     var series: String? = nil
 
     var accentColor: Color {
@@ -141,13 +141,18 @@ struct RoutineFolder: Identifiable {
     var isUncategorized: Bool { id == RoutineFolders.key(RoutineFolders.uncategorizedName) }
 }
 
-/// A series added from Browse Routines, listed as its own section in the Saved tab. Like a
-/// folder, it exists only while it has routines.
+/// A series added from Browse Routines, listed as one row under My Programs in the Saved tab.
+/// Like a folder, it exists only while it has routines.
 struct RoutineSeries: Identifiable {
     let name: String
     let routines: [SavedWorkoutRoutine]
 
     var id: String { RoutineFolders.key(name) }
+
+    /// Its program on the website, or nil when the file no longer has it.
+    func program(in programs: [RoutineProgram]) -> RoutineProgram? {
+        programs.first { $0.series.map { RoutineFolders.key($0) } == id }
+    }
 }
 
 enum RoutineFolders {
@@ -439,8 +444,7 @@ struct SavedRoutinesView: View {
     @State private var folderToRename: RoutineFolder?
     @State private var renameText = ""
     @State private var folderToDelete: RoutineFolder?
-    @State private var routineToMove: SavedWorkoutRoutine?
-    @State private var routineToExport: SavedWorkoutRoutine?
+    @State private var programToRemove: RoutineSeries?
     @State private var showingImporter = false
     @State private var showImportAlert = false
     @State private var importAlertTitle = ""
@@ -448,6 +452,8 @@ struct SavedRoutinesView: View {
 
     var body: some View {
         let grouped = RoutineFolders.folders(preloaded: PreloadedRoutines.all, user: store.routines)
+        let added = RoutineFolders.series(user: store.routines)
+        let programs = RoutineFeed.shared.programs
         List {
             // 3.0: finished sessions, the weekly streak and this week's totals.
             Section {
@@ -460,7 +466,7 @@ struct SavedRoutinesView: View {
             }
 
             // Routines added on the website (fitness/v1/routines.json). Browse them and tap Add
-            // to copy one into its series' section below (or My Routines if it has none).
+            // to copy one into its program below (or My Routines if it's in none).
             Section {
                 NavigationLink {
                     BrowseRoutinesView()
@@ -480,18 +486,26 @@ struct SavedRoutinesView: View {
                 }
             }
 
-            ForEach(RoutineFolders.series(user: store.routines)) { series in
-                Section(series.name) {
-                    ForEach(series.routines) { routine in
-                        SavedRoutineLink(
-                            routine: routine,
-                            isBuiltIn: false,
-                            onExport: { routineToExport = routine },
-                            onMove: { routineToMove = routine }
-                        )
+            if !added.isEmpty {
+                Section("My Programs") {
+                    ForEach(added) { series in
+                        let program = series.program(in: programs)
+                        NavigationLink {
+                            SavedProgramView(seriesID: series.id)
+                        } label: {
+                            ProgramRow(title: program?.title ?? series.name, source: program?.source,
+                                       count: series.routines.count, look: series.routines.first)
+                        }
+                        .contextMenu {
+                            Button(role: .destructive) {
+                                programToRemove = series
+                            } label: {
+                                Label("Remove Program", systemImage: "trash")
+                            }
+                        }
                     }
                     .onDelete { offsets in
-                        offsets.map { series.routines[$0].id }.forEach { store.delete(id: $0) }
+                        if let index = offsets.first { programToRemove = added[index] }
                     }
                 }
             }
@@ -528,7 +542,6 @@ struct SavedRoutinesView: View {
             }
         }
         .navigationTitle("Saved Routines")
-        .routineMovingAndExporting(moving: $routineToMove, exporting: $routineToExport)
         .toolbar {
 #if os(iOS)
             ToolbarItem(placement: .topBarLeading) {
@@ -588,6 +601,21 @@ struct SavedRoutinesView: View {
             Button("Delete \"\(folder.name)\" and \(folder.routines.count) routine\(folder.routines.count == 1 ? "" : "s")", role: .destructive) {
                 store.deleteCategory(folder.name)
             }
+        }
+        .confirmationDialog(
+            "Remove this program?",
+            isPresented: Binding(
+                get: { programToRemove != nil },
+                set: { if !$0 { programToRemove = nil } }
+            ),
+            titleVisibility: .visible,
+            presenting: programToRemove
+        ) { series in
+            Button("Remove \(series.routines.count) routine\(series.routines.count == 1 ? "" : "s")", role: .destructive) {
+                series.routines.forEach { store.delete(id: $0.id) }
+            }
+        } message: { _ in
+            Text("You can add it again from Browse Routines.")
         }
     }
 
@@ -714,17 +742,53 @@ struct SavedFolderView: View {
     }
 }
 
+/// The routines in one added program. Looked up by id on every render, like `SavedFolderView`.
+private struct SavedProgramView: View {
+    let seriesID: String
+    @State private var store = SavedRoutineStore.shared
+    @State private var routineToMove: SavedWorkoutRoutine?
+    @State private var routineToExport: SavedWorkoutRoutine?
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        let series = RoutineFolders.series(user: store.routines).first { $0.id == seriesID }
+        let program = series?.program(in: RoutineFeed.shared.programs)
+        let names = program?.shortNames ?? [:]
+        List {
+            ForEach(series?.routines ?? []) { routine in
+                SavedRoutineLink(
+                    routine: routine,
+                    title: routine.feedID.flatMap { names[$0] },
+                    isBuiltIn: false,
+                    onExport: { routineToExport = routine },
+                    onMove: { routineToMove = routine }
+                )
+            }
+        }
+        .navigationTitle(program?.title ?? series?.name ?? "Program")
+#if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+#endif
+        .onChange(of: series == nil) { _, isGone in
+            if isGone { dismiss() }
+        }
+        .routineMovingAndExporting(moving: $routineToMove, exporting: $routineToExport)
+    }
+}
+
 /// One saved routine's row: opens the routine, with Export, Change Folder and Delete on swipe
-/// and in the context menu. Shared by folders and the series sections.
+/// and in the context menu. Shared by folders and programs.
 private struct SavedRoutineLink: View {
     let routine: SavedWorkoutRoutine
+    /// Shown instead of the routine's name, without the part its program's names share.
+    var title: String?
     let isBuiltIn: Bool
     let onExport: () -> Void
     let onMove: () -> Void
 
     var body: some View {
         NavigationLink(destination: SavedRoutineDetailView(routine: routine)) {
-            RoutineRow(routine: routine)
+            RoutineRow(routine: routine, title: title, showsSource: title == nil)
         }
         .swipeActions(edge: .leading) {
             Button(action: onExport) {
@@ -916,6 +980,9 @@ struct SaveRoutinePromptView: View {
 
 struct RoutineRow: View {
     let routine: SavedWorkoutRoutine
+    /// Shown instead of the routine's name, e.g. without the part its program's names share.
+    var title: String?
+    var showsSource = true
 
     var body: some View {
         HStack(spacing: 14) {
@@ -929,16 +996,18 @@ struct RoutineRow: View {
                 }
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(routine.name)
+                Text(title ?? routine.name)
                     .font(.body)
                     .fontWeight(.medium)
                 HStack(spacing: 6) {
-                    Text(routine.source)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Text("·")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    if showsSource {
+                        Text(routine.source)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Text("·")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                     Text("\(routine.exercises.count) exercises")
                         .font(.caption)
                         .foregroundStyle(.secondary)

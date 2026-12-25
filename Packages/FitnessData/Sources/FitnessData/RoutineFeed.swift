@@ -5,22 +5,26 @@ public struct RoutineFile: VersionedFile, Codable, Equatable {
     public var format: Int
     public var minFormat: Int
     public var revision: String
+    /// The Browse Routines filters, in order. Empty in files from before there were any.
+    public var groups: [String]
     public var routines: [FeedRoutine]
 
-    enum CodingKeys: String, CodingKey { case format, minFormat, revision, routines }
+    enum CodingKeys: String, CodingKey { case format, minFormat, revision, groups, routines }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         format = try c.decode(Int.self, forKey: .format)
         minFormat = try c.decode(Int.self, forKey: .minFormat)
         revision = try c.decode(String.self, forKey: .revision)
+        groups = (try? c.decodeIfPresent([String].self, forKey: .groups)) ?? []
         routines = try c.decode(LossyArray<FeedRoutine>.self, forKey: .routines).elements
     }
 
-    public init(format: Int = 1, minFormat: Int = 1, revision: String, routines: [FeedRoutine]) {
+    public init(format: Int = 1, minFormat: Int = 1, revision: String, groups: [String] = [], routines: [FeedRoutine]) {
         self.format = format
         self.minFormat = minFormat
         self.revision = revision
+        self.groups = groups
         self.routines = routines
     }
 
@@ -48,6 +52,8 @@ public struct FeedRoutine: Codable, Equatable, Sendable, Identifiable {
     /// `workout`, `stretch`, `core` or `cardio`.
     public var kind: String?
     public var series: String?
+    /// The Browse Routines filter its program is under, one of the file's `groups`.
+    public var group: String?
     public var category: String?
     public var description: String?
     public var credit: Credit?
@@ -58,7 +64,7 @@ public struct FeedRoutine: Codable, Equatable, Sendable, Identifiable {
     public var steps: [FeedStep]
 
     enum CodingKeys: String, CodingKey {
-        case id, revision, name, apps, style, kind, series, category, description, credit, accent, icon, builtIn, steps
+        case id, revision, name, apps, style, kind, series, group, category, description, credit, accent, icon, builtIn, steps
     }
 
     public init(from decoder: Decoder) throws {
@@ -71,6 +77,7 @@ public struct FeedRoutine: Codable, Equatable, Sendable, Identifiable {
         style = try c.decode(RoutineStyle.self, forKey: .style)
         kind = try c.decodeIfPresent(String.self, forKey: .kind)
         series = try c.decodeIfPresent(String.self, forKey: .series)
+        group = try c.decodeIfPresent(String.self, forKey: .group)
         category = try c.decodeIfPresent(String.self, forKey: .category)
         description = try c.decodeIfPresent(String.self, forKey: .description)
         credit = try? c.decodeIfPresent(Credit.self, forKey: .credit)
@@ -83,7 +90,7 @@ public struct FeedRoutine: Codable, Equatable, Sendable, Identifiable {
     }
 
     public init(id: String, revision: Int = 1, name: String, apps: [FitnessApp], style: RoutineStyle,
-                kind: String? = nil, series: String? = nil, category: String? = nil, description: String? = nil,
+                kind: String? = nil, series: String? = nil, group: String? = nil, category: String? = nil, description: String? = nil,
                 credit: Credit? = nil, accent: String? = nil, icon: String? = nil,
                 builtIn: [String: String]? = nil, steps: [FeedStep]) {
         self.id = id
@@ -93,6 +100,7 @@ public struct FeedRoutine: Codable, Equatable, Sendable, Identifiable {
         self.style = style
         self.kind = kind
         self.series = series
+        self.group = group
         self.category = category
         self.description = description
         self.credit = credit

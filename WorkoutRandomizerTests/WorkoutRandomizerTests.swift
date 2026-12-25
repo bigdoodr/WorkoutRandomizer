@@ -546,6 +546,16 @@ struct RoutineFeedTests {
         #expect(RoutineFeed.shared.browsable.allSatisfy { !builtInNames.contains($0.name) })
     }
 
+    @Test func anAddedSeriesFindsItsProgram() throws {
+        let programs = RoutineFeed.shared.programs
+        let program = try #require(programs.first { $0.series != nil })
+        let saved = try program.routines.map { try #require(SavedWorkoutRoutine(feed: $0)) }
+        let series = try #require(RoutineFolders.series(user: saved).first)
+        #expect(series.program(in: programs) == program)
+        #expect(series.routines.count == program.routines.count)
+        #expect(RoutineSeries(name: "Retired Plan", routines: []).program(in: programs) == nil)
+    }
+
     @Test func everyFeedRoutineConverts() {
         for routine in RoutineFeed.shared.routines {
             #expect(SavedWorkoutRoutine(feed: routine) != nil, "\(routine.name) can't be played here")

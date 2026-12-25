@@ -57,6 +57,9 @@ final class RoutineFeed {
         routines.filter { $0.builtInID(for: .workoutRandomizer) == nil && SavedWorkoutRoutine(feed: $0) != nil }
     }
 
+    /// The Browse screen's rows: a series, or a routine in none.
+    var programs: [RoutineProgram] { RoutineProgram.programs(in: browsable) }
+
     /// How many of those aren't in Saved yet.
     var notYetAddedCount: Int { browsable.filter { !isInSaved($0) }.count }
 
