@@ -21,6 +21,7 @@
 
 #if DEBUG
 import SwiftUI
+import FitnessData
 import AVFoundation
 import Observation
 #if canImport(UIKit)
@@ -374,7 +375,7 @@ final class ScreenshotMode {
         if let data = try? encoder.encode(favourites) { defaults.set(data, forKey: "favoriteExerciseNames_v1") }
 
         // Two of the user's own routines, in a folder.
-        if let data = try? encoder.encode(userRoutines()) { defaults.set(data, forKey: "userSavedRoutines_v1") }
+        if let data = try? encoder.encode(userRoutines() + (ProcessInfo.processInfo.arguments.contains("-seedPrograms") ? RoutineFeed.shared.programs.filter { $0.series != nil }.prefix(3).flatMap(\.routines).compactMap { SavedWorkoutRoutine(feed: $0) } : [])) { defaults.set(data, forKey: "userSavedRoutines_v1") }
 
         // About nine finished workouts over three weeks, one of them stopped early.
         try? WorkoutHistory.save(historyEntries(), to: historyURL)

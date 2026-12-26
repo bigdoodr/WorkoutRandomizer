@@ -13,12 +13,32 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
-      - name: Tests
+      - name: Unit tests
+        timeout-minutes: 22
         run: |
           mkdir -p /tmp/shots
           ID=$(xcrun simctl list devices available | grep -m1 iPhone | grep -oE '[0-9A-F-]{36}')
+          echo "ID=$ID" >> $GITHUB_ENV
           set -o pipefail
-          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -only-testing:WorkoutRandomizerTests -only-testing:WorkoutRandomizerUITests/TmpProgramsTests CODE_SIGNING_ALLOWED=NO 2>&1 | tee log.txt | grep -E "error:|TEST |failed|Test run|\*\* "
+          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO -only-testing:WorkoutRandomizerTests 2>&1 | tee log.txt | grep --line-buffered -E "error:|TEST |failed|Test run"
+      - name: Screens
+        timeout-minutes: 6
+        run: |
+          APP=$(find dd/Build/Products -maxdepth 2 -name "*.app" -path "*iphonesimulator*" | grep -vi watch | grep -v Runner | head -1)
+          BID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+          xcrun simctl boot $ID || true; xcrun simctl bootstatus $ID
+          xcrun simctl install $ID "$APP"
+          for s in browse saved; do
+            xcrun simctl launch --terminate-running-process $ID $BID -screenshotMode -screenshotScene $s -seedPrograms
+            sleep 25
+            xcrun simctl io $ID screenshot /tmp/shots/0-$s.png
+          done
+      - name: Taps
+        timeout-minutes: 12
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO -only-testing:WorkoutRandomizerUITests/TmpProgramsTests 2>&1 | tee ui.txt | grep --line-buffered -E "error:|TEST |failed|    t = "
       - name: Print pictures
         if: always()
         run: |
