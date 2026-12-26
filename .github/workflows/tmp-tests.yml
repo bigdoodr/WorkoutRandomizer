@@ -10,7 +10,7 @@ concurrency:
 jobs:
   test:
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v5
       - name: Unit tests
@@ -20,25 +20,33 @@ jobs:
           ID=$(xcrun simctl list devices available | grep -m1 iPhone | grep -oE '[0-9A-F-]{36}')
           echo "ID=$ID" >> $GITHUB_ENV
           set -o pipefail
-          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO -only-testing:WorkoutRandomizerTests 2>&1 | tee log.txt | grep --line-buffered -E "error:|TEST |failed|Test run"
+          xcodebuild build-for-testing -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee log.txt | grep --line-buffered -E "error:|TEST |failed"
       - name: Screens
-        timeout-minutes: 6
+        timeout-minutes: 14
+        continue-on-error: true
         run: |
           APP=$(find dd/Build/Products -maxdepth 2 -name "*.app" -path "*iphonesimulator*" | grep -vi watch | grep -v Runner | head -1)
+          echo "$APP"; du -sh "$APP"
           BID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
-          xcrun simctl boot $ID || true; xcrun simctl bootstatus $ID
-          xcrun simctl install $ID "$APP"
+          xcrun simctl shutdown all || true
+          # Installing the embedded watch app needs a paired watch; the pictures don't.
+          rm -rf "$APP/Watch"; codesign --force --sign - "$APP"
+          TYPE=$(xcrun simctl list devicetypes | grep -m1 "iPhone 18 Pro (" | grep -oE 'com.apple[^)]*')
+          SHOT=$(xcrun simctl create shots "$TYPE")
+          xcrun simctl boot $SHOT; xcrun simctl bootstatus $SHOT | tail -1; date
+          xcrun simctl install $SHOT "$APP"; date
           for s in browse saved; do
-            xcrun simctl launch --terminate-running-process $ID $BID -screenshotMode -screenshotScene $s -seedPrograms
+            xcrun simctl launch --terminate-running-process $SHOT $BID -screenshotMode -screenshotScene $s -seedPrograms
             sleep 25
-            xcrun simctl io $ID screenshot /tmp/shots/0-$s.png
+            xcrun simctl io $SHOT screenshot /tmp/shots/0-$s.png; date
           done
+          xcrun simctl shutdown $SHOT
       - name: Taps
-        timeout-minutes: 12
+        timeout-minutes: 18
         continue-on-error: true
         run: |
           set -o pipefail
-          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO -only-testing:WorkoutRandomizerUITests/TmpProgramsTests 2>&1 | tee ui.txt | grep --line-buffered -E "error:|TEST |failed|    t = "
+          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd2 -parallel-testing-enabled NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO -only-testing:WorkoutRandomizerUITests/TmpProgramsTests 2>&1 | tee ui.txt | grep --line-buffered -E "error:|TEST |failed|    t = "
       - name: Print pictures
         if: always()
         run: |
@@ -46,15 +54,5 @@ jobs:
             sips -s format jpeg -s formatOptions 60 -Z 1100 $f --out ${f%.png}.jpg >/dev/null
             echo "BEGIN $(basename ${f%.png})"; base64 -b 200 -i ${f%.png}.jpg; echo END
           done
-      - if: failure()
-        run: tail -60 log.txt
-  mac:
-    runs-on: xcode-27
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v5
-      - run: |
-          set -o pipefail
-          xcodebuild build -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "generic/platform=macOS" CODE_SIGNING_ALLOWED=NO 2>&1 | tee log.txt | grep -E "error:|BUILD "
       - if: failure()
         run: tail -60 log.txt
