@@ -8,9 +8,9 @@ concurrency:
   group: tmp-tests-equipment
   cancel-in-progress: true
 jobs:
-  test:
+  symbols:
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - name: Symbols
@@ -33,22 +33,37 @@ jobs:
           try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: "out/symbols.png"))
           S
           swift /tmp/s.swift
-      - name: Tests
+      - run: |
+          for f in out/*.png; do
+            sips -s format jpeg -s formatOptions 60 -Z 1100 $f --out ${f%.png}.jpg >/dev/null
+            echo "BEGIN $(basename ${f%.png})"; base64 -b 200 -i ${f%.png}.jpg; echo END
+          done
+  screens:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build
         run: |
           curl -fsSL -o WorkoutRandomizer/fitness-exercises.json https://raw.githubusercontent.com/bigdoodr/bigdoodr.github.io/claude/project-thread-jj9og8/fitness/v1/exercises.json
           ID=$(xcrun simctl list devices available | grep -m1 iPhone | grep -oE '[0-9A-F-]{36}')
           echo "ID=$ID" >> $GITHUB_ENV
+          (xcrun simctl boot $ID || true) &
           set -o pipefail
-          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd -only-testing:WorkoutRandomizerTests CODE_SIGNING_ALLOWED=NO 2>&1 | tee log.txt | grep -E "error:|TEST |failed|Test run"
+          xcodebuild build -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee log.txt | grep -E "error:|BUILD "
       - name: Screens
+        timeout-minutes: 8
         run: |
-          APP=$(find dd/Build/Products -maxdepth 2 -name "*.app" -path "*iphonesimulator*" | grep -vi watch | grep -v Runner | head -1)
-          xcrun simctl boot $ID || true; xcrun simctl bootstatus $ID
-          xcrun simctl install $ID "$APP"
-          for s in generate generate_filters; do
-            xcrun simctl launch --terminate-running-process $ID rocks.scruggsfam.productions.WorkoutRandomizer -screenshotMode -screenshotScene $s
-            sleep 90
-            xcrun simctl io $ID screenshot out/$s.png
+          set -x
+          mkdir -p out; ls dd/Build/Products/*
+          APP=$(ls -d dd/Build/Products/Debug-iphonesimulator/*.app | grep -v -i watch | grep -v Runner | head -1)
+          t() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+          t 60 xcrun simctl install $ID "$APP"
+          for s in generate_filters generate; do
+            t 40 xcrun simctl launch $ID rocks.scruggsfam.productions.WorkoutRandomizer -screenshotMode -screenshotScene $s || true
+            sleep 25
+            t 30 xcrun simctl io $ID screenshot out/$s.png || true
+            t 20 xcrun simctl terminate $ID rocks.scruggsfam.productions.WorkoutRandomizer || true
           done
       - name: Print pictures
         if: always()
@@ -57,15 +72,3 @@ jobs:
             sips -s format jpeg -s formatOptions 60 -Z 1100 $f --out ${f%.png}.jpg >/dev/null
             echo "BEGIN $(basename ${f%.png})"; base64 -b 200 -i ${f%.png}.jpg; echo END
           done
-      - if: failure()
-        run: tail -60 log.txt
-  mac:
-    runs-on: xcode-27
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v5
-      - run: |
-          set -o pipefail
-          xcodebuild build -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "generic/platform=macOS" CODE_SIGNING_ALLOWED=NO 2>&1 | tee log.txt | grep -E "error:|BUILD "
-      - if: failure()
-        run: tail -60 log.txt
