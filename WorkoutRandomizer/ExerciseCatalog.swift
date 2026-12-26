@@ -1,7 +1,7 @@
 // ExerciseCatalog.swift
 // Manages the exercise catalog. It comes from the site's exercise database,
 // fitness/v1/exercises.json, through the shared FitnessData package: the copy bundled in the
-// app, the last download, and a fresh check at most once a day. When new exercises/videos are
+// app, the last download, and a fresh check at launch, at most once an hour. When new exercises/videos are
 // added to the site, the app picks them up automatically.
 //
 // The old catalog file (/exercises.json, bundled as exercises.json) is kept only as a last
@@ -154,7 +154,9 @@ final class ExerciseCatalog {
     /// The site's exercise database, read through the shared package.
     private static let databaseFile = RemoteFile<ExerciseFile>(
         fileName: "exercises.json",
-        bundledData: { Bundle.main.url(forResource: "fitness-exercises", withExtension: "json").flatMap { try? Data(contentsOf: $0) } }
+        bundledData: { Bundle.main.url(forResource: "fitness-exercises", withExtension: "json").flatMap { try? Data(contentsOf: $0) } },
+        // An unchanged file costs one small request, so new exercises can show up the same day.
+        minimumInterval: 60 * 60
     )
 
     private init() {
