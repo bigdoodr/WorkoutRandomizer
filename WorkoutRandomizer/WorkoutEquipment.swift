@@ -24,8 +24,8 @@ nonisolated struct WorkoutEquipment: Identifiable, Equatable, Sendable {
         WorkoutEquipment(id: "Pull-Up Bar", title: "Pull-Up Bar", icon: "figure.play"),
         WorkoutEquipment(id: "Resistance Band", title: "Bands", icon: "lasso"),
         WorkoutEquipment(id: "Ab Roller", title: "Ab Roller", icon: "circle.dotted.circle"),
-        WorkoutEquipment(id: "Exercise Ball", title: "Exercise Ball", icon: "figure.pilates"),
-        WorkoutEquipment(id: "Slam Ball", title: "Slam Ball", icon: "circle.fill"),
+        WorkoutEquipment(id: "Exercise Ball", title: "Exercise Ball", icon: "circle.fill"),
+        WorkoutEquipment(id: "Slam Ball", title: "Slam Ball", icon: "basketball.fill"),
         WorkoutEquipment(id: "Jump Rope", title: "Jump Rope", icon: "figure.jumprope"),
     ]
 
