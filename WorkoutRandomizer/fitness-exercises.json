@@ -1,7 +1,7 @@
 {
  "format": 1,
  "minFormat": 1,
- "revision": "2026-12-23.1",
+ "revision": "2026-12-26.6",
  "credits": [
   "free-exercise-db (github.com/yuhonas/free-exercise-db), released into the public domain under the Unlicense"
  ],
@@ -20,9 +20,11 @@
  "workoutRandomizer": {
   "focusAreas": [
    "Chest",
+   "Back",
    "Legs",
    "Legs: Strength",
    "Shoulders",
+   "Biceps",
    "Triceps",
    "Glutes",
    "Core",
@@ -221,8 +223,8 @@
   },
   {
    "id": "medicine-ball",
-   "name": "Medicine Ball",
-   "kind": "weight"
+   "name": "Medicine or Slam Ball",
+   "kind": "gear"
   },
   {
    "id": "ab-wheel",
@@ -267,6 +269,11 @@
   {
    "id": "landmine",
    "name": "Landmine (barbell)",
+   "kind": "weight"
+  },
+  {
+   "id": "gym-machine",
+   "name": "Gym Machine",
    "kind": "weight"
   }
  ],
@@ -552,6 +559,84 @@
    "variationOf": null,
    "video": "/resources/OneAndAHalfBottomedOutSquats.mp4",
    "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Legs: Strength"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Legs: Strength",
+      "Medium"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "1-rep-adductor-slides",
+   "name": "1½ Rep Adductor Slides",
+   "pattern": "lunge",
+   "primary": [
+    "adductors"
+   ],
+   "secondary": [
+    "glutes",
+    "quads"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Set up as for adductor slides, on a smooth floor in socks or with a towel.",
+    "Slide one foot out into a side lunge, then pull it halfway back in.",
+    "Slide out again, then pull it all the way in. That's one rep.",
+    "Finish your reps, then switch sides."
+   ],
+   "variationOf": "adductor-slides",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/bodyweight-leg-workout-no-equipment"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "1-rep-jane-fondas",
+   "name": "1½ Rep Jane Fondas",
+   "aliases": [
+    "1½ Rep Side-Lying Leg Raises"
+   ],
+   "pattern": "hip-abduction",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [],
+   "equipment": [],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Lie on your side with your legs straight and your hips stacked.",
+    "Lift your top leg all the way up, then lower it halfway.",
+    "Lift it back to the top, then lower all the way. That's one rep.",
+    "Finish your reps, then switch sides."
+   ],
+   "variationOf": "jane-fondas",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/bodyweight-leg-workout-no-equipment"
+   },
    "apps": [
     "eet",
     "bwwr"
@@ -909,6 +994,38 @@
    ]
   },
   {
+   "id": "adductor-slides",
+   "name": "Adductor Slides",
+   "pattern": "lunge",
+   "primary": [
+    "adductors"
+   ],
+   "secondary": [
+    "glutes",
+    "quads"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Stand on a smooth floor in socks, or with a towel under one foot.",
+    "Slide that foot out to the side as you bend your other knee into a side lunge.",
+    "Keep your chest up and your sliding leg straight.",
+    "Pull the foot back in with your inner thigh. Finish your reps, then switch sides."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/bodyweight-leg-workout-no-equipment"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "air-ball-ankle-juggle-run",
    "name": "Air Ball Ankle Juggle Run",
    "pattern": "cardio",
@@ -948,6 +1065,47 @@
    "apps": [
     "eet",
     "bwwr"
+   ]
+  },
+  {
+   "id": "air-bike",
+   "name": "Air Bike",
+   "aliases": [
+    "Assault Bike",
+    "Fan Bike"
+   ],
+   "pattern": "cardio",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings",
+    "front-delts",
+    "lats"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the seat so your knee stays slightly bent at the bottom of the pedal stroke.",
+    "Push and pull the handles as you pedal.",
+    "Keep your chest up and your abs tight.",
+    "Ride hard for the interval, then ease off."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "high-knees",
+     "when": "no bike"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
    ]
   },
   {
@@ -1095,6 +1253,43 @@
    ],
    "variationOf": "db-hammer-curls",
    "video": "/resources/AltDBHammerCurls.mp4",
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "alternating-db-step-ups",
+   "name": "Alternating DB Step Ups",
+   "pattern": "lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves"
+   ],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Stand holding a dumbbell at each side, facing a bench or box.",
+    "Put one foot on it and push through that heel to stand up tall, driving your other knee up in front of you.",
+    "Step back down with control until both feet are on the floor.",
+    "Lead with the other foot on the next rep, and keep switching sides."
+   ],
+   "variationOf": "db-step-ups",
+   "swaps": [
+    {
+     "to": "box-step-ups",
+     "when": "no dumbbells"
+    }
+   ],
+   "video": "/resources/AlternatingDBStepUps.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -1357,7 +1552,21 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Back"
+    ],
+    "levels": [
+     "beginner"
+    ],
+    "listedUnder": [
+     [
+      "Back",
+      "Beginner"
+     ]
+    ]
+   }
   },
   {
    "id": "ankle-circles",
@@ -1454,6 +1663,35 @@
    ]
   },
   {
+   "id": "archer-push-ups",
+   "name": "Archer Push-Ups",
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front-delts",
+    "core"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start in a push-up position with your hands much wider than your shoulders.",
+    "Lower toward one hand while the other arm straightens out to the side.",
+    "Press back up to the middle.",
+    "Lower toward the other hand on the next rep."
+   ],
+   "variationOf": "push-ups",
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "arm-circles",
    "name": "Arm Circles",
    "pattern": "mobility",
@@ -1502,6 +1740,122 @@
     "eet",
     "bwwr"
    ]
+  },
+  {
+   "id": "back-and-shoulder-stretch",
+   "name": "Back and Shoulder Stretch",
+   "pattern": "stretch",
+   "primary": [
+    "mid-back",
+    "rotator-cuff"
+   ],
+   "secondary": [
+    "lats",
+    "obliques"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Kneel with your right foot flat in front, holding a broomstick in your right hand with the stick behind that upper arm.",
+    "Rest the low end of the stick against the inside of your front thigh, and ease the thigh forward to turn your arm out.",
+    "Reach across with your left hand and hook it onto your right hand.",
+    "Turn and lean back gently, hold, then switch sides."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/4-stretches-you-should-be-doing-every-morning"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "back-extensions",
+   "name": "Back Extensions",
+   "aliases": [
+    "Back Extension"
+   ],
+   "pattern": "back-extension",
+   "primary": [
+    "lower-back",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lock your feet into a back extension bench with the pad just below your hips.",
+    "Cross your arms over your chest and hinge down with a flat back.",
+    "Squeeze your glutes to lift until your body is in a straight line.",
+    "Stop there; don't arch past it."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "supermans",
+     "when": "no back extension bench"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "supine-elbow-press",
+   "name": "Back Widows",
+   "aliases": [
+    "Supine Elbow Press"
+   ],
+   "pattern": "pull-horizontal",
+   "primary": [
+    "mid-back",
+    "rear-delts"
+   ],
+   "secondary": [
+    "traps"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your knees bent and your elbows bent at your sides.",
+    "Drive your elbows into the floor to lift your upper back and chest.",
+    "Squeeze your shoulder blades together at the top.",
+    "Lower slowly."
+   ],
+   "variationOf": null,
+   "video": "/resources/SupineElbowPress.mp4",
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Back"
+    ],
+    "levels": [
+     "beginner"
+    ],
+    "listedUnder": [
+     [
+      "Back",
+      "Beginner"
+     ]
+    ]
+   }
   },
   {
    "id": "backward-7s",
@@ -1572,11 +1926,29 @@
    "tags": [
     "Conditioning"
    ],
-   "video": null,
+   "video": "/resources/BallSlam.mp4",
    "source": "casey",
    "apps": [
-    "eet"
-   ]
+    "eet",
+    "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Cardio"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Cardio",
+      "Medium"
+     ]
+    ],
+    "equipment": [
+     "Slam Ball"
+    ]
+   }
   },
   {
    "id": "band-crossover-pushups",
@@ -1606,7 +1978,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Chest"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Chest",
+      "Hard"
+     ]
+    ],
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
   },
   {
    "id": "band-overhead-press",
@@ -1639,7 +2028,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Shoulders"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Shoulders",
+      "Medium"
+     ]
+    ],
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
   },
   {
    "id": "banded-overhead-tricep-extensions",
@@ -1709,7 +2115,7 @@
      "when": "no barbell"
     }
    ],
-   "video": null,
+   "video": "/resources/BarbellBackSquats.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -1781,6 +2187,47 @@
    "swaps": [
     {
      "to": "db-curls",
+     "when": "no barbell"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "barbell-clean-and-press",
+   "name": "Barbell Clean and Press",
+   "aliases": [
+    "Clean and Press"
+   ],
+   "pattern": "push-vertical",
+   "primary": [
+    "front-delts",
+    "glutes"
+   ],
+   "secondary": [
+    "quads",
+    "hamstrings",
+    "traps",
+    "triceps"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start with the bar on the floor, feet hip width, back flat.",
+    "Drive up and pull the bar close to your body, then catch it on the front of your shoulders.",
+    "Brace and press it overhead.",
+    "Lower it to your shoulders, then to the floor."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-push-press",
      "when": "no barbell"
     }
    ],
@@ -1911,6 +2358,45 @@
    ]
   },
   {
+   "id": "barbell-decline-bench-press",
+   "name": "Barbell Decline Bench Press",
+   "aliases": [
+    "Decline Barbell Press"
+   ],
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front-delts"
+   ],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Hook your feet into a decline bench and lie back.",
+    "Unrack the bar and hold it over your lower chest.",
+    "Lower it to your lower chest with your elbows slightly tucked.",
+    "Press back up. Use a spotter if you can."
+   ],
+   "variationOf": "barbell-bench-press",
+   "swaps": [
+    {
+     "to": "db-decline-bench-press",
+     "when": "no barbell"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "barbell-drag-curls",
    "name": "Barbell Drag Curls",
    "pattern": "curl",
@@ -2025,6 +2511,78 @@
    ]
   },
   {
+   "id": "barbell-preacher-curls",
+   "name": "Barbell Preacher Curls",
+   "aliases": [
+    "Preacher Curl",
+    "Preacher Curls",
+    "EZ-Bar Preacher Curl"
+   ],
+   "pattern": "curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "forearms"
+   ],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Rest the backs of your upper arms on a preacher bench and hold a straight or EZ bar underhand.",
+    "Curl the bar up without lifting your elbows.",
+    "Squeeze at the top.",
+    "Lower slowly until your arms are nearly straight."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-preacher-curls",
+     "when": "no barbell"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "barbell-reverse-wrist-curls",
+   "name": "Barbell Reverse Wrist Curls",
+   "aliases": [
+    "Reverse Wrist Curl",
+    "Reverse Wrist Curls"
+   ],
+   "pattern": "grip",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit with your forearms on your thighs or a bench, palms down, wrists just past the edge.",
+    "Let the bar lower your knuckles toward the floor.",
+    "Lift the backs of your hands as high as you can.",
+    "Lower slowly. Go lighter than for wrist curls."
+   ],
+   "variationOf": "barbell-wrist-curls",
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "barbell-rows",
    "name": "Barbell Rows",
    "aliases": [
@@ -2093,6 +2651,77 @@
      "when": "no barbell"
     }
    ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "barbell-upright-rows",
+   "name": "Barbell Upright Rows",
+   "aliases": [
+    "Upright Row",
+    "Barbell Upright Row"
+   ],
+   "pattern": "shoulder-raise",
+   "primary": [
+    "side-delts",
+    "traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Hold the bar in front of your thighs with your hands about shoulder width or a little wider.",
+    "Pull it up close to your body, leading with your elbows.",
+    "Stop when your elbows reach shoulder height.",
+    "Lower slowly."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-high-pull",
+     "when": "no barbell"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "barbell-wrist-curls",
+   "name": "Barbell Wrist Curls",
+   "aliases": [
+    "Wrist Curl",
+    "Wrist Curls"
+   ],
+   "pattern": "grip",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit with your forearms on your thighs or a bench, palms up, wrists just past the edge.",
+    "Let the bar roll down toward your fingers.",
+    "Curl it back up by bending your wrists.",
+    "Pause and lower slowly."
+   ],
+   "variationOf": null,
    "video": null,
    "source": "casey",
    "apps": [
@@ -2190,6 +2819,44 @@
    "apps": [
     "eet",
     "bwwr"
+   ]
+  },
+  {
+   "id": "belt-squats",
+   "name": "Belt Squats",
+   "aliases": [
+    "Belt Squat"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Clip the weight to a belt around your hips and stand on the platform with your feet about shoulder width.",
+    "Release the safety and sit straight down, keeping your chest up.",
+    "Go to parallel or a little below.",
+    "Drive up through your whole foot."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-goblet-squats",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
    ]
   },
   {
@@ -2366,6 +3033,89 @@
    ]
   },
   {
+   "id": "plank-cross-body-knee-slides",
+   "name": "Black Widow Knee Slides",
+   "aliases": [
+    "Plank Cross-Body Knee Slides",
+    "High Plank Cross-Body Knee Slides"
+   ],
+   "pattern": "core-stability",
+   "primary": [
+    "core",
+    "obliques"
+   ],
+   "secondary": [
+    "hip-flexors",
+    "shoulders"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start in a high plank, on your hands, with your body in a straight line.",
+    "Drive one knee across your body toward the opposite elbow, sliding the foot along the floor.",
+    "Keep your hips low and your shoulders over your hands.",
+    "Return to the plank. Alternate sides."
+   ],
+   "variationOf": null,
+   "video": "/resources/HighPlankKneeSlides.mp4",
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Core",
+      "Medium"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bodyweight-hamstring-rdls",
+   "name": "Bodyweight Hamstring RDLs",
+   "aliases": [
+    "Bodyweight RDLs",
+    "Bodyweight Romanian Deadlifts"
+   ],
+   "pattern": "hinge",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "glutes",
+    "lower-back"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand with your feet hip width apart and your knees soft.",
+    "Push your hips back and lower your torso just past parallel, reaching your fingertips toward the floor.",
+    "Keep your back flat and feel your hamstrings stretch.",
+    "Pull yourself back up with your hamstrings."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/bodyweight-leg-workout-no-equipment"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "bodyweight-side-lateral-raises",
    "name": "Bodyweight Side Lateral Raises",
    "aliases": [
@@ -2394,7 +3144,22 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Shoulders"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Shoulders",
+      "Medium"
+     ]
+    ],
+    "singleSided": true
+   }
   },
   {
    "id": "bodyweight-sliding-pulldowns",
@@ -2419,6 +3184,53 @@
    "variationOf": null,
    "video": "/resources/BodyweightSlidingPulldowns.mp4",
    "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Back"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Back",
+      "Medium"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bodyweight-swings",
+   "name": "Bodyweight Swings",
+   "pattern": "hinge",
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "quads",
+    "lower-back"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand with your feet hip width apart, or a little wider.",
+    "Push your hips back and let your arms swing between your legs, as if holding a kettlebell.",
+    "Snap your hips forward and let your arms swing up to chest height.",
+    "Squeeze your glutes at the top and keep a quick rhythm."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/bodyweight-leg-workout-no-equipment"
+   },
    "apps": [
     "eet",
     "bwwr"
@@ -2479,6 +3291,47 @@
    "apps": [
     "eet",
     "bwwr"
+   ]
+  },
+  {
+   "id": "box-squats",
+   "name": "Box Squats",
+   "aliases": [
+    "Box Squat"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "barbell",
+    "squat-rack",
+    "box"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set a sturdy box behind you at about parallel height and take the bar on your upper back.",
+    "Sit back under control until you're on the box, without dropping onto it.",
+    "Pause briefly and stay tight.",
+    "Drive your hips forward and stand up."
+   ],
+   "variationOf": "barbell-back-squats",
+   "swaps": [
+    {
+     "to": "single-leg-box-squats",
+     "when": "no barbell"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
    ]
   },
   {
@@ -2656,6 +3509,43 @@
     "extraCategories": [
      "Cardio"
     ]
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "brock-shuffle",
+   "name": "Brock Shuffle",
+   "aliases": [
+    "Explosive Kick-Through Push-Ups"
+   ],
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "obliques",
+    "front-delts"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lower into a push-up.",
+    "Push up hard and twist, kicking your bottom leg through and out to the side.",
+    "Balance on one straight arm for a moment.",
+    "Twist back down into the next push-up and go the other way."
+   ],
+   "variationOf": "push-ups",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/the-perfect-push-up-workout-3-levels"
    },
    "apps": [
     "eet",
@@ -2886,6 +3776,40 @@
    ]
   },
   {
+   "id": "butterfly-sit-ups",
+   "name": "Butterfly Sit-Ups",
+   "aliases": [
+    "Arm Swing Sit-Ups"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your knees bent, feet flat and arms crossed over your chest.",
+    "Sit up as you swing your arms open and overhead.",
+    "Sit tall at the top.",
+    "Cross your arms again and lower slowly."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/abs-for-men/best-ab-workout-at-home"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "butterfly-stretch",
    "name": "Butterfly Stretch",
    "pattern": "stretch",
@@ -2966,6 +3890,58 @@
    "apps": [
     "eet",
     "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Triceps"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Triceps",
+      "Medium"
+     ]
+    ],
+    "equipment": [
+     "Chair/Box/Bench"
+    ]
+   }
+  },
+  {
+   "id": "cable-cross-body-triceps-extensions",
+   "name": "Cable Cross-Body Triceps Extensions",
+   "aliases": [
+    "Cable Cross-Body Triceps Extension",
+    "Cross-Cable Triceps Extension"
+   ],
+   "pattern": "elbow-extension",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the cables at about shoulder height and take the opposite cable in each hand, or do one arm at a time.",
+    "Start with your forearms crossed in front of your chest.",
+    "Straighten your arms down and out to your sides.",
+    "Squeeze, then return slowly."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
+   "apps": [
+    "eet"
    ]
   },
   {
@@ -2986,6 +3962,43 @@
     "Crunch down with your abs, bringing your elbows toward your knees, and twist slightly so one elbow goes toward the opposite knee.",
     "Hold for a count, rise up with your hips still, then twist to the other side on the next rep.",
     "To progress, add a second to the hold at the bottom each set, up to five seconds."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "cable-curls",
+   "name": "Cable Curls",
+   "aliases": [
+    "Cable Curl",
+    "Low Pulley Cable Curl"
+   ],
+   "pattern": "curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis"
+   ],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand facing a low cable and hold the bar underhand.",
+    "Keep your elbows at your sides and curl the bar up.",
+    "Squeeze at the top.",
+    "Lower slowly, keeping tension on the cable."
    ],
    "variationOf": null,
    "video": null,
@@ -3027,6 +4040,83 @@
    ],
    "variationOf": null,
    "video": "/resources/CableFacePulls.mp4",
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "cable-hammer-curls",
+   "name": "Cable Hammer Curls",
+   "aliases": [
+    "Cable Hammer Curl",
+    "Rope Biceps Curl"
+   ],
+   "pattern": "curl",
+   "primary": [
+    "brachialis",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Attach a rope to a low cable and hold it with your palms facing each other.",
+    "Keep your elbows at your sides and curl the rope up.",
+    "Squeeze at the top.",
+    "Lower slowly."
+   ],
+   "variationOf": "cable-curls",
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "cable-high-pulls",
+   "name": "Cable High Pulls",
+   "aliases": [
+    "Rope High Pull",
+    "Cable High Pull"
+   ],
+   "pattern": "shoulder-raise",
+   "primary": [
+    "rear-delts",
+    "traps"
+   ],
+   "secondary": [
+    "side-delts",
+    "mid-back"
+   ],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Attach a rope to a low cable and hold an end in each hand.",
+    "Stand tall and pull the rope up toward your upper chest.",
+    "Drive your elbows high and back, and pull the rope apart at the top.",
+    "Lower slowly."
+   ],
+   "variationOf": "db-high-pull",
+   "video": null,
    "source": "casey",
    "alternatives": [
     [
@@ -3081,6 +4171,44 @@
    ]
   },
   {
+   "id": "cable-preacher-curls",
+   "name": "Cable Preacher Curls",
+   "aliases": [
+    "Cable Preacher Curl"
+   ],
+   "pattern": "curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis"
+   ],
+   "equipment": [
+    "cable-machine",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set a preacher bench in front of a low cable and rest the backs of your upper arms on it.",
+    "Curl the bar up without lifting your elbows.",
+    "Squeeze at the top.",
+    "Lower slowly, keeping tension on the cable."
+   ],
+   "variationOf": "barbell-preacher-curls",
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band",
+     "bench"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "cable-pull-through",
    "name": "Cable Pull Through",
    "pattern": "hinge",
@@ -3114,6 +4242,81 @@
     "name": "BarBend",
     "url": "https://barbend.com/cable-pull-through/"
    },
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "cable-romanian-deadlifts",
+   "name": "Cable Romanian Deadlifts",
+   "aliases": [
+    "Cable Romanian Deadlift"
+   ],
+   "pattern": "hinge",
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower-back"
+   ],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand facing a low cable and hold the bar or rope with straight arms.",
+    "Step back until there's tension on the cable.",
+    "Push your hips back with soft knees and a flat back until you feel your hamstrings stretch.",
+    "Drive your hips forward to stand tall."
+   ],
+   "variationOf": "db-romanian-deadlift",
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "cable-y-raises",
+   "name": "Cable Y-Raises",
+   "aliases": [
+    "Cable Y-Raise"
+   ],
+   "pattern": "shoulder-raise",
+   "primary": [
+    "side-delts",
+    "mid-back"
+   ],
+   "secondary": [
+    "rear-delts",
+    "front-delts"
+   ],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand between two low cables, or facing one, holding a handle in each hand.",
+    "With nearly straight arms, raise your hands up and out into a Y.",
+    "Pause with your shoulder blades pulled down.",
+    "Lower slowly."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
    "apps": [
     "eet"
    ]
@@ -3275,6 +4478,45 @@
    ]
   },
   {
+   "id": "chest-supported-t-bar-rows",
+   "name": "Chest-Supported T-Bar Rows",
+   "aliases": [
+    "Chest-Supported T-Bar Row"
+   ],
+   "pattern": "pull-horizontal",
+   "primary": [
+    "mid-back",
+    "lats"
+   ],
+   "secondary": [
+    "rear-delts",
+    "biceps"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie chest down on the pad of a T-bar row machine and grip the handles.",
+    "Let your arms hang to a full stretch.",
+    "Pull your elbows back and squeeze your shoulder blades together.",
+    "Lower slowly, keeping your chest on the pad."
+   ],
+   "variationOf": "landmine-row",
+   "swaps": [
+    {
+     "to": "chest-supported-rows",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "childs-pose",
    "name": "Child's Pose",
    "pattern": "stretch",
@@ -3400,7 +4642,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Back"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Back",
+      "Hard"
+     ]
+    ],
+    "equipment": [
+     "Pull-Up Bar"
+    ]
+   }
   },
   {
    "id": "clamshells",
@@ -3600,7 +4859,21 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Chest"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Chest",
+      "Hard"
+     ]
+    ]
+   }
   },
   {
    "id": "copenhagen-plank",
@@ -3745,7 +5018,25 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core",
+     "Cardio"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Core",
+      "Medium"
+     ]
+    ],
+    "extraCategories": [
+     "Cardio"
+    ]
+   }
   },
   {
    "id": "crescent-tucks",
@@ -4179,6 +5470,44 @@
    ]
   },
   {
+   "id": "db-arnold-press",
+   "name": "DB Arnold Press",
+   "aliases": [
+    "Arnold Press"
+   ],
+   "pattern": "push-vertical",
+   "primary": [
+    "front-delts",
+    "side-delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Hold the dumbbells in front of your shoulders with your palms facing you.",
+    "Open your elbows out as you press, turning your palms forward.",
+    "Finish with your arms straight overhead.",
+    "Reverse the turn as you lower."
+   ],
+   "variationOf": "db-overhead-press",
+   "swaps": [
+    {
+     "to": "pike-push-ups",
+     "when": "no dumbbells"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "db-banded-skullcrusher-combo",
    "name": "DB Banded Skullcrusher Combo",
    "pattern": "elbow-extension",
@@ -4312,6 +5641,39 @@
    ]
   },
   {
+   "id": "db-concentration-curls",
+   "name": "DB Concentration Curls",
+   "aliases": [
+    "Concentration Curl",
+    "Concentration Curls"
+   ],
+   "pattern": "curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis"
+   ],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Sit on a bench with your knees apart and one elbow braced against your inner thigh.",
+    "Curl the dumbbell toward your shoulder without moving your upper arm.",
+    "Squeeze at the top.",
+    "Lower slowly, finish your reps, then switch arms."
+   ],
+   "variationOf": "db-curls",
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "db-crush-grip-squats",
    "name": "DB Crush Grip Squats",
    "pattern": "squat",
@@ -4334,6 +5696,42 @@
    "variationOf": null,
    "video": null,
    "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "db-curl-trifecta",
+   "name": "DB Curl Trifecta",
+   "aliases": [
+    "DB 3-Position Curls"
+   ],
+   "pattern": "curl",
+   "primary": [
+    "biceps",
+    "brachialis"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Use one arm at a time and rotate through three curls, 8 reps of each.",
+    "First: curl across your body with your palm up.",
+    "Second: curl across your body with your palm down.",
+    "Third: curl with your forearm turned out to the side, palm up. Switch arms."
+   ],
+   "variationOf": "db-curls",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/the-perfect-biceps-workout"
+   },
    "apps": [
     "eet"
    ]
@@ -4447,6 +5845,45 @@
    ]
   },
   {
+   "id": "db-decline-bench-press",
+   "name": "DB Decline Bench Press",
+   "aliases": [
+    "Decline Dumbbell Press"
+   ],
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front-delts"
+   ],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Hook your feet into a decline bench and lie back with the dumbbells at your chest.",
+    "Press them up over your lower chest.",
+    "Lower until your elbows are just below the bench.",
+    "Press back up without banging the dumbbells together."
+   ],
+   "variationOf": "db-flat-bench-press",
+   "swaps": [
+    {
+     "to": "dips",
+     "when": "no decline bench"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "db-drag-curls",
    "name": "DB Drag Curls",
    "pattern": "curl",
@@ -4475,9 +5912,9 @@
    ]
   },
   {
-   "id": "db-drop-lunges",
-   "name": "DB Drop Lunges",
-   "pattern": "lunge",
+   "id": "db-drop-squats",
+   "name": "DB Drop Squats",
+   "pattern": "squat",
    "primary": [
     "quads",
     "glutes"
@@ -4490,19 +5927,25 @@
     "dumbbells"
    ],
    "level": null,
-   "unilateral": true,
+   "unilateral": false,
    "cues": [
-    "Hold dumbbells at your sides.",
-    "Step one leg back and behind the other, crossing into a curtsy-style lunge.",
-    "Lower until your front thigh is about parallel.",
-    "Drive back to standing. Do both sides."
+    "Hold one dumbbell upright by its top end with both hands, arms hanging.",
+    "Set your feet about shoulder width with your toes turned out.",
+    "Push your hips back and lower the dumbbell straight down toward the floor.",
+    "Pause at the bottom, then drive up."
    ],
-   "variationOf": null,
+   "variationOf": "db-squats",
+   "swaps": [
+    {
+     "to": "squats",
+     "when": "no dumbbells"
+    }
+   ],
    "video": null,
    "source": "casey",
    "credit": {
-    "name": "Muscle & Strength",
-    "url": "https://www.muscleandstrength.com/exercises/curtsy-lunge"
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/best-beginner-full-body-workout"
    },
    "apps": [
     "eet"
@@ -4634,6 +6077,44 @@
     "Squeeze your chest to bring the dumbbells back together above you."
    ],
    "variationOf": null,
+   "swaps": [
+    {
+     "to": "push-ups",
+     "when": "no dumbbells"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "db-floor-press",
+   "name": "DB Floor Press",
+   "aliases": [
+    "Floor Dumbbell Press"
+   ],
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on the floor with your knees bent and a dumbbell in each hand over your chest.",
+    "Lower until your upper arms rest lightly on the floor.",
+    "Pause for a moment without bouncing.",
+    "Press back up until your arms are straight."
+   ],
+   "variationOf": "db-flat-bench-press",
    "swaps": [
     {
      "to": "push-ups",
@@ -4885,6 +6366,44 @@
    ]
   },
   {
+   "id": "db-lying-leg-curls",
+   "name": "DB Lying Leg Curls",
+   "aliases": [
+    "Lying Dumbbell Leg Curl"
+   ],
+   "pattern": "leg-curl",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie face down on a bench with your knees at the edge and a dumbbell held upright between your feet.",
+    "Squeeze your feet together so the dumbbell can't slip.",
+    "Curl it up until your shins are nearly vertical.",
+    "Lower slowly, stopping before your legs are fully straight."
+   ],
+   "variationOf": "lying-leg-curls",
+   "swaps": [
+    {
+     "to": "slick-floor-bridge-hamstring-curls",
+     "when": "no dumbbells"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "db-lying-triceps-extensions",
    "name": "DB Lying Triceps Extensions",
    "pattern": "elbow-extension",
@@ -4933,6 +6452,37 @@
    ],
    "variationOf": null,
    "video": "/resources/DBNoMoCurls.mp4",
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "db-overhead-carry",
+   "name": "DB Overhead Carry",
+   "pattern": "carry",
+   "primary": [
+    "front-delts",
+    "core"
+   ],
+   "secondary": [
+    "side-delts",
+    "traps",
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Press a dumbbell in each hand overhead and lock your elbows.",
+    "Keep your ribs down and your arms by your ears.",
+    "Walk in slow, steady steps.",
+    "Lower the dumbbells to your shoulders before you put them down."
+   ],
+   "variationOf": "db-suitcase-carry",
+   "video": null,
    "source": "casey",
    "apps": [
     "eet"
@@ -5047,6 +6597,45 @@
     "name": "Healthline",
     "url": "https://www.healthline.com/health/fitness/overhead-triceps-extension"
    },
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "db-preacher-curls",
+   "name": "DB Preacher Curls",
+   "aliases": [
+    "One-Arm Preacher Curls",
+    "Single-Arm Preacher Curl"
+   ],
+   "pattern": "curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis"
+   ],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Rest the back of one upper arm on a preacher bench, or on the back of an incline bench.",
+    "Curl the dumbbell up without lifting your elbow.",
+    "Squeeze at the top.",
+    "Lower slowly until your arm is nearly straight. Finish your reps, then switch arms."
+   ],
+   "variationOf": "barbell-preacher-curls",
+   "swaps": [
+    {
+     "to": "db-concentration-curls",
+     "when": "no preacher bench"
+    }
+   ],
+   "video": null,
+   "source": "casey",
    "apps": [
     "eet"
    ]
@@ -5217,7 +6806,7 @@
      "when": "no dumbbells"
     }
    ],
-   "video": null,
+   "video": "/resources/DBRomanianDeadlift.mp4",
    "source": "casey",
    "credit": {
     "name": "BarBend",
@@ -5285,14 +6874,14 @@
    "level": null,
    "unilateral": false,
    "cues": [
-    "Sit on a bench with the balls of your feet on a step or block and your heels hanging off its edge.",
+    "Sit on a bench with the balls of your feet on a step or block and your heels hanging off its edge. No step? Use the floor.",
     "Rest a dumbbell on each thigh, just above your knees.",
     "Let your heels drop as low as is comfortable.",
     "Raise your heels as high as you can, squeeze your calves and pause.",
     "Lower slowly. Keep your heels off the floor for the whole set."
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/DBSeatedCalfRaises.mp4",
    "source": "casey",
    "credit": {
     "name": "Muscle & Strength",
@@ -5460,8 +7049,90 @@
    ]
   },
   {
+   "id": "db-sit-ups",
+   "name": "DB Sit-Ups",
+   "aliases": [
+    "Dumbbell Sit-Up",
+    "Weighted Sit-Up",
+    "Weighted Sit-Ups"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your knees bent and hold a dumbbell or plate against your chest.",
+    "Brace your abs and curl up to sitting.",
+    "Keep the weight close and your feet down.",
+    "Lower slowly, one part of your back at a time."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "crunches",
+     "when": "no dumbbells"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "weight-plate"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "db-snatches",
+   "name": "DB Snatches",
+   "aliases": [
+    "Single Dumbbell Snatch",
+    "Single-Arm DB Snatches"
+   ],
+   "pattern": "hinge",
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "quads",
+    "traps",
+    "front-delts"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Stand over one dumbbell with your feet a little wider than your hips.",
+    "Squat and hinge to grab it with one hand, back flat.",
+    "Drive up hard and pull it close to your body, then punch it overhead.",
+    "Lower with control, finish your reps, then switch arms."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "db-spanish-goblet-squats",
    "name": "DB Spanish Goblet Squats",
+   "aliases": [
+    "Banded DB Spanish Squats"
+   ],
    "pattern": "squat",
    "primary": [
     "quads"
@@ -5482,7 +7153,7 @@
     "Squeeze knees back against band"
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/DBSpanishGobletSquats.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -5639,8 +7310,8 @@
    "unilateral": true,
    "cues": [
     "Stand holding a dumbbell at each side, facing a bench or box.",
-    "Put your right foot on it and push through that heel to step up, bringing the left foot up too.",
-    "Step down with the left foot first, then the right.",
+    "Put one foot on it and push through that heel to stand up tall, driving your other knee up in front of you.",
+    "Step back down with control, the raised leg first.",
     "Finish your reps on that side, then switch legs."
    ],
    "variations": [
@@ -5656,7 +7327,7 @@
    "tags": [
     "Conditioning"
    ],
-   "video": null,
+   "video": "/resources/DBStepUps.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -5749,6 +7420,113 @@
    ]
   },
   {
+   "id": "db-drop-lunges",
+   "name": "DB TKE Drop Lunges",
+   "aliases": [
+    "DB Drop Lunges",
+    "DB Curtsy Lunges"
+   ],
+   "pattern": "lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "core"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Hold dumbbells at your sides.",
+    "Step one leg back and behind the other, crossing into a curtsy-style lunge.",
+    "Lower until your front thigh is about parallel.",
+    "Drive back to standing. Do both sides."
+   ],
+   "variationOf": null,
+   "video": "/resources/DBDropLunges.mp4",
+   "source": "casey",
+   "credit": {
+    "name": "Muscle & Strength",
+    "url": "https://www.muscleandstrength.com/exercises/curtsy-lunge"
+   },
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "db-trap-raises",
+   "name": "DB Trap Raises",
+   "aliases": [
+    "Trap Raise"
+   ],
+   "pattern": "shoulder-raise",
+   "primary": [
+    "mid-back"
+   ],
+   "secondary": [
+    "rear-delts",
+    "traps"
+   ],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie chest down on an incline bench with a light dumbbell in each hand.",
+    "Raise your arms up and out into a Y, thumbs up.",
+    "Squeeze your shoulder blades down and together at the top.",
+    "Lower slowly."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "db-tricep-kickbacks",
+   "name": "DB Tricep Kickbacks",
+   "aliases": [
+    "Triceps Kickback",
+    "DB Kickbacks"
+   ],
+   "pattern": "elbow-extension",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Hinge forward with a flat back and tuck your elbows at your sides.",
+    "Keep your upper arms parallel to the floor and still.",
+    "Straighten your arms behind you and squeeze.",
+    "Bend your elbows slowly to return. Works one arm at a time too."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "tubing-tricep-kickbacks",
+     "when": "no dumbbells"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "db-underhand-bench-press",
    "name": "DB Underhand Bench Press",
    "aliases": [
@@ -5804,6 +7582,46 @@
     "Lower slowly without letting your elbows drift forward."
    ],
    "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "db-walking-lunges",
+   "name": "DB Walking Lunges",
+   "aliases": [
+    "Weighted Walking Lunges"
+   ],
+   "pattern": "lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "adductors",
+    "forearms"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Hold a dumbbell in each hand at your sides.",
+    "Take a long step forward and lower until your back knee is just above the floor.",
+    "Push through your front heel and step into the next lunge.",
+    "Keep your chest up and the dumbbells still."
+   ],
+   "variationOf": "walking-lunges",
+   "swaps": [
+    {
+     "to": "walking-lunges",
+     "when": "no dumbbells"
+    }
+   ],
    "video": null,
    "source": "casey",
    "apps": [
@@ -6006,6 +7824,48 @@
    ]
   },
   {
+   "id": "delt-stretch-tri-set-21s",
+   "name": "Delt Stretch Tri-Set (21s)",
+   "aliases": [
+    "Cable Delt Raise Tri-Set"
+   ],
+   "pattern": "shoulder-raise",
+   "primary": [
+    "front-delts",
+    "side-delts",
+    "rear-delts"
+   ],
+   "secondary": [
+    "rotator-cuff"
+   ],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Set a cable low and work one arm at a time, 7 reps each way.",
+    "Rear: reach across your body, then pull your arm out and back.",
+    "Middle: start with your hand behind your back, then raise your arm out to the side.",
+    "Front: stand in a split stance facing away, let your arm go behind you, then raise it forward. Switch arms."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/shoulders-for-men/the-perfect-shoulder-workout"
+   },
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "diagonal-hip-hinge-to-tip-toe-reach",
    "name": "Diagonal Hip Hinge to Tip Toe Reach",
    "pattern": "hinge",
@@ -6131,6 +7991,36 @@
    ]
   },
   {
+   "id": "donkey-calf-raises",
+   "name": "Donkey Calf Raises",
+   "aliases": [
+    "Donkey Calf Raise"
+   ],
+   "pattern": "calf",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "equipment": [
+    "box"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand with the balls of your feet on a low step and hinge forward, resting your hands on something sturdy.",
+    "Let your heels drop for a deep stretch.",
+    "Rise as high as you can and squeeze your calves.",
+    "Lower slowly."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "doorway-chest-opener",
    "name": "Doorway Chest Opener",
    "pattern": "stretch",
@@ -6204,7 +8094,21 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Core",
+      "Hard"
+     ]
+    ]
+   }
   },
   {
    "id": "dragon-flag",
@@ -6230,12 +8134,29 @@
     "Dragon Flag Runner Extensions"
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/DragonFlag.mp4",
    "source": "casey",
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core: Strength"
+    ],
+    "levels": [
+     "expert"
+    ],
+    "listedUnder": [
+     [
+      "Core: Strength",
+      "Expert/Advanced"
+     ]
+    ],
+    "equipment": [
+     "Chair/Box/Bench"
+    ]
+   }
   },
   {
    "id": "dragon-thrusts",
@@ -6292,38 +8213,6 @@
    "source": "casey",
    "apps": [
     "eet"
-   ]
-  },
-  {
-   "id": "elbow-strike-sit-ups",
-   "name": "Elbow Strike Sit-Ups",
-   "pattern": "core-flexion",
-   "primary": [
-    "core"
-   ],
-   "secondary": [
-    "obliques",
-    "front-delts"
-   ],
-   "equipment": [],
-   "level": null,
-   "unilateral": false,
-   "cues": [
-    "Lie on your back with your knees bent, feet flat, and your hands up in a guard by your head.",
-    "Sit up quickly.",
-    "At the top, rotate your torso and drive one elbow across your body in a strike.",
-    "Lower slowly, then sit up and strike with the other elbow."
-   ],
-   "variationOf": null,
-   "video": "/resources/ElbowStrikeSitUps.mp4",
-   "source": "casey",
-   "credit": {
-    "name": "DAREBEE",
-    "url": "https://darebee.com/exercises/elbow-strike-sit-ups.html"
-   },
-   "apps": [
-    "eet",
-    "bwwr"
    ]
   },
   {
@@ -6615,6 +8504,87 @@
    "apps": [
     "eet",
     "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core",
+     "Cardio"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Core",
+      "Hard"
+     ]
+    ],
+    "extraCategories": [
+     "Cardio"
+    ]
+   }
+  },
+  {
+   "id": "floor-w-raises",
+   "name": "Floor W-Raises",
+   "aliases": [
+    "W Leg Raises"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core",
+    "hip-flexors"
+   ],
+   "secondary": [
+    "obliques"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your legs straight and your lower back pressed down.",
+    "Lower your legs toward one side, lift them, lower them to the middle and lift again.",
+    "Lower them toward the other side, tracing a W with your feet.",
+    "Trace it back the other way for one rep."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/abs-for-men/best-ab-workout-at-home"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "flutter-kicks",
+   "name": "Flutter Kicks",
+   "pattern": "core-flexion",
+   "primary": [
+    "core",
+    "hip-flexors"
+   ],
+   "secondary": [
+    "quads"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your hands by your sides or under your hips.",
+    "Lift both legs a few inches off the floor.",
+    "Kick them up and down in small, quick beats.",
+    "Keep your lower back pressed down; raise your legs higher if it lifts."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
    ]
   },
   {
@@ -6644,7 +8614,21 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Core",
+      "Medium"
+     ]
+    ]
+   }
   },
   {
    "id": "forward-fold",
@@ -6707,6 +8691,47 @@
    "apps": [
     "eet",
     "bwwr"
+   ]
+  },
+  {
+   "id": "frame-carries",
+   "name": "Frame Carries",
+   "aliases": [
+    "Frame Carry",
+    "Trap Bar Carries"
+   ],
+   "pattern": "carry",
+   "primary": [
+    "forearms",
+    "traps"
+   ],
+   "secondary": [
+    "core",
+    "glutes",
+    "quads"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand inside a loaded frame or trap bar.",
+    "Brace, keep your back flat and stand up with it.",
+    "Walk in short, quick steps with your shoulders back.",
+    "Set it down with control."
+   ],
+   "variationOf": "db-suitcase-carry",
+   "swaps": [
+    {
+     "to": "db-suitcase-carry",
+     "when": "no frame"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
    ]
   },
   {
@@ -6797,6 +8822,162 @@
    ]
   },
   {
+   "id": "front-squats",
+   "name": "Front Squats",
+   "aliases": [
+    "Front Squat",
+    "Barbell Front Squats"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "core",
+    "mid-back"
+   ],
+   "equipment": [
+    "barbell",
+    "squat-rack"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Rest the bar across the front of your shoulders, elbows high and pointing forward.",
+    "Unrack, step back and set your feet about shoulder width.",
+    "Sit straight down, keeping your chest tall and elbows up.",
+    "Drive up through your whole foot."
+   ],
+   "variationOf": "barbell-back-squats",
+   "swaps": [
+    {
+     "to": "db-goblet-squats",
+     "when": "no barbell"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "front-loaded-carries",
+   "name": "Front-Loaded Carries",
+   "aliases": [
+    "Front-Loaded Carry",
+    "Sandbag Carries"
+   ],
+   "pattern": "carry",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "biceps",
+    "mid-back",
+    "quads",
+    "glutes"
+   ],
+   "equipment": [
+    "medicine-ball"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Hug a heavy ball, sandbag or dumbbell against your chest.",
+    "Stand tall and brace your abs.",
+    "Walk in steady steps without leaning back.",
+    "Set it down with a flat back."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "dumbbells"
+    ]
+   ],
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "glute-power-rdls",
+   "name": "Glute Power RDLs",
+   "aliases": [
+    "Explosive Bodyweight RDLs"
+   ],
+   "pattern": "hinge",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "lower-back"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand with your feet hip width apart and your knees soft.",
+    "Push your hips back quickly into a hinge, keeping your back flat.",
+    "Snap your hips forward to stand, squeezing your glutes hard.",
+    "Go straight into the next rep."
+   ],
+   "variationOf": "bodyweight-hamstring-rdls",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/bodyweight-leg-workout-no-equipment"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "glute-ham-raises",
+   "name": "Glute-Ham Raises",
+   "aliases": [
+    "Glute-Ham Raise"
+   ],
+   "pattern": "leg-curl",
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "lower-back"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lock your feet into a glute-ham bench with your knees on or just behind the pad.",
+    "Start upright with a straight line from your knees to your shoulders.",
+    "Lower your body forward slowly, resisting with your hamstrings.",
+    "Pull yourself back up without bending at the hips."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "physioball-glute-and-ham-raises",
+     "when": "no glute-ham bench"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "good-mornings",
    "name": "Good Mornings",
    "pattern": "hinge",
@@ -6836,6 +9017,44 @@
    "apps": [
     "eet",
     "bwwr"
+   ]
+  },
+  {
+   "id": "hack-squats",
+   "name": "Hack Squats",
+   "aliases": [
+    "Hack Squat"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand on the platform with your back flat on the pad and your shoulders under the shoulder pads.",
+    "Set your feet about shoulder width, then release the safety handles.",
+    "Lower until your thighs are at least parallel to the platform.",
+    "Drive back up through your whole foot without locking your knees hard."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-goblet-squats",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
    ]
   },
   {
@@ -6915,6 +9134,35 @@
    ]
   },
   {
+   "id": "handstand-kick-ups",
+   "name": "Handstand Kick-Ups",
+   "pattern": "push-vertical",
+   "primary": [
+    "front-delts",
+    "side-delts"
+   ],
+   "secondary": [
+    "triceps",
+    "core"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Face a wall with your hands shoulder width apart, about a foot away from it.",
+    "Lean your shoulders over your hands and kick up one leg, then the other.",
+    "Keep your arms straight and hold the vertical line for a moment.",
+    "Lower one leg at a time. Use the wall only as a safety net."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "handstand-pushups",
    "name": "Handstand Pushups",
    "aliases": [
@@ -6974,7 +9222,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core: Strength"
+    ],
+    "levels": [
+     "expert"
+    ],
+    "listedUnder": [
+     [
+      "Core: Strength",
+      "Expert/Advanced"
+     ]
+    ],
+    "equipment": [
+     "Pull-Up Bar"
+    ]
+   }
   },
   {
    "id": "hanging-leg-raises",
@@ -7003,7 +9268,7 @@
    "variationOf": null,
    "swaps": [
     {
-     "to": "jackknives",
+     "to": "jackknives-level-1",
      "when": "no pull-up bar"
     }
    ],
@@ -7012,7 +9277,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core: Strength"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Core: Strength",
+      "Hard"
+     ]
+    ],
+    "equipment": [
+     "Pull-Up Bar"
+    ]
+   }
   },
   {
    "id": "hanging-scissors",
@@ -7130,35 +9412,6 @@
    ]
   },
   {
-   "id": "high-hip-bucks",
-   "name": "High Hip Bucks",
-   "pattern": "bridge",
-   "primary": [
-    "glutes",
-    "hamstrings"
-   ],
-   "secondary": [
-    "core"
-   ],
-   "equipment": [
-    "box"
-   ],
-   "level": null,
-   "unilateral": false,
-   "cues": [
-    "Lie on your back with your heels up on a chair or plyo box and your knees bent.",
-    "Drive through your heels to lift your hips as high as you can, squeezing your glutes at the top.",
-    "Lower with control and repeat."
-   ],
-   "variationOf": null,
-   "video": null,
-   "source": "casey",
-   "apps": [
-    "eet",
-    "bwwr"
-   ]
-  },
-  {
    "id": "high-knee-skier-hops",
    "name": "High Knee Skier Hops",
    "pattern": "jump",
@@ -7239,38 +9492,6 @@
      ]
     ]
    },
-   "apps": [
-    "eet",
-    "bwwr"
-   ]
-  },
-  {
-   "id": "plank-cross-body-knee-slides",
-   "name": "High Plank Cross-Body Knee Slides",
-   "aliases": [
-    "Plank Cross-Body Knee Slides"
-   ],
-   "pattern": "core-stability",
-   "primary": [
-    "core",
-    "obliques"
-   ],
-   "secondary": [
-    "hip-flexors",
-    "shoulders"
-   ],
-   "equipment": [],
-   "level": null,
-   "unilateral": false,
-   "cues": [
-    "Start in a high plank, on your hands, with your body in a straight line.",
-    "Drive one knee across your body toward the opposite elbow, sliding the foot along the floor.",
-    "Keep your hips low and your shoulders over your hands.",
-    "Return to the plank. Alternate sides."
-   ],
-   "variationOf": null,
-   "video": "/resources/HighPlankKneeSlides.mp4",
-   "source": "casey",
    "apps": [
     "eet",
     "bwwr"
@@ -7367,25 +9588,30 @@
   {
    "id": "hip-bucks",
    "name": "Hip Bucks",
+   "aliases": [
+    "High Hip Bucks"
+   ],
    "pattern": "bridge",
    "primary": [
-    "glutes"
-   ],
-   "secondary": [
+    "glutes",
     "hamstrings"
    ],
-   "equipment": [],
+   "secondary": [
+    "core"
+   ],
+   "equipment": [
+    "box"
+   ],
    "level": "beginner",
    "unilateral": false,
    "cues": [
-    "Lie on your back with your heels up on a box or bench.",
-    "Drive your heels down and lift your hips as high as you can.",
-    "Squeeze your glutes at the top.",
-    "Lower slowly."
+    "Lie on your back with your heels up on a chair or plyo box and your knees bent.",
+    "Drive through your heels to lift your hips as high as you can, squeezing your glutes at the top.",
+    "Lower with control and repeat."
    ],
    "variationOf": null,
    "video": "/resources/hipBucks.mp4",
-   "source": "workoutrandomizer",
+   "source": "casey+workoutrandomizer",
    "workoutRandomizer": {
     "focusAreas": [
      "Glutes"
@@ -7814,27 +10040,72 @@
    ]
   },
   {
-   "id": "hovering-crunches",
-   "name": "Hovering Crunches",
-   "pattern": "core-flexion",
+   "id": "hover-hops",
+   "name": "Hover Hops",
+   "aliases": [
+    "Plank Tuck Hops"
+   ],
+   "pattern": "cardio",
    "primary": [
-    "core"
+    "core",
+    "quads"
    ],
    "secondary": [
-    "hip-flexors"
+    "hip-flexors",
+    "front-delts"
    ],
    "equipment": [],
    "level": null,
    "unilateral": false,
    "cues": [
-    "Lie on your back with your legs lifted and your knees bent.",
-    "Crunch up and hold your shoulders off the floor.",
-    "Pulse in small crunches without letting your shoulders touch down.",
-    "Keep your lower back pressed down."
+    "Start in a high plank with your hands and feet about hip width apart.",
+    "Hop both feet in toward your hands, landing with your knees bent and hips low.",
+    "Hop back out to the plank.",
+    "Keep your abs tight and your knees off the floor."
    ],
    "variationOf": null,
    "video": null,
    "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/best-fat-burning-workout-no-equipment"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "hover-pulses",
+   "name": "Hover Pulses",
+   "aliases": [
+    "Low Push-Up Pulses"
+   ],
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front-delts",
+    "core"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lower into the bottom of a push-up, just off the floor.",
+    "Hold your body in a straight line.",
+    "Pulse up and down an inch or two.",
+    "Keep your elbows angled back and don't touch down."
+   ],
+   "variationOf": "push-ups",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/best-fat-burning-workout-no-equipment"
+   },
    "apps": [
     "eet",
     "bwwr"
@@ -7996,6 +10267,45 @@
    ]
   },
   {
+   "id": "incline-cable-flys",
+   "name": "Incline Cable Flys",
+   "aliases": [
+    "Seated Incline Cable Fly",
+    "Incline Cable Fly"
+   ],
+   "pattern": "fly",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "equipment": [
+    "cable-machine",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set an incline bench between two low cables and sit back with a handle in each hand.",
+    "Keep a slight bend in your elbows.",
+    "Bring your hands together over your upper chest and squeeze.",
+    "Open your arms slowly until you feel a stretch."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band",
+     "bench"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "incline-push-up-to-mountain-climber",
    "name": "Incline Push-Up to Mountain Climber",
    "pattern": "push-horizontal",
@@ -8048,6 +10358,38 @@
    ]
   },
   {
+   "id": "incline-reverse-crunches",
+   "name": "Incline Reverse Crunches",
+   "aliases": [
+    "Reverse Incline Crunch"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "equipment": [
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on an incline bench with your head at the high end and hold the bench behind you.",
+    "Bend your knees and curl your hips up off the bench.",
+    "Bring your knees toward your chest.",
+    "Lower slowly without letting your back arch."
+   ],
+   "variationOf": "reverse-crunches",
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "inverted-chin-curls",
    "name": "Inverted Chin Curls",
    "pattern": "pull-horizontal",
@@ -8076,7 +10418,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Biceps"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Biceps",
+      "Hard"
+     ]
+    ],
+    "equipment": [
+     "Pull-Up Bar"
+    ]
+   }
   },
   {
    "id": "inverted-rows",
@@ -8109,24 +10468,49 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Back"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Back",
+      "Medium"
+     ]
+    ],
+    "equipment": [
+     "Pull-Up Bar"
+    ]
+   }
   },
   {
-   "id": "jackknives",
-   "name": "Jackknives",
-   "pattern": "core-flexion",
-   "primary": [
-    "core",
-    "hip-flexors"
+   "id": "iyt-raises",
+   "name": "IYT Raises",
+   "aliases": [
+    "I-Y-T Raises"
    ],
-   "secondary": [],
+   "pattern": "shoulder-raise",
+   "primary": [
+    "mid-back",
+    "rear-delts"
+   ],
+   "secondary": [
+    "traps",
+    "rotator-cuff",
+    "lower-back"
+   ],
    "equipment": [],
    "level": null,
    "unilateral": false,
    "cues": [
-    "Start with your arms stretched out straight overhead and one leg straight out, 1-2 inches off the floor; the other held at about a 45 degree angle.",
-    "Simultaneously raise your trunk and arms towards the top (into a V position) and reach your hands past your knee.",
-    "Return to the start and repeat, alternating legs."
+    "Lie face down with your arms overhead.",
+    "Lift your arms into an I and pause.",
+    "Open them to a Y and pause, then to a T and pause.",
+    "Lower your arms. All three positions are one rep."
    ],
    "variationOf": null,
    "video": null,
@@ -8137,8 +10521,43 @@
    ]
   },
   {
+   "id": "jab-cross-shuffle",
+   "name": "Jab, Cross, Shuffle",
+   "aliases": [
+    "Jab | Cross | Shuffle"
+   ],
+   "pattern": "cardio",
+   "primary": [
+    "front-delts",
+    "core"
+   ],
+   "secondary": [
+    "obliques",
+    "calves"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand in a boxing stance with your hands up by your chin.",
+    "Throw a jab with your front hand, then a cross with your back hand, turning your hips.",
+    "Shuffle your feet quickly, staying on your toes.",
+    "Get your hands back up and repeat."
+   ],
+   "variationOf": "shadow-boxing",
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "jackknives-level-1",
    "name": "Jackknives - Level 1",
+   "aliases": [
+    "Jackknives"
+   ],
    "pattern": "core-flexion",
    "primary": [
     "core",
@@ -8149,14 +10568,13 @@
    "level": "intermediate",
    "unilateral": false,
    "cues": [
-    "Lie on your back with your arms overhead, one leg straight just off the floor and the other bent.",
-    "Sit up into a V and reach your hands past your knee.",
-    "Lower back down with control.",
-    "Alternate which leg is straight."
+    "Start with your arms stretched out straight overhead and one leg straight out, 1-2 inches off the floor; the other held at about a 45 degree angle.",
+    "Simultaneously raise your trunk and arms towards the top (into a V position) and reach your hands past your knee.",
+    "Return to the start and repeat, alternating legs."
    ],
-   "variationOf": "jackknives",
+   "variationOf": null,
    "video": "/resources/jackknivesLevel1.mp4",
-   "source": "workoutrandomizer",
+   "source": "casey+workoutrandomizer",
    "workoutRandomizer": {
     "focusAreas": [
      "Core"
@@ -8179,6 +10597,9 @@
   {
    "id": "jackknives-level-2",
    "name": "Jackknives - Level 2",
+   "aliases": [
+    "V-Ups"
+   ],
    "pattern": "core-flexion",
    "primary": [
     "core",
@@ -8194,7 +10615,7 @@
     "Reach your hands toward your feet.",
     "Lower slowly without your feet touching down."
    ],
-   "variationOf": "jackknives",
+   "variationOf": "jackknives-level-1",
    "video": "/resources/jackknivesLevel2.mp4",
    "source": "workoutrandomizer",
    "workoutRandomizer": {
@@ -8210,6 +10631,38 @@
       "Hard"
      ]
     ]
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "jane-fondas",
+   "name": "Jane Fondas",
+   "aliases": [
+    "Side-Lying Leg Raises"
+   ],
+   "pattern": "hip-abduction",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [],
+   "equipment": [],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Lie on your side with your legs straight and your hips stacked.",
+    "Lift your top leg, leading with your heel and keeping your toes level or slightly down.",
+    "Pause at the top without rolling your hips back.",
+    "Lower slowly, finish your reps, then switch sides."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/bodyweight-leg-workout-no-equipment"
    },
    "apps": [
     "eet",
@@ -8246,12 +10699,29 @@
    "tags": [
     "Conditioning"
    ],
-   "video": null,
+   "video": "/resources/JumpRopeSquats.mp4",
    "source": "casey",
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Cardio"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Cardio",
+      "Medium"
+     ]
+    ],
+    "equipment": [
+     "Jump Rope"
+    ]
+   }
   },
   {
    "id": "jump-air-rope",
@@ -8562,7 +11032,21 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core: Strength"
+    ],
+    "levels": [
+     "expert"
+    ],
+    "listedUnder": [
+     [
+      "Core: Strength",
+      "Expert/Advanced"
+     ]
+    ]
+   }
   },
   {
    "id": "l-sit-crunch",
@@ -8590,6 +11074,59 @@
    "apps": [
     "eet",
     "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core: Strength"
+    ],
+    "levels": [
+     "expert"
+    ],
+    "listedUnder": [
+     [
+      "Core: Strength",
+      "Expert/Advanced"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "landmine-deadlifts",
+   "name": "Landmine Deadlifts",
+   "aliases": [
+    "Landmine Deadlift"
+   ],
+   "pattern": "hinge",
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "quads",
+    "lower-back"
+   ],
+   "equipment": [
+    "landmine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand facing the loaded end of the bar with your feet about hip width.",
+    "Hinge and bend your knees to grip the end of the bar with both hands.",
+    "Brace, keep your back flat and drive through the floor to stand.",
+    "Lower it the same way."
+   ],
+   "variationOf": "barbell-deadlifts",
+   "swaps": [
+    {
+     "to": "db-deadlifts",
+     "when": "no landmine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
    ]
   },
   {
@@ -8655,6 +11192,106 @@
    "source": "casey",
    "apps": [
     "eet"
+   ]
+  },
+  {
+   "id": "lateral-band-walks",
+   "name": "Lateral Band Walks",
+   "aliases": [
+    "Lateral Band Walk",
+    "Band Side Steps",
+    "Hip Band Ladder Finisher"
+   ],
+   "pattern": "hip-abduction",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "quads"
+   ],
+   "equipment": [
+    "resistance-band"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand on a band with your feet hip width apart, or loop one around your ankles.",
+    "Sit into a slight squat with your toes pointing straight ahead.",
+    "Step out to one side against the band, then follow slowly with the other foot.",
+    "For a ladder, take 1 step out and back, then 2, and build up to 10."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/legs-for-men/the-perfect-leg-workout"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "lateral-jump-lunges",
+   "name": "Lateral Jump Lunges",
+   "pattern": "jump",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "calves"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start in a side lunge with one knee bent and the other leg straight.",
+    "Push off hard and jump across to the other side.",
+    "Land softly in a side lunge on the other leg.",
+    "Keep your chest up and alternate sides."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "lateral-knee-plyo-push-ups",
+   "name": "Lateral Knee Plyo Push-Ups",
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front-delts",
+    "core"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start in a push-up position on your knees.",
+    "Lower, then push hard enough for your hands to leave the floor.",
+    "Move your hands a few inches to one side and land softly with bent elbows.",
+    "Push off again and move back the other way."
+   ],
+   "variationOf": "clapping-plyo-push-ups",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/the-perfect-push-up-workout-3-levels"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
    ]
   },
   {
@@ -8946,6 +11583,116 @@
    ]
   },
   {
+   "id": "leg-extensions",
+   "name": "Leg Extensions",
+   "aliases": [
+    "Leg Extension"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit with your knees lined up with the machine's pivot and the pad just above your ankles.",
+    "Hold the handles and straighten your legs until your knees are nearly locked.",
+    "Squeeze your quads at the top.",
+    "Lower slowly without letting the weight stack touch down."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "sissy-squats",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "leg-press",
+   "name": "Leg Press",
+   "aliases": [
+    "Leg Presses"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "adductors"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit with your back and hips flat against the pads and your feet about shoulder width on the platform.",
+    "Unlock the sled and lower it until your knees reach about 90 degrees.",
+    "Stop before your lower back rounds or your hips lift.",
+    "Press through your whole foot without locking your knees hard."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-squats",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "leg-press-calf-raises",
+   "name": "Leg Press Calf Raises",
+   "aliases": [
+    "Calf Press",
+    "Leg Press Calf Raise"
+   ],
+   "pattern": "calf",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit in the leg press with the balls of your feet on the bottom edge of the platform.",
+    "Keep your legs nearly straight and leave the safeties on.",
+    "Let your toes come back for a stretch.",
+    "Press through the balls of your feet, pause, then return slowly."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-calf-raises-toes-out",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "leg-swings",
    "name": "Leg Swings",
    "pattern": "mobility",
@@ -9000,6 +11747,36 @@
    ]
   },
   {
+   "id": "hovering-crunches",
+   "name": "Levitation Crunches",
+   "aliases": [
+    "Hovering Crunches"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your legs lifted and your knees bent.",
+    "Crunch up and hold your shoulders off the floor.",
+    "Pulse in small crunches without letting your shoulders touch down.",
+    "Keep your lower back pressed down."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "lip-busters",
    "name": "Lip Busters",
    "pattern": "curl",
@@ -9030,7 +11807,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Biceps"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Biceps",
+      "Medium"
+     ]
+    ],
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
   },
   {
    "id": "london-bridge",
@@ -9079,6 +11873,9 @@
   {
    "id": "low-alternating-reverse-lunges",
    "name": "Low Alternating Reverse Lunges",
+   "aliases": [
+    "Reverse Creeping Lunges"
+   ],
    "pattern": "lunge",
    "primary": [
     "quads",
@@ -9152,6 +11949,74 @@
    ]
   },
   {
+   "id": "lying-leg-curls",
+   "name": "Lying Leg Curls",
+   "aliases": [
+    "Leg Curl",
+    "Lying Leg Curl",
+    "Lying Hamstring Curl"
+   ],
+   "pattern": "leg-curl",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie face down with your knees just off the pad and the roller just above your heels.",
+    "Curl your heels toward your glutes.",
+    "Keep your hips pressed into the pad.",
+    "Lower slowly until your legs are nearly straight."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-lying-leg-curls",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "lying-leg-raises",
+   "name": "Lying Leg Raises",
+   "aliases": [
+    "Lying Leg Raise"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core",
+    "hip-flexors"
+   ],
+   "secondary": [],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your legs straight and your hands by your sides or under your hips.",
+    "Press your lower back into the floor.",
+    "Raise your legs until they point at the ceiling.",
+    "Lower slowly, stopping before your lower back lifts."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "lying-quad-stretch",
    "name": "Lying Quad Stretch",
    "pattern": "stretch",
@@ -9188,6 +12053,456 @@
     ],
     "mode": "hold",
     "singleSided": true
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "machine-chest-press",
+   "name": "Machine Chest Press",
+   "aliases": [
+    "Machine Bench Press"
+   ],
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front-delts"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the seat so the handles line up with the middle of your chest.",
+    "Keep your shoulder blades pulled back against the pad.",
+    "Press until your arms are nearly straight.",
+    "Return slowly until you feel a stretch in your chest."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-flat-bench-press",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "machine-high-rows",
+   "name": "Machine High Rows",
+   "aliases": [
+    "Machine High Row"
+   ],
+   "pattern": "pull-horizontal",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit with your chest on the pad and reach up for the handles.",
+    "Pull down and back, driving your elbows toward your hips.",
+    "Squeeze your back at the bottom.",
+    "Return slowly until your arms are straight."
+   ],
+   "variationOf": "machine-rows",
+   "swaps": [
+    {
+     "to": "1-arm-high-cable-row",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "machine-hip-abductions",
+   "name": "Machine Hip Abductions",
+   "aliases": [
+    "Thigh Abductor",
+    "Hip Abductor Machine"
+   ],
+   "pattern": "hip-abduction",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit with your back against the pad and the outsides of your knees against the leg pads.",
+    "Push your knees apart as far as you can.",
+    "Pause and squeeze your glutes.",
+    "Return slowly without letting the weight stack touch down."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "lateral-band-walks",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "machine-incline-chest-press",
+   "name": "Machine Incline Chest Press",
+   "aliases": [
+    "Incline Machine Chest Press",
+    "Machine Incline Press"
+   ],
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "front-delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the seat so the handles line up with your upper chest.",
+    "Keep your shoulder blades back against the pad.",
+    "Press up and away until your arms are nearly straight.",
+    "Return slowly with control."
+   ],
+   "variationOf": "machine-chest-press",
+   "swaps": [
+    {
+     "to": "db-30-incline-bench-press",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "machine-preacher-curls",
+   "name": "Machine Preacher Curls",
+   "aliases": [
+    "Machine Preacher Curl",
+    "Machine Curls"
+   ],
+   "pattern": "curl",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the seat so your upper arms rest flat on the pad with your elbows at the pivot.",
+    "Curl the handles up.",
+    "Squeeze at the top.",
+    "Lower slowly until your arms are nearly straight."
+   ],
+   "variationOf": "barbell-preacher-curls",
+   "swaps": [
+    {
+     "to": "db-preacher-curls",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "machine-pulldowns",
+   "name": "Machine Pulldowns",
+   "pattern": "pull-vertical",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "mid-back"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the thigh pad snug and reach up for the handles.",
+    "Pull your elbows down toward your sides.",
+    "Squeeze your lats at the bottom.",
+    "Return slowly until your arms are straight."
+   ],
+   "variationOf": "pulldowns",
+   "swaps": [
+    {
+     "to": "pulldowns",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "machine-rear-delt-flys",
+   "name": "Machine Rear Delt Flys",
+   "aliases": [
+    "Rear Delt Machine",
+    "Rear Delt Machine Raise"
+   ],
+   "pattern": "shoulder-raise",
+   "primary": [
+    "rear-delts"
+   ],
+   "secondary": [
+    "mid-back"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit facing the pad with the handles at shoulder height.",
+    "Keep your arms nearly straight and your shoulders down.",
+    "Pull the handles out and back until your arms are in line with your body.",
+    "Return slowly."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-raises",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "machine-rows",
+   "name": "Machine Rows",
+   "aliases": [
+    "Iso-Lateral Machine Row",
+    "Machine Chest-Supported Row"
+   ],
+   "pattern": "pull-horizontal",
+   "primary": [
+    "mid-back",
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the seat so the handles line up with your lower chest, and keep your chest on the pad.",
+    "Pull your elbows back past your body.",
+    "Squeeze your shoulder blades together.",
+    "Return slowly to a full stretch. Works one arm at a time too."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "chest-supported-rows",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "machine-shoulder-press",
+   "name": "Machine Shoulder Press",
+   "aliases": [
+    "Seated Machine Press"
+   ],
+   "pattern": "push-vertical",
+   "primary": [
+    "front-delts",
+    "side-delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the seat so the handles are at about shoulder height.",
+    "Sit with your back flat against the pad.",
+    "Press up until your arms are nearly straight.",
+    "Lower slowly to shoulder height."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-overhead-press",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "machine-shrugs",
+   "name": "Machine Shrugs",
+   "aliases": [
+    "Machine Shrug"
+   ],
+   "pattern": "shoulder-raise",
+   "primary": [
+    "traps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand or sit holding the handles with straight arms.",
+    "Lift your shoulders straight up toward your ears.",
+    "Pause and squeeze.",
+    "Lower slowly to a full stretch."
+   ],
+   "variationOf": "barbell-shrugs",
+   "swaps": [
+    {
+     "to": "db-shrugs",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "meadows-rows",
+   "name": "Meadows Rows",
+   "aliases": [
+    "Meadows Row"
+   ],
+   "pattern": "pull-horizontal",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "rear-delts",
+    "biceps"
+   ],
+   "equipment": [
+    "landmine"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Stand side-on to the loaded end of a landmine bar in a staggered stance.",
+    "Hinge over, rest your free arm on your front thigh and grip the end of the bar overhand.",
+    "Row your elbow up and back.",
+    "Lower to a full stretch, finish your reps, then switch sides."
+   ],
+   "variationOf": "landmine-row",
+   "swaps": [
+    {
+     "to": "db-single-arm-row",
+     "when": "no landmine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "modified-hindu-push-ups",
+   "name": "Modified Hindu Push-Ups",
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "front-delts"
+   ],
+   "secondary": [
+    "triceps",
+    "core"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start in a pike with your hips high.",
+    "Bend your elbows and swoop your chest down and forward between your hands.",
+    "Stay forward and press up, elbows away from your sides and abs tight.",
+    "Keep pressing from that forward position instead of swooping back."
+   ],
+   "variationOf": "push-ups",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/the-perfect-push-up-workout-3-levels"
    },
    "apps": [
     "eet",
@@ -9526,6 +12841,41 @@
    ]
   },
   {
+   "id": "never-ending-squats",
+   "name": "Never-Ending Squats",
+   "aliases": [
+    "Constant Tension Squats"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand with your feet shoulder width apart.",
+    "Lower slowly until your thighs are parallel to the floor.",
+    "Rise slowly, but stop before you stand all the way up.",
+    "Go straight into the next rep so your legs never rest."
+   ],
+   "variationOf": "squats",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/bodyweight-leg-workout-no-equipment"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "ninja-tuck-jumps",
    "name": "Ninja Tuck Jumps",
    "pattern": "jump",
@@ -9673,6 +13023,10 @@
   {
    "id": "pallof-press",
    "name": "Pallof Press",
+   "aliases": [
+    "Alternating Pallof Press",
+    "Alt Pallof Press"
+   ],
    "pattern": "core-rotation",
    "primary": [
     "core"
@@ -9684,16 +13038,16 @@
    "level": null,
    "unilateral": false,
    "cues": [
-    "Set a cable or band at chest height and kneel tall beside it, holding the handle at your chest with both hands.",
+    "Set a cable or band at chest height and stand or kneel tall beside it, holding the handle at your chest with both hands.",
     "Move far enough away that there's tension, and squeeze your glutes and abs.",
     "Press your hands straight out in front of you without letting the cable twist you.",
-    "Hold for a count, then bring your hands back in."
+    "Hold for a count, then bring your hands back in. Work both sides, all reps on one side or turning around each rep."
    ],
    "variationOf": null,
    "tags": [
     "Anti-Rotation"
    ],
-   "video": null,
+   "video": "/resources/PallofPress.mp4",
    "source": "casey",
    "alternatives": [
     [
@@ -9796,6 +13150,39 @@
    ]
   },
   {
+   "id": "physioball-crunches",
+   "name": "Physioball Crunches",
+   "aliases": [
+    "Stability Ball Crunch",
+    "Swiss Ball Crunches"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "obliques"
+   ],
+   "equipment": [
+    "physioball"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit on the ball and walk your feet out until it supports your lower back.",
+    "Cross your arms or put your hands behind your head.",
+    "Crunch up, curling your ribs toward your hips.",
+    "Lower slowly over the ball for a stretch."
+   ],
+   "variationOf": "crunches",
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "physioball-glute-and-ham-raises",
    "name": "Physioball Glute and Ham Raises",
    "pattern": "leg-curl",
@@ -9829,7 +13216,25 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Glutes"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Glutes",
+      "Hard"
+     ]
+    ],
+    "equipment": [
+     "Exercise Ball",
+     "Chair/Box/Bench"
+    ]
+   }
   },
   {
    "id": "physioball-hamstring-circle-curls",
@@ -9853,6 +13258,56 @@
     "Lift your hips into a bridge.",
     "Roll the ball in a circle with your feet, curling it in and pushing it out.",
     "Keep your hips up. Reverse the direction halfway."
+   ],
+   "variationOf": null,
+   "video": "/resources/PhysioballHamstringCircleCurls.mp4",
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Glutes"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Glutes",
+      "Medium"
+     ]
+    ],
+    "equipment": [
+     "Exercise Ball"
+    ]
+   }
+  },
+  {
+   "id": "physioball-jackknives",
+   "name": "Physioball Jackknives",
+   "aliases": [
+    "Swiss Ball Jackknife"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core",
+    "hip-flexors"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "equipment": [
+    "physioball"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start in a high plank with your shins on the ball.",
+    "Pull your knees toward your chest, rolling the ball in.",
+    "Keep your shoulders over your hands.",
+    "Roll back out slowly to a straight plank."
    ],
    "variationOf": null,
    "video": null,
@@ -10072,7 +13527,25 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core",
+     "Cardio"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Core",
+      "Medium"
+     ]
+    ],
+    "extraCategories": [
+     "Cardio"
+    ]
+   }
   },
   {
    "id": "plank-pull",
@@ -10230,6 +13703,73 @@
    ]
   },
   {
+   "id": "pounding-trunk-lifts",
+   "name": "Pounding Trunk Lifts",
+   "aliases": [
+    "Supine Triceps Trunk Lifts"
+   ],
+   "pattern": "elbow-extension",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "rear-delts",
+    "core"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your upper arms on the floor by your sides and your elbows bent.",
+    "Drive the heels of your hands into the floor as you straighten your arms.",
+    "Let the push lift your upper body off the floor.",
+    "Lower with control and go again."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/10-minute-full-body-home-workout"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "power-lunge",
+   "name": "Power Lunge",
+   "aliases": [
+    "Power Lunges"
+   ],
+   "pattern": "jump",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hip-flexors",
+    "calves"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Step back into a reverse lunge.",
+    "Drive up hard through your front foot and bring the back knee up high.",
+    "Add a small hop at the top if you want more.",
+    "Switch sides every rep."
+   ],
+   "variationOf": "reverse-lunge-to-high-knee",
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "power-pushaways",
    "name": "Power Pushaways",
    "pattern": "push-horizontal",
@@ -10253,6 +13793,41 @@
    "variationOf": "push-ups",
    "video": null,
    "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "power-ups",
+   "name": "Power Ups",
+   "aliases": [
+    "Overhead Reach Sit-Ups"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip-flexors",
+    "front-delts"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your knees slightly bent and your hands clasped in front of you.",
+    "Sit up and drive your hands up overhead.",
+    "Sit tall at the top.",
+    "Lower slowly, keeping your abs tight."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/10-minute-full-body-home-workout"
+   },
    "apps": [
     "eet",
     "bwwr"
@@ -10360,6 +13935,70 @@
    ]
   },
   {
+   "id": "prisoner-walk-ups",
+   "name": "Prisoner Walk-Ups",
+   "aliases": [
+    "Prisoner Get-Ups"
+   ],
+   "pattern": "lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Kneel with your hands behind your head and your elbows wide.",
+    "Step up one foot at a time into a low squat.",
+    "Go back down to your knees one at a time.",
+    "Stay low, keep your chest up and switch the lead leg."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/best-fat-burning-workout-no-equipment"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "pseudo-planche-push-ups",
+   "name": "Pseudo Planche Push-Ups",
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "front-delts"
+   ],
+   "secondary": [
+    "triceps",
+    "core"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start in a push-up position with your hands turned out and placed down by your lower ribs.",
+    "Lean forward so your shoulders are ahead of your hands.",
+    "Lower with your elbows close, keeping the lean.",
+    "Press back up without shifting back."
+   ],
+   "variationOf": "push-ups",
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "pulldowns",
    "name": "Pulldowns",
    "pattern": "pull-vertical",
@@ -10398,7 +14037,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Back"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Back",
+      "Medium"
+     ]
+    ],
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
   },
   {
    "id": "pullups",
@@ -10446,7 +14102,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Back"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Back",
+      "Hard"
+     ]
+    ],
+    "equipment": [
+     "Pull-Up Bar"
+    ]
+   }
   },
   {
    "id": "punching-skaters-4-corners",
@@ -10613,6 +14286,40 @@
       "Hard"
      ]
     ]
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "push-up-toe-taps",
+   "name": "Push-Up Toe Taps",
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "core"
+   ],
+   "secondary": [
+    "triceps",
+    "front-delts",
+    "hamstrings"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Do a push-up.",
+    "At the top, push your hips up and reach one hand back to touch the opposite toes.",
+    "Return to the plank.",
+    "Do another push-up and reach with the other hand."
+   ],
+   "variationOf": "push-ups",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/10-minute-full-body-home-workout"
    },
    "apps": [
     "eet",
@@ -10898,6 +14605,83 @@
    ]
   },
   {
+   "id": "reverse-barbell-curls",
+   "name": "Reverse Barbell Curls",
+   "aliases": [
+    "Reverse Barbell Curl",
+    "Reverse Curls"
+   ],
+   "pattern": "curl",
+   "primary": [
+    "brachialis",
+    "forearms"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Hold a straight or EZ bar overhand, about shoulder width.",
+    "Keep your elbows at your sides and your wrists straight.",
+    "Curl the bar up to chest height.",
+    "Lower slowly."
+   ],
+   "variationOf": "barbell-curls",
+   "swaps": [
+    {
+     "to": "db-hammer-curls",
+     "when": "no barbell"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "reverse-cable-curls",
+   "name": "Reverse Cable Curls",
+   "aliases": [
+    "Reverse Cable Curl",
+    "Reverse EZ-Bar Cable Curl"
+   ],
+   "pattern": "curl",
+   "primary": [
+    "brachialis",
+    "forearms"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Attach a straight or EZ bar to a low cable and hold it overhand.",
+    "Keep your elbows at your sides and your wrists straight.",
+    "Curl the bar up to chest height.",
+    "Lower slowly, keeping tension on the cable."
+   ],
+   "variationOf": "cable-curls",
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "reverse-corkscrews",
    "name": "Reverse Corkscrews",
    "pattern": "core-flexion",
@@ -10937,6 +14721,36 @@
     "name": "ATHLEAN-X",
     "url": "https://learn.athleanx.com/articles/the-perfect-home-workout-one-month-plan"
    },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "reverse-crunches",
+   "name": "Reverse Crunches",
+   "aliases": [
+    "Reverse Crunch"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your knees bent over your hips.",
+    "Curl your hips off the floor and bring your knees toward your chest.",
+    "Use your abs, not a swing of your legs.",
+    "Lower slowly until your hips touch down."
+   ],
+   "variationOf": "crunches",
+   "video": null,
+   "source": "casey",
    "apps": [
     "eet",
     "bwwr"
@@ -10997,7 +14811,21 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Back"
+    ],
+    "levels": [
+     "beginner"
+    ],
+    "listedUnder": [
+     [
+      "Back",
+      "Beginner"
+     ]
+    ]
+   }
   },
   {
    "id": "reverse-lunge-to-high-knee",
@@ -11043,6 +14871,114 @@
    ]
   },
   {
+   "id": "reverse-sled-drags",
+   "name": "Reverse Sled Drags",
+   "aliases": [
+    "Reverse Sled Drag"
+   ],
+   "pattern": "carry",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "calves",
+    "glutes"
+   ],
+   "equipment": [
+    "sled"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Face the sled and hold the straps or handles with straight arms.",
+    "Sit back into a slight squat until the straps are tight.",
+    "Walk backward in short steps, pushing through the balls of your feet.",
+    "Stay low and keep your chest up."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "reverse-lunge-to-high-knee",
+     "when": "no sled"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "reverse-grip-smith-machine-bench-press",
+   "name": "Reverse-Grip Smith Machine Bench Press",
+   "aliases": [
+    "Reverse-Grip Smith Machine Press"
+   ],
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front-delts",
+    "biceps"
+   ],
+   "equipment": [
+    "gym-machine",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on a bench under the bar and grip it underhand, about shoulder width, thumbs wrapped.",
+    "Unhook the bar and lower it to your lower chest, elbows close to your sides.",
+    "Press up until your arms are nearly straight.",
+    "Hook the bar when you're done."
+   ],
+   "variationOf": "barbell-bench-press",
+   "swaps": [
+    {
+     "to": "db-underhand-bench-press",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "roll-ups",
+   "name": "Roll-Ups",
+   "aliases": [
+    "Rollups"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie flat with your legs straight and your arms overhead.",
+    "Reach your arms up and curl up slowly, one part of your back at a time.",
+    "Reach toward your toes.",
+    "Roll back down just as slowly."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "rotational-pushups",
    "name": "Rotational Pushups",
    "aliases": [
@@ -11072,7 +15008,21 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Chest"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Chest",
+      "Hard"
+     ]
+    ]
+   }
   },
   {
    "id": "rotator-cuff-external-rotations",
@@ -11156,6 +15106,75 @@
    ]
   },
   {
+   "id": "safety-bar-squats",
+   "name": "Safety Bar Squats",
+   "aliases": [
+    "Safety Squat Bar Squat",
+    "Safety Squat Bar Squats"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "mid-back"
+   ],
+   "equipment": [
+    "barbell",
+    "squat-rack"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the padded yoke of a safety squat bar on your shoulders and hold the handles.",
+    "Brace your core and keep your upper back tight, since the bar tips you forward.",
+    "Sit down until your thighs reach parallel or a little below.",
+    "Drive up through your whole foot."
+   ],
+   "variationOf": "barbell-back-squats",
+   "swaps": [
+    {
+     "to": "db-squats",
+     "when": "no safety bar"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "scissor-v-ups",
+   "name": "Scissor V-Ups",
+   "pattern": "core-flexion",
+   "primary": [
+    "core",
+    "hip-flexors"
+   ],
+   "secondary": [
+    "obliques"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your legs straight and your arms overhead.",
+    "Sit up as you lift your legs into a V.",
+    "Cross your legs in a scissor at the top.",
+    "Lower slowly and cross the other way on the next rep."
+   ],
+   "variationOf": "jackknives-level-2",
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "seated-cable-rows",
    "name": "Seated Cable Rows",
    "pattern": "pull-horizontal",
@@ -11226,6 +15245,38 @@
    ]
   },
   {
+   "id": "seated-corkscrews",
+   "name": "Seated Corkscrews",
+   "pattern": "core-rotation",
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit leaning back with your hands on the floor behind you and your feet lifted.",
+    "Pull your knees in and across toward one shoulder.",
+    "Push your legs back out straight.",
+    "Pull them in toward the other side."
+   ],
+   "variationOf": "corkscrews",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/abs-for-men/best-ab-workout-at-home"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "seated-forward-fold",
    "name": "Seated Forward Fold",
    "pattern": "stretch",
@@ -11265,6 +15316,43 @@
    "apps": [
     "eet",
     "bwwr"
+   ]
+  },
+  {
+   "id": "seated-leg-curls",
+   "name": "Seated Leg Curls",
+   "aliases": [
+    "Seated Leg Curl"
+   ],
+   "pattern": "leg-curl",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit with your knees lined up with the machine's pivot and the pad behind your lower calves.",
+    "Lock the thigh pad down snugly.",
+    "Pull your heels down and back as far as you can.",
+    "Return slowly until your legs are nearly straight."
+   ],
+   "variationOf": "lying-leg-curls",
+   "swaps": [
+    {
+     "to": "slick-floor-bridge-hamstring-curls",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
    ]
   },
   {
@@ -11464,6 +15552,38 @@
    ]
   },
   {
+   "id": "shuffle-to-reverse-lunge",
+   "name": "Shuffle to Reverse Lunge",
+   "aliases": [
+    "Shuffle | Reverse Lunge"
+   ],
+   "pattern": "cardio",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "hip-flexors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Step back into a reverse lunge.",
+    "Stand up and go into quick forward and back foot shuffles, like a skier.",
+    "Step back into a lunge on the other leg.",
+    "Keep your feet light and your chest up."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "side-bridge-and-reach",
    "name": "Side Bridge & Reach",
    "pattern": "core-lateral",
@@ -11618,12 +15738,27 @@
     "Copenhagen Plank"
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/SidePlank.mp4",
    "source": "casey",
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core: Strength"
+    ],
+    "levels": [
+     "beginner"
+    ],
+    "listedUnder": [
+     [
+      "Core: Strength",
+      "Beginner"
+     ]
+    ],
+    "singleSided": true
+   }
   },
   {
    "id": "side-plank-to-side-crunch",
@@ -11666,6 +15801,52 @@
     "eet",
     "bwwr"
    ]
+  },
+  {
+   "id": "side-plank-with-leg-lift",
+   "name": "Side Plank with Leg Lift",
+   "aliases": [
+    "Lifted Side Planks"
+   ],
+   "pattern": "core-lateral",
+   "primary": [
+    "core",
+    "obliques"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Lie on one side with your legs straight and prop up your upper body on your forearm.",
+    "Raise your hips so your body forms a straight line from your head to your heels.",
+    "Lift your top leg away from the bottom one and hold it there, keeping it straight.",
+    "Brace your abs and don't let your hips drop. Hold, then switch sides."
+   ],
+   "variationOf": "side-plank",
+   "video": "/resources/SidePlankWithLegLift.mp4",
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core: Strength"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Core: Strength",
+      "Medium"
+     ]
+    ],
+    "singleSided": true
+   }
   },
   {
    "id": "side-scissor-crunches",
@@ -11734,6 +15915,56 @@
    "apps": [
     "eet",
     "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Core",
+      "Medium"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sidewinders",
+   "name": "Sidewinders",
+   "aliases": [
+    "Squat Twist Knee Drops"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "obliques"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Hold a wide squat with your arms straight out in front and your hands clasped.",
+    "Turn your arms and chest to one side and drop the opposite-side knee toward the floor.",
+    "Come back to the wide squat without standing up.",
+    "Turn to the other side and keep alternating."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/best-fat-burning-workout-no-equipment"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
    ]
   },
   {
@@ -11768,7 +15999,25 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Legs: Strength"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Legs: Strength",
+      "Hard"
+     ]
+    ],
+    "singleSided": true,
+    "equipment": [
+     "Chair/Box/Bench"
+    ]
+   }
   },
   {
    "id": "single-leg-cable-rdls",
@@ -11826,7 +16075,7 @@
     "Press through the standing foot to rise. Finish one side, then switch."
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/SingleLegHeelTouchSquats.mp4",
    "source": "casey",
    "credit": {
     "name": "Maniac Muscle",
@@ -11835,7 +16084,22 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Legs: Strength"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Legs: Strength",
+      "Hard"
+     ]
+    ],
+    "singleSided": true
+   }
   },
   {
    "id": "single-leg-hip-bucks",
@@ -11880,6 +16144,114 @@
    ]
   },
   {
+   "id": "single-arm-cable-pushdowns",
+   "name": "Single-Arm Cable Pushdowns",
+   "aliases": [
+    "One-Arm Pushdowns"
+   ],
+   "pattern": "elbow-extension",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Stand facing a high cable with a handle in one hand and your elbow at your side.",
+    "Push your hand down until your arm is straight.",
+    "Squeeze your triceps.",
+    "Return slowly, finish your reps, then switch arms."
+   ],
+   "variationOf": "triceps-pushdowns",
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "single-arm-cable-rows",
+   "name": "Single-Arm Cable Rows",
+   "aliases": [
+    "Single-Arm Bent-Over Cable Row",
+    "Standing Single-Arm Cable Row"
+   ],
+   "pattern": "pull-horizontal",
+   "primary": [
+    "lats",
+    "mid-back"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Stand facing the cable with a handle in one hand, in a staggered stance.",
+    "Hinge slightly, or bend over further for a bent-over row, with your back flat.",
+    "Pull your elbow back toward your hip.",
+    "Reach forward slowly for a stretch. Finish your reps, then switch arms."
+   ],
+   "variationOf": "seated-cable-rows",
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "single-leg-extensions",
+   "name": "Single-Leg Extensions",
+   "aliases": [
+    "Single-Leg Extension"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Set up as for leg extensions, with one leg behind the pad.",
+    "Straighten that leg without letting your hips lift off the seat.",
+    "Pause and squeeze your quad at the top.",
+    "Lower slowly, finish your reps, then switch legs."
+   ],
+   "variationOf": "leg-extensions",
+   "swaps": [
+    {
+     "to": "sissy-squats",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "single-leg-l-sit",
    "name": "Single-Leg L-Sit",
    "pattern": "core-stability",
@@ -11904,7 +16276,249 @@
    "apps": [
     "eet",
     "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core: Strength"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Core: Strength",
+      "Hard"
+     ]
+    ],
+    "singleSided": true
+   }
+  },
+  {
+   "id": "single-leg-leg-press",
+   "name": "Single-Leg Leg Press",
+   "aliases": [
+    "Unilateral Leg Press"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "adductors"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Set up as for the leg press, with one foot in the middle of the platform.",
+    "Lower the sled until your knee reaches about 90 degrees, keeping it in line with your toes.",
+    "Press back up through your whole foot without twisting your hips.",
+    "Finish your reps, then switch legs."
+   ],
+   "variationOf": "leg-press",
+   "swaps": [
+    {
+     "to": "db-bulgarian-split-squats",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
    ]
+  },
+  {
+   "id": "single-leg-lying-leg-curls",
+   "name": "Single-Leg Lying Leg Curls",
+   "aliases": [
+    "Lying Single-Leg Curl",
+    "Single-Leg Curls",
+    "Single-Leg Hamstring Curl"
+   ],
+   "pattern": "leg-curl",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Set up as for lying leg curls, with one leg under the roller.",
+    "Curl your heel toward your glutes without twisting your hips.",
+    "Squeeze at the top.",
+    "Lower slowly, finish your reps, then switch legs."
+   ],
+   "variationOf": "lying-leg-curls",
+   "swaps": [
+    {
+     "to": "db-lying-leg-curls",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "single-leg-rdls",
+   "name": "Single-Leg RDLs",
+   "aliases": [
+    "Single-Leg Romanian Deadlifts",
+    "Bodyweight Single-Leg RDLs"
+   ],
+   "pattern": "hinge",
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "core"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Stand on one leg with a soft bend in that knee.",
+    "Hinge at the hips and reach the other leg straight behind you.",
+    "Keep your back flat and your hips level until you feel your hamstring stretch.",
+    "Squeeze your glute to stand. Finish your reps, then switch legs."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "single-leg-seated-leg-curls",
+   "name": "Single-Leg Seated Leg Curls",
+   "aliases": [
+    "Seated Single-Leg Curl"
+   ],
+   "pattern": "leg-curl",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Set up as for seated leg curls, with one leg on the pad.",
+    "Pull your heel down and back as far as you can.",
+    "Pause and squeeze your hamstring.",
+    "Return slowly, finish your reps, then switch legs."
+   ],
+   "variationOf": "seated-leg-curls",
+   "swaps": [
+    {
+     "to": "slick-floor-bridge-hamstring-curls",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "sissy-squats",
+   "name": "Sissy Squats",
+   "aliases": [
+    "Sissy Squat"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "core",
+    "hip-flexors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand tall and hold something sturdy with one hand.",
+    "Rise onto your toes and lean back, bending your knees forward.",
+    "Keep a straight line from your knees to your shoulders as you lower.",
+    "Go only as low as your knees allow, then squeeze your quads to come back up."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "elbow-strike-sit-ups",
+   "name": "Sit Up Elbow Thrusts",
+   "aliases": [
+    "Elbow Strike Sit-Ups"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "obliques",
+    "front-delts"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on your back with your knees bent, feet flat, and your hands up in a guard by your head.",
+    "Sit up quickly.",
+    "At the top, rotate your torso and drive one elbow across your body in a strike.",
+    "Lower slowly, then sit up and strike with the other elbow."
+   ],
+   "variationOf": null,
+   "video": "/resources/ElbowStrikeSitUps.mp4",
+   "source": "casey",
+   "credit": {
+    "name": "DAREBEE",
+    "url": "https://darebee.com/exercises/elbow-strike-sit-ups.html"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Core",
+      "Medium"
+     ]
+    ]
+   }
   },
   {
    "id": "skier-hops",
@@ -11947,6 +16561,46 @@
    "apps": [
     "eet",
     "bwwr"
+   ]
+  },
+  {
+   "id": "sled-push",
+   "name": "Sled Push",
+   "aliases": [
+    "Sled Pushes"
+   ],
+   "pattern": "carry",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "core",
+    "hamstrings"
+   ],
+   "equipment": [
+    "sled"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Grip the posts and lean in with your arms bent or straight and your back flat.",
+    "Drive through the balls of your feet in short, powerful steps.",
+    "Keep your hips low and your core tight.",
+    "Keep the sled moving the whole way."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "mountain-climbers",
+     "when": "no sled"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
    ]
   },
   {
@@ -12031,6 +16685,122 @@
    ]
   },
   {
+   "id": "smith-machine-front-squats",
+   "name": "Smith Machine Front Squats",
+   "aliases": [
+    "Smith Machine Front Squat"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Rest the bar across the front of your shoulders with your elbows high.",
+    "Set your feet about shoulder width and unhook the bar.",
+    "Sit straight down, keeping your chest tall.",
+    "Drive back up through your whole foot."
+   ],
+   "variationOf": "front-squats",
+   "swaps": [
+    {
+     "to": "db-goblet-squats",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "smith-machine-shoulder-press",
+   "name": "Smith Machine Shoulder Press",
+   "aliases": [
+    "Seated Smith Machine Press"
+   ],
+   "pattern": "push-vertical",
+   "primary": [
+    "front-delts",
+    "side-delts"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "equipment": [
+    "gym-machine",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set an upright bench under the bar so it comes down just in front of your face.",
+    "Grip the bar a little wider than your shoulders and unhook it.",
+    "Lower it to about chin height.",
+    "Press up without arching your back."
+   ],
+   "variationOf": "barbell-overhead-press",
+   "swaps": [
+    {
+     "to": "db-overhead-press",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "smith-machine-squats",
+   "name": "Smith Machine Squats",
+   "aliases": [
+    "Smith Machine Squat"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the bar on your upper back and your feet slightly in front of it.",
+    "Turn the bar to unhook it and brace your core.",
+    "Sit down until your thighs reach parallel.",
+    "Drive up through your whole foot, then hook the bar when you're done."
+   ],
+   "variationOf": "barbell-back-squats",
+   "swaps": [
+    {
+     "to": "db-squats",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "snatch-grip-deadlifts",
    "name": "Snatch Grip Deadlifts",
    "aliases": [
@@ -12059,6 +16829,48 @@
     "Lower slowly."
    ],
    "variationOf": "barbell-deadlifts",
+   "swaps": [
+    {
+     "to": "db-deadlifts",
+     "when": "no barbell"
+    }
+   ],
+   "video": "/resources/SnatchGripDeadlifts.mp4",
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "snatch-grip-rack-pulls",
+   "name": "Snatch-Grip Rack Pulls",
+   "aliases": [
+    "Snatch-Grip Rack Pull"
+   ],
+   "pattern": "hinge",
+   "primary": [
+    "traps",
+    "mid-back"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings",
+    "lower-back",
+    "forearms"
+   ],
+   "equipment": [
+    "barbell",
+    "squat-rack"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Set the bar on the rack's safeties at about knee height.",
+    "Grip it much wider than your shoulders, back flat and chest up.",
+    "Drive your hips forward to stand tall, keeping the bar close.",
+    "Lower it back to the safeties with control."
+   ],
+   "variationOf": "snatch-grip-deadlifts",
    "swaps": [
     {
      "to": "db-deadlifts",
@@ -12151,6 +16963,39 @@
       "Expert/Advanced"
      ]
     ]
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "split-squat-lateral-hops",
+   "name": "Split Squat Lateral Hops",
+   "pattern": "jump",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "adductors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start in a split squat with one foot forward.",
+    "Hop to switch legs, landing softly in a split squat, for three switches.",
+    "Then hop sideways, staying in the split squat.",
+    "Do three more switches and hop back the other way."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/best-fat-burning-workout-no-equipment"
    },
    "apps": [
     "eet",
@@ -12709,6 +17554,41 @@
    ]
   },
   {
+   "id": "standing-ab-twists",
+   "name": "Standing Ab Twists",
+   "aliases": [
+    "Standing Cross-Body Crunches"
+   ],
+   "pattern": "core-rotation",
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand with your feet a little wider than your shoulders and your fists up by your chin.",
+    "Brace your abs.",
+    "Lift one knee as you bring the opposite elbow down to meet it.",
+    "Switch sides and keep alternating."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/10-minute-full-body-home-workout"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "standing-alternating-reverse-lunges",
    "name": "Standing Alternating Reverse Lunges",
    "aliases": [
@@ -12905,6 +17785,74 @@
    ]
   },
   {
+   "id": "standing-leg-curls",
+   "name": "Standing Leg Curls",
+   "aliases": [
+    "Standing Leg Curl"
+   ],
+   "pattern": "leg-curl",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "equipment": [
+    "gym-machine"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Stand facing the machine with the pad just above the heel of one leg.",
+    "Hold the handles and keep your hips still.",
+    "Curl your heel toward your glutes and squeeze.",
+    "Lower slowly, finish your reps, then switch legs."
+   ],
+   "variationOf": "lying-leg-curls",
+   "swaps": [
+    {
+     "to": "slick-floor-bridge-hamstring-curls",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "standing-leg-raises",
+   "name": "Standing Leg Raises",
+   "aliases": [
+    "Standing Leg Raise"
+   ],
+   "pattern": "hip-abduction",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hip-flexors",
+    "core"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Stand tall next to a wall or chair for balance.",
+    "Lift one leg straight out to the side without leaning.",
+    "Pause at the top and squeeze your glute.",
+    "Lower slowly, finish your reps, then switch legs."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "standing-quad-stretch",
    "name": "Standing Quad Stretch",
    "pattern": "stretch",
@@ -13044,6 +17992,40 @@
    ]
   },
   {
+   "id": "step-through-push-ups",
+   "name": "Step-Through Push-Ups",
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "core"
+   ],
+   "secondary": [
+    "obliques",
+    "triceps",
+    "front-delts"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Do a push-up.",
+    "At the top, bring one leg across under your body and tap that foot down on the other side.",
+    "Return to the plank.",
+    "Do another push-up and step through with the other leg."
+   ],
+   "variationOf": "push-ups",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/best-fat-burning-workout-no-equipment"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "straight-arm-pushdowns",
    "name": "Straight Arm Pushdowns",
    "pattern": "pull-vertical",
@@ -13122,6 +18104,46 @@
    ]
   },
   {
+   "id": "sumo-snatch-grip-high-pulls",
+   "name": "Sumo Snatch-Grip High Pulls",
+   "aliases": [
+    "Sumo Snatch-Grip High Pull"
+   ],
+   "pattern": "hinge",
+   "primary": [
+    "traps",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "side-delts",
+    "quads"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Take a wide stance with your toes out and grip the bar much wider than your shoulders.",
+    "Keep your back flat and drive through the floor.",
+    "As the bar passes your hips, extend hard and pull your elbows high.",
+    "Let the bar come down under control and reset."
+   ],
+   "variationOf": null,
+   "swaps": [
+    {
+     "to": "db-high-pull",
+     "when": "no barbell"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "superhuman-push-ups",
    "name": "Superhuman Push-Ups",
    "pattern": "push-horizontal",
@@ -13175,27 +18197,31 @@
    ]
   },
   {
-   "id": "supine-elbow-press",
-   "name": "Supine Elbow Press",
-   "pattern": "pull-horizontal",
+   "id": "supermans",
+   "name": "Supermans",
+   "aliases": [
+    "Superman"
+   ],
+   "pattern": "back-extension",
    "primary": [
-    "mid-back",
-    "rear-delts"
+    "lower-back",
+    "glutes"
    ],
    "secondary": [
-    "traps"
+    "mid-back",
+    "hamstrings"
    ],
    "equipment": [],
    "level": null,
    "unilateral": false,
    "cues": [
-    "Lie on your back with your knees bent and your elbows bent at your sides.",
-    "Drive your elbows into the floor to lift your upper back and chest.",
-    "Squeeze your shoulder blades together at the top.",
-    "Lower slowly."
+    "Lie face down with your legs straight and your arms overhead.",
+    "Squeeze your glutes and lift your arms, chest and legs together.",
+    "Pause at the top, looking at the floor.",
+    "Lower with control."
    ],
    "variationOf": null,
-   "video": "/resources/SupineElbowPress.mp4",
+   "video": null,
    "source": "casey",
    "apps": [
     "eet",
@@ -13303,6 +18329,42 @@
    ]
   },
   {
+   "id": "swiss-bar-bench-press",
+   "name": "Swiss Bar Bench Press",
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front-delts"
+   ],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on a bench and take a neutral grip on a Swiss (multi-grip) bar, palms facing each other.",
+    "Lower the bar to your mid chest with your elbows slightly tucked.",
+    "Pause lightly.",
+    "Press up until your arms are straight."
+   ],
+   "variationOf": "barbell-bench-press",
+   "swaps": [
+    {
+     "to": "db-elbows-tucked-bench-press",
+     "when": "no Swiss bar"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "taps",
    "name": "Taps",
    "aliases": [
@@ -13338,7 +18400,28 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Chest",
+     "Cardio"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Chest",
+      "Hard"
+     ]
+    ],
+    "extraCategories": [
+     "Cardio"
+    ],
+    "equipment": [
+     "Chair/Box/Bench"
+    ]
+   }
   },
   {
    "id": "thoracic-spine-extension",
@@ -13474,6 +18557,38 @@
    ]
   },
   {
+   "id": "towel-low-rows",
+   "name": "Towel Low Rows",
+   "aliases": [
+    "Towel Rows"
+   ],
+   "pattern": "pull-horizontal",
+   "primary": [
+    "mid-back",
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear-delts"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit with your knees bent and hold a towel in front of you with both hands.",
+    "Pull the ends apart hard and keep that tension the whole time.",
+    "Row your elbows back toward your hips and squeeze your shoulder blades.",
+    "Reach forward slowly."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "triceps-pushdowns",
    "name": "Triceps Pushdowns",
    "pattern": "elbow-extension",
@@ -13501,6 +18616,61 @@
    "variationOf": null,
    "video": "/resources/TricepsPushdowns.mp4",
    "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Triceps"
+    ],
+    "levels": [
+     "beginner"
+    ],
+    "listedUnder": [
+     [
+      "Triceps",
+      "Beginner"
+     ]
+    ],
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
+  },
+  {
+   "id": "triceps-toe-taps",
+   "name": "Triceps Toe Taps",
+   "aliases": [
+    "Crab Toe Touches",
+    "Crab Toe Taps"
+   ],
+   "pattern": "core-stability",
+   "primary": [
+    "core",
+    "triceps"
+   ],
+   "secondary": [
+    "glutes",
+    "hip-flexors",
+    "obliques"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit with your hands behind you and your feet flat, then lift your hips off the floor.",
+    "Kick one foot up and reach the opposite hand to touch your toes.",
+    "Put them down without dropping your hips.",
+    "Switch sides and keep alternating."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/10-minute-full-body-home-workout"
+   },
    "apps": [
     "eet",
     "bwwr"
@@ -13689,7 +18859,25 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Back"
+    ],
+    "levels": [
+     "advanced"
+    ],
+    "listedUnder": [
+     [
+      "Back",
+      "Hard"
+     ]
+    ],
+    "singleSided": true,
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
   },
   {
    "id": "tubing-bicep-curls",
@@ -13719,7 +18907,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Biceps"
+    ],
+    "levels": [
+     "beginner"
+    ],
+    "listedUnder": [
+     [
+      "Biceps",
+      "Beginner"
+     ]
+    ],
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
   },
   {
    "id": "tubing-external-rotation",
@@ -13746,7 +18951,25 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Shoulders"
+    ],
+    "levels": [
+     "beginner"
+    ],
+    "listedUnder": [
+     [
+      "Shoulders",
+      "Beginner"
+     ]
+    ],
+    "singleSided": true,
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
   },
   {
    "id": "tubing-rotational-chest-press",
@@ -13800,7 +19023,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Chest"
+    ],
+    "levels": [
+     "beginner"
+    ],
+    "listedUnder": [
+     [
+      "Chest",
+      "Beginner"
+     ]
+    ],
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
   },
   {
    "id": "tubing-tricep-kickbacks",
@@ -13827,7 +19067,25 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Triceps"
+    ],
+    "levels": [
+     "beginner"
+    ],
+    "listedUnder": [
+     [
+      "Triceps",
+      "Beginner"
+     ]
+    ],
+    "singleSided": true,
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
   },
   {
    "id": "tubing-tricep-push-aways",
@@ -13854,7 +19112,24 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Triceps"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Triceps",
+      "Medium"
+     ]
+    ],
+    "equipment": [
+     "Resistance Band"
+    ]
+   }
   },
   {
    "id": "tubing-woodchopper-pushdowns",
@@ -13880,6 +19155,39 @@
    "variationOf": null,
    "video": null,
    "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "twisting-kneeling-push-ups",
+   "name": "Twisting Kneeling Push-Ups",
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "obliques",
+    "triceps",
+    "front-delts"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start in a push-up position on your knees with your body straight from knees to head.",
+    "Do a push-up.",
+    "As you press up, turn your chest toward one arm and squeeze.",
+    "Lower and turn toward the other arm on the next rep."
+   ],
+   "variationOf": "twisting-push-ups",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/the-perfect-push-up-workout-3-levels"
+   },
    "apps": [
     "eet",
     "bwwr"
@@ -13925,6 +19233,43 @@
       "Expert/Advanced"
      ]
     ]
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "twisting-pistons",
+   "name": "Twisting Pistons",
+   "aliases": [
+    "Twisting Plank Hops"
+   ],
+   "pattern": "core-rotation",
+   "primary": [
+    "core",
+    "obliques"
+   ],
+   "secondary": [
+    "hip-flexors",
+    "front-delts",
+    "quads"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Start in a forearm plank with your feet shoulder width apart.",
+    "Hop both feet in and toward the left.",
+    "Hop back to the plank.",
+    "Hop in and toward the right, and keep alternating."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/best-fat-burning-workout-no-equipment"
    },
    "apps": [
     "eet",
@@ -13978,6 +19323,71 @@
    ]
   },
   {
+   "id": "twisting-push-ups",
+   "name": "Twisting Push-Ups",
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "obliques",
+    "triceps",
+    "front-delts"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Do a push-up.",
+    "As you press up, turn your chest toward one arm so that arm ends up across your body.",
+    "Squeeze that side of your chest at the top.",
+    "Lower and turn toward the other arm on the next rep."
+   ],
+   "variationOf": "push-ups",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/the-perfect-push-up-workout-3-levels"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "up-downs",
+   "name": "Up Downs",
+   "aliases": [
+    "Up-Downs"
+   ],
+   "pattern": "cardio",
+   "primary": [
+    "quads",
+    "chest"
+   ],
+   "secondary": [
+    "core",
+    "front-delts"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lower your hands to the floor.",
+    "Step or jump your feet back into a plank.",
+    "Step back in and stand up tall.",
+    "Add a small hop at the top for more. No push-up needed."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "upper-crunch",
    "name": "Upper Crunch",
    "pattern": "core-flexion",
@@ -14003,7 +19413,21 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core"
+    ],
+    "levels": [
+     "beginner"
+    ],
+    "listedUnder": [
+     [
+      "Core",
+      "Beginner"
+     ]
+    ]
+   }
   },
   {
    "id": "v-sit-rope-climbs",
@@ -14031,7 +19455,21 @@
    "apps": [
     "eet",
     "bwwr"
-   ]
+   ],
+   "workoutRandomizer": {
+    "focusAreas": [
+     "Core"
+    ],
+    "levels": [
+     "intermediate"
+    ],
+    "listedUnder": [
+     [
+      "Core",
+      "Medium"
+     ]
+    ]
+   }
   },
   {
    "id": "v-sit-cross-punches",
@@ -14071,6 +19509,98 @@
      ]
     ]
    },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "v-sit-hold",
+   "name": "V-Sit Hold",
+   "aliases": [
+    "V-Sit Holds"
+   ],
+   "pattern": "core-stability",
+   "primary": [
+    "core",
+    "hip-flexors"
+   ],
+   "secondary": [
+    "quads"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit and lean back with your chest up.",
+    "Lift your legs until your body makes a V, with your knees bent if you need to.",
+    "Reach your arms forward beside your legs, or put your hands down for support.",
+    "Hold and keep breathing without rounding your back."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "v-sit-pulses",
+   "name": "V-Sit Pulses",
+   "pattern": "core-flexion",
+   "primary": [
+    "core",
+    "hip-flexors"
+   ],
+   "secondary": [
+    "quads"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Sit in a V with your hands on the floor behind you and your legs lifted.",
+    "Pull your legs a few inches toward your chest.",
+    "Push them back out without letting your feet touch down.",
+    "Keep the pulses small and quick."
+   ],
+   "variationOf": "v-sit-hold",
+   "video": null,
+   "source": "casey",
+   "credit": {
+    "name": "ATHLEAN-X",
+    "url": "https://learn.athleanx.com/articles/best-fat-burning-workout-no-equipment"
+   },
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "v-sit-scissor-holds",
+   "name": "V-Sit Scissor Holds",
+   "pattern": "core-stability",
+   "primary": [
+    "core",
+    "hip-flexors"
+   ],
+   "secondary": [
+    "quads",
+    "adductors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Get into a V-sit with your legs lifted and your chest up.",
+    "Cross one leg over the other, then switch, in small scissors.",
+    "Keep your upper body still.",
+    "Put your hands down behind you if you need support."
+   ],
+   "variationOf": "v-sit-hold",
+   "video": null,
+   "source": "casey",
    "apps": [
     "eet",
     "bwwr"
@@ -14158,6 +19688,35 @@
    ]
   },
   {
+   "id": "walking-lunges",
+   "name": "Walking Lunges",
+   "pattern": "lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "adductors"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand tall and take a long step forward.",
+    "Lower until your back knee is just above the floor.",
+    "Push through your front heel and step straight into the next lunge.",
+    "Keep your chest up as you travel."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
    "id": "walking-marches",
    "name": "Walking Marches",
    "aliases": [
@@ -14204,6 +19763,147 @@
    "apps": [
     "eet",
     "bwwr"
+   ]
+  },
+  {
+   "id": "wall-sit",
+   "name": "Wall Sit",
+   "aliases": [
+    "Wall Sits"
+   ],
+   "pattern": "squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lean your back flat against a wall and walk your feet out.",
+    "Slide down until your knees are at about 90 degrees.",
+    "Keep your heels down and your back on the wall.",
+    "Hold and keep breathing."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "wall-slides",
+   "name": "Wall Slides",
+   "pattern": "mobility",
+   "primary": [
+    "mid-back"
+   ],
+   "secondary": [
+    "rotator-cuff",
+    "side-delts"
+   ],
+   "equipment": [],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand facing a wall with your forearms on it and your elbows at about 90 degrees.",
+    "Slide your arms up until they're nearly straight.",
+    "Keep your ribs down and your shoulders away from your ears.",
+    "Slide back down slowly."
+   ],
+   "variationOf": null,
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet",
+    "bwwr"
+   ]
+  },
+  {
+   "id": "weighted-decline-sit-ups",
+   "name": "Weighted Decline Sit-Ups",
+   "aliases": [
+    "Weighted Decline Sit-Up"
+   ],
+   "pattern": "core-flexion",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip-flexors"
+   ],
+   "equipment": [
+    "dumbbells",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Hook your feet into a decline bench and hold a weight against your chest.",
+    "Lower your back slowly toward the bench.",
+    "Curl up to sitting, leading with your chest.",
+    "Keep the weight close the whole time."
+   ],
+   "variationOf": "db-sit-ups",
+   "swaps": [
+    {
+     "to": "db-sit-ups",
+     "when": "no decline bench"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "weight-plate",
+     "bench"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "wide-grip-smith-machine-bench-press",
+   "name": "Wide-Grip Smith Machine Bench Press",
+   "aliases": [
+    "Wide-Grip Smith Machine Press"
+   ],
+   "pattern": "push-horizontal",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front-delts",
+    "triceps"
+   ],
+   "equipment": [
+    "gym-machine",
+    "bench"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Lie on a flat bench under the bar and grip it wider than your shoulders.",
+    "Unhook the bar and lower it to your mid chest with control.",
+    "Press up without locking your elbows hard.",
+    "Hook the bar when you're done."
+   ],
+   "variationOf": "barbell-bench-press",
+   "swaps": [
+    {
+     "to": "db-flat-bench-press",
+     "when": "no machine"
+    }
+   ],
+   "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
    ]
   },
   {
