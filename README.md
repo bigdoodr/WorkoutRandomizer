@@ -5,7 +5,8 @@ A flexible bodyweight workout app for iPhone, iPad, Mac and Apple Watch. It buil
 
 - Random Routine Generator - Pick a goal (General Fitness, Fat Burn, Cardio Endurance, Strength / Power or HIIT), your focus areas, difficulty and equipment, and let the app build a balanced workout
 - Stretch Mode - Flip the picker on Generate to Stretch for a generated stretch routine
-- Focus Area Selection - Target Chest, Legs, Shoulders, Triceps, Glutes, Core, Cardio, or any combination
+- Focus Area Selection - Target Chest, Back, Legs, Shoulders, Biceps, Triceps, Glutes, Core, Cardio, or any combination
+- Equipment - Bodyweight only, or add a chair or box, pull-up bar, resistance bands, ab roller, exercise ball, slam ball or jump rope
 - Difficulty Levels - Choose from Beginner, Medium, Hard, or Expert/Advanced
 - Timer Styles - Standard, Pyramid, Repeating Blocks or an Add-On ladder, with work and rest times, optional warm-ups and cool-downs matched to your focus areas, and Custom Timers for any single exercise
 - Exercises Tab - The full catalog (Library) and your own moves (Mine); search by name and tap a move for its demo video, the muscles it works and step-by-step instructions
