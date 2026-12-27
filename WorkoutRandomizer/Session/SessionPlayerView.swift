@@ -187,12 +187,28 @@ struct SessionPlayerView: View {
                 .foregroundStyle(.secondary)
         }
 
+        howToCard(roomy: roomy, scale: scale)
+
         #if os(iOS)
         if isRunning {
             WatchMetricsSection(connectivityManager: connectivityManager, showsPanelWhenLive: false)
                 .padding(.top, 4)
         }
         #endif
+    }
+
+    /// Instructions for the move on screen, or during a rest for the one after it. A rest has no
+    /// video of its own, so its instructions bring the clip along (the roomy layout's Up Next card
+    /// is already playing it).
+    @ViewBuilder
+    private func howToCard(roomy: Bool, scale: CGFloat) -> some View {
+        if !p.isFinished, let step = p.videoStep, controller.plan.steps.indices.contains(step) {
+            HowToCard(name: controller.plan.steps[step].name,
+                      isUpcoming: p.isRestLike,
+                      videoURL: p.isRestLike && !roomy ? controller.videoURL(forStep: step) : nil,
+                      tint: options.tint,
+                      scale: roomy ? scale : 1)
+        }
     }
 
     private func controlButton(icon: String, label: String, color: Color, size: CGFloat, iconSize: CGFloat) -> some View {

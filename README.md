@@ -16,6 +16,7 @@ A flexible bodyweight workout app for iPhone, iPad, Mac and Apple Watch. It buil
 - Lock Screen Cues & Live Activity - Cues keep playing on time with your iPhone locked, and a Live Activity and the Dynamic Island show the current move and time left
 - History & Streaks - Every workout, routine and stretch you finish is saved to History, with your weekly streak and this week's totals; the recap compares today with last time
 - Exercise Demo Videos - Watch guided video demonstrations for each exercise, with stream or download-to-device options
+- How to Do It - One tap on the workout screen opens the instructions for the current move (or, during a rest, the next one and its video), without leaving the countdown
 - Auto-Updating Exercise Catalog - New exercises, videos and routines are picked up automatically without an app update
 - Timer Controls - Pause, resume, skip, or cancel your routine at any time
 - Audio Alerts & Haptics - Get audio and haptic feedback when each exercise starts, ends, or is about to end
