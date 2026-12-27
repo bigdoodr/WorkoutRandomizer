@@ -8,8 +8,6 @@ import SwiftUI
 import AVKit
 #endif
 
-nonisolated let tmpVariant: Int = (1...3).first { CommandLine.arguments.contains("-equip\($0)") } ?? 0
-
 struct CatalogEntry: Identifiable, Hashable {
     static func == (lhs: CatalogEntry, rhs: CatalogEntry) -> Bool {
         lhs.id == rhs.id
@@ -64,13 +62,13 @@ struct ExercisesView: View {
 
     #if DEBUG
     // Screenshot mode opens the library filtered to Cardio, where the newer moves show.
-    @State private var selectedArea: String = "All"
+    @State private var selectedArea: String = ScreenshotMode.scene == "exercises" ? "Cardio" : "All"
     #else
     @State private var selectedArea: String = "All"
     #endif
     @State private var selectedDifficulty: String = "All"
     /// Equipment labels to show; empty shows everything.
-    @State private var equipmentFilter: Set<String> = tmpVariant > 0 ? ["Resistance Band"] : []
+    @State private var equipmentFilter: Set<String> = []
     @StateObject private var videoManager = VideoManager.shared
 
     private static let stretchAreaNames: Set<String> = [
@@ -426,14 +424,7 @@ struct ExercisesView: View {
             }
         } label: {
 #if os(iOS)
-            // The symbol has no filled version, so color shows that the filter is on.
-            switch tmpVariant {
-            case 1: Label(equipmentFilterTitle, systemImage: "lasso")
-            case 2: Label { Text(equipmentFilterTitle) } icon: {
-                Image(systemName: "lasso").symbolRenderingMode(.palette).foregroundStyle(Color.accentColor) }
-            case 3: Image(systemName: "lasso").foregroundStyle(.white).padding(5).background(Color.accentColor, in: .circle)
-            default: Label(equipmentFilterTitle, systemImage: "lasso")
-            }
+            Label(equipmentFilterTitle, systemImage: "lasso")
 #else
             HStack(spacing: 4) {
                 Image(systemName: "lasso")
@@ -450,8 +441,10 @@ struct ExercisesView: View {
 #if os(iOS)
         // Keep the menu open while picking several (not available on macOS).
         .menuActionDismissBehavior(.disabled)
+        // The symbol has no filled version, so color shows that the filter is on. The toolbar
+        // ignores a foreground style on the label; it needs a tint on the menu.
+        .tint(equipmentFilter.isEmpty ? nil : Color.accentColor)
 #endif
-        .tint(tmpVariant == 1 ? Color.accentColor : nil)
         .help("Filter by equipment")
         .accessibilityLabel("Equipment filter")
         .accessibilityValue(equipmentFilter.isEmpty ? "All" : equipmentFilterTitle)

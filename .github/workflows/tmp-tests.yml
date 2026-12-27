@@ -8,6 +8,16 @@ concurrency:
   group: tmp-tests-equipment-icon
   cancel-in-progress: true
 jobs:
+  mac:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          set -o pipefail
+          xcodebuild build -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "generic/platform=macOS" CODE_SIGNING_ALLOWED=NO 2>&1 | tee log.txt | grep -E "error:|BUILD "
+      - if: failure()
+        run: tail -60 log.txt
   screens:
     runs-on: xcode-27
     timeout-minutes: 40
@@ -15,6 +25,10 @@ jobs:
       - uses: actions/checkout@v5
       - name: Build
         run: |
+          # For the pictures only: start with the filter on when launched with -equip.
+          sed -i '' 's/equipmentFilter: Set<String> = \[\]/equipmentFilter: Set<String> = CommandLine.arguments.contains("-equip") ? ["Resistance Band"] : []/' WorkoutRandomizer/ExercisesView.swift
+          sed -i '' 's/ScreenshotMode.scene == "exercises" ? "Cardio" : "All"/"All"/' WorkoutRandomizer/ExercisesView.swift
+          grep -n '"-equip"' WorkoutRandomizer/ExercisesView.swift
           ID=$(xcrun simctl list devices available | grep -m1 iPhone | grep -oE '[0-9A-F-]{36}')
           set -o pipefail
           xcodebuild build -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee log.txt | grep --line-buffered -E "error:|BUILD "
@@ -30,10 +44,10 @@ jobs:
           SHOT=$(xcrun simctl create shots "$TYPE")
           xcrun simctl boot $SHOT; xcrun simctl bootstatus $SHOT | tail -1
           xcrun simctl install $SHOT "$APP"
-          for v in 1 2 3; do
-            xcrun simctl launch --terminate-running-process $SHOT $BID -screenshotMode -screenshotScene exercises -equip$v
-            sleep 20; xcrun simctl io $SHOT screenshot /tmp/shots/v$v.png
-          done
+          xcrun simctl launch --terminate-running-process $SHOT $BID -screenshotMode -screenshotScene exercises
+          sleep 25; xcrun simctl io $SHOT screenshot /tmp/shots/off.png
+          xcrun simctl launch --terminate-running-process $SHOT $BID -screenshotMode -screenshotScene exercises -equip
+          sleep 20; xcrun simctl io $SHOT screenshot /tmp/shots/on.png
           xcrun simctl shutdown $SHOT
       - name: Print pictures
         if: always()
