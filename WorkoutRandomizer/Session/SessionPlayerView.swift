@@ -6,7 +6,8 @@
 //  the demo video with the countdown (and live Watch numbers) over it, the name, Up Next and
 //  "N of M" beneath; on regular width (the iPhone Duo's inner display, iPads) larger text, an Up
 //  Next card with a looping preview of the next move and a segment bar; in landscape there, two
-//  columns.
+//  columns. On a half-folded iPhone Duo the video keeps to one side of the fold (the top half, when
+//  it's folded like a laptop) and everything else to the other.
 
 import SwiftUI
 #if canImport(AVKit)
@@ -252,6 +253,65 @@ struct SessionPlayerView: View {
         .padding(.horizontal)
     }
 
+    // MARK: - Half-folded iPhone Duo
+
+    /// The video on one side of the fold, the name, Up Next and controls on the other: above and
+    /// below when the phone is folded like a laptop, side by side when it's folded like a book.
+    @ViewBuilder
+    private func foldedContent(in size: CGSize, fold: DisplayFold, isRegular: Bool,
+                               @ViewBuilder controls: () -> some View) -> some View {
+        let info = ScrollView {
+            VStack(spacing: 12) { infoBlock(roomy: isRegular, scale: 1) }
+                .frame(maxWidth: .infinity, alignment: .top)
+                .padding(.horizontal)
+        }
+        .safeAreaInset(edge: .bottom) { controls() }
+
+        if fold.runsAcross {
+            VStack(spacing: 0) {
+                videoBlock()
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .padding(.horizontal)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: fold.frame.minY)
+                Color.clear.frame(height: fold.frame.height)
+                info.frame(height: size.height - fold.frame.maxY)
+            }
+        } else {
+            HStack(alignment: .top, spacing: 0) {
+                videoBlock()
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .padding(.leading)
+                    .padding(.top, 8)
+                    .frame(width: fold.frame.minX)
+                Color.clear.frame(width: fold.frame.width)
+                info.frame(width: size.width - fold.frame.maxX)
+            }
+        }
+    }
+
+    /// "Get Ready", 3, 2, 1. Kept to the video's side of the fold on a half-folded iPhone Duo.
+    private func countdownOverlay(_ count: Int) -> some View {
+        ZStack {
+            Color.black.opacity(0.55).ignoresSafeArea()
+            GeometryReader { proxy in
+                let fold = proxy.displayFold
+                VStack(spacing: 16) {
+                    Text("Get Ready").font(.title).fontWeight(.semibold).foregroundStyle(.white)
+                    Text("\(count)")
+                        .font(.system(size: 96, weight: .bold, design: .monospaced))
+                        .foregroundStyle(options.tint)
+                        .contentTransition(.numericText(countsDown: true))
+                    Text("First up: \(p.title)")
+                        .font(.headline)
+                        .foregroundStyle(.white.opacity(0.85))
+                }
+                .frame(width: fold.map { $0.runsAcross ? proxy.size.width : $0.frame.minX } ?? proxy.size.width,
+                       height: fold.map { $0.runsAcross ? $0.frame.minY : proxy.size.height } ?? proxy.size.height)
+            }
+        }
+    }
+
     // MARK: - Body
 
     var body: some View {
@@ -271,7 +331,11 @@ struct SessionPlayerView: View {
                 let buttonSize: CGFloat = isCompactHeight ? 64 : 80
                 let iconSize: CGFloat = isCompactHeight ? 24 : 30
                 let barPadding: CGFloat = isCompactHeight ? 8 : 12
-                if isRegular && isLandscape {
+                if let fold = proxy.displayFold {
+                    foldedContent(in: proxy.size, fold: fold, isRegular: isRegular) {
+                        controlsBar(buttonSize: buttonSize, iconSize: iconSize, verticalPadding: barPadding)
+                    }
+                } else if isRegular && isLandscape {
                     HStack(alignment: .top, spacing: 20) {
                         videoBlock()
                             .frame(width: proxy.size.width * 0.58)
@@ -365,20 +429,8 @@ struct SessionPlayerView: View {
         #endif
         .overlay {
             if let count = countdownValue {
-                ZStack {
-                    Color.black.opacity(0.55).ignoresSafeArea()
-                    VStack(spacing: 16) {
-                        Text("Get Ready").font(.title).fontWeight(.semibold).foregroundStyle(.white)
-                        Text("\(count)")
-                            .font(.system(size: 96, weight: .bold, design: .monospaced))
-                            .foregroundStyle(options.tint)
-                            .contentTransition(.numericText(countsDown: true))
-                        Text("First up: \(p.title)")
-                            .font(.headline)
-                            .foregroundStyle(.white.opacity(0.85))
-                    }
-                }
-                .transition(.opacity)
+                countdownOverlay(count)
+                    .transition(.opacity)
             }
         }
         .sheet(isPresented: $showingPlan) {
