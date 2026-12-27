@@ -273,7 +273,7 @@ struct ExercisesView: View {
             if filteredCatalog.isEmpty {
                 if !equipmentFilter.isEmpty {
                     ContentUnavailableView {
-                        Label("No Matching Exercises", systemImage: "dumbbell")
+                        Label("No Matching Exercises", systemImage: "lasso")
                     } description: {
                         Text("Nothing here uses the equipment you picked.")
                     } actions: {
@@ -424,10 +424,12 @@ struct ExercisesView: View {
             }
         } label: {
 #if os(iOS)
-            Label(equipmentFilterTitle, systemImage: equipmentFilter.isEmpty ? "dumbbell" : "dumbbell.fill")
+            // The symbol has no filled version, so color shows that the filter is on.
+            Label(equipmentFilterTitle, systemImage: "lasso")
+                .foregroundStyle(equipmentFilter.isEmpty ? AnyShapeStyle(.primary) : AnyShapeStyle(Color.accentColor))
 #else
             HStack(spacing: 4) {
-                Image(systemName: equipmentFilter.isEmpty ? "dumbbell" : "dumbbell.fill")
+                Image(systemName: "lasso")
                 if !equipmentFilter.isEmpty {
                     Image(systemName: "checkmark")
                         .font(.caption.weight(.bold))
