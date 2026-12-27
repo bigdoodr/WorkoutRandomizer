@@ -5,46 +5,50 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: tmp-tests-howto
+  group: tmp-tests-howto2
   cancel-in-progress: true
 jobs:
   test:
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone 1.*Pro, iPhone Duo]
     runs-on: xcode-27
-    timeout-minutes: 80
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Mac build
-        run: |
-          set -o pipefail
-          xcodebuild build -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "generic/platform=macOS" CODE_SIGNING_ALLOWED=NO 2>&1 | tee mac.txt | grep -E "error:|BUILD "
-      - name: Unit tests
-        if: success() || failure()
-        timeout-minutes: 25
+      - name: Build
+        timeout-minutes: 15
         run: |
           mkdir -p /tmp/shots
-          ID=$(xcrun simctl list devices available | grep -m1 'iPhone 1.*Pro (' | grep -oE '[0-9A-F-]{36}')
-          DUO=$(xcrun simctl list devices available | grep -m1 'iPhone Duo (' | grep -oE '[0-9A-F-]{36}')
-          echo "ID=$ID" >> $GITHUB_ENV; echo "DUO=$DUO" >> $GITHUB_ENV
-          xcrun simctl bootstatus "$ID" -b | tail -1
+          ID=$(xcrun simctl list devices available | grep -m1 '${{ matrix.device }} (' | grep -oE '[0-9A-F-]{36}')
+          echo "ID=$ID" >> $GITHUB_ENV
           set -o pipefail
-          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:WorkoutRandomizerTests CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee log.txt | grep --line-buffered -E "error:|✘|TEST |Test run"
+          xcodebuild build-for-testing -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee log.txt | grep -E "error:|TEST BUILD"
+      - name: Boot
+        timeout-minutes: 12
+        run: xcrun simctl bootstatus "$ID" -b | tail -2
       - name: Pictures
-        if: success() || failure()
-        timeout-minutes: 30
+        timeout-minutes: 18
         run: |
           set -o pipefail
-          for D in "$ID" "$DUO"; do
-            xcrun simctl bootstatus "$D" -b | tail -1
-            xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$D" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:WorkoutRandomizerUITests/TmpHowToTests CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee -a ui.txt | grep --line-buffered -E "error:|TEST |HITTABLE|SHOT|crash"
-          done
+          xcodebuild test-without-building -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:WorkoutRandomizerUITests/TmpHowToTests 2>&1 | tee ui.txt | grep --line-buffered -E "error:|TEST |HITTABLE|SHOT|crash"
+      - name: Unit tests
+        if: (success() || failure()) && matrix.device != 'iPhone Duo'
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:WorkoutRandomizerTests 2>&1 | tee log.txt | grep --line-buffered -E "error:|✘|TEST |Test run"
       - name: Print pictures
         if: always()
+        timeout-minutes: 8
         run: |
+          xcrun simctl shutdown all || true
           for f in /tmp/shots/*.png; do
+            [ -e "$f" ] || continue
             sips -s format jpeg -s formatOptions 60 -Z 1100 "$f" --out "${f%.png}.jpg" >/dev/null
             echo "BEGIN $(basename "${f%.png}")"; base64 -b 200 -i "${f%.png}.jpg"; echo END
           done
-      - if: failure()
-        run: tail -60 mac.txt log.txt ui.txt
+          tail -40 ui.txt || true
