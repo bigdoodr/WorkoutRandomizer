@@ -582,11 +582,34 @@ struct WorkoutEquipmentTests {
         #expect(WorkoutEquipment.options(for: []).map(\.id) == ["None"])
     }
 
+    @Test func theExercisesFilterShowsMovesUsingAnyChosenEquipment() {
+        let squats = exercise("Squats", ["None"])
+        let bandRows = exercise("Band Rows", ["Resistance Band"])
+        let ballDips = exercise("Ball Dips", ["Exercise Ball", "Chair/Box/Bench"])
+        for move in [squats, bandRows, ballDips] {
+            #expect(move.matches(equipmentFilter: []))
+        }
+        #expect(squats.matches(equipmentFilter: ["None"]))
+        #expect(!squats.matches(equipmentFilter: ["Resistance Band"]))
+        #expect(bandRows.matches(equipmentFilter: ["Resistance Band"]))
+        #expect(!bandRows.matches(equipmentFilter: ["None"]))
+        #expect(ballDips.matches(equipmentFilter: ["Exercise Ball"]))
+        #expect(squats.matches(equipmentFilter: ["None", "Resistance Band"]))
+    }
+
     @Test func anExerciseNeedsAllOfItsEquipment() {
         let raises = exercise("Glute and Ham Raises", ["Exercise Ball", "Chair/Box/Bench"])
         #expect(!raises.isAvailable(with: ["None", "Exercise Ball"]))
         #expect(raises.isAvailable(with: ["Exercise Ball", "Chair/Box/Bench"]))
         #expect(exercise("Squats", ["None"]).isAvailable(with: ["None"]))
         #expect(!exercise("Squats", ["None"]).isAvailable(with: ["Slam Ball"]))
+    }
+
+    @Test func aJumpRopeIsOptional() {
+        let ropeSquats = exercise("Jump Rope - Squats", ["Jump Rope"])
+        #expect(ropeSquats.isAvailable(with: ["None"]))
+        #expect(ropeSquats.isAvailable(with: ["Jump Rope"]))
+        #expect(!ropeSquats.isAvailable(with: ["Slam Ball"]))
+        #expect(!exercise("Rope Box Jumps", ["Jump Rope", "Chair/Box/Bench"]).isAvailable(with: ["None", "Jump Rope"]))
     }
 }

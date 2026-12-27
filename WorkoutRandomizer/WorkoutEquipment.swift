@@ -17,6 +17,9 @@ nonisolated struct WorkoutEquipment: Identifiable, Equatable, Sendable {
 
     static let none = "None"
 
+    /// Equipment an exercise can go without: jump rope moves work just as well with an imaginary rope.
+    static let optional: Set<String> = ["Jump Rope"]
+
     /// Every label the app has a symbol for, in button order.
     private static let known: [WorkoutEquipment] = [
         WorkoutEquipment(id: none, title: "None", icon: "nosign"),
@@ -41,9 +44,21 @@ nonisolated struct WorkoutEquipment: Identifiable, Equatable, Sendable {
 }
 
 nonisolated extension Exercise {
+    /// Whether the exercise belongs in the Exercises tab when it's filtered to `filter`: it uses
+    /// any of the chosen equipment, or "None" is chosen and it can be done without any.
+    /// An empty filter matches everything.
+    func matches(equipmentFilter filter: Set<String>) -> Bool {
+        if filter.isEmpty || !filter.isDisjoint(with: equipment) { return true }
+        return filter.contains(WorkoutEquipment.none) && isAvailable(with: [WorkoutEquipment.none])
+    }
+
     /// Whether `owned` covers everything the exercise needs. An exercise that needs nothing
     /// lists "None", so turning that button off leaves only the moves that use equipment.
+    /// Optional equipment that isn't owned counts as needing nothing.
     func isAvailable(with owned: Set<String>) -> Bool {
-        equipment.allSatisfy { owned.contains($0) }
+        equipment.allSatisfy { item in
+            owned.contains(item)
+                || (WorkoutEquipment.optional.contains(item) && owned.contains(WorkoutEquipment.none))
+        }
     }
 }
