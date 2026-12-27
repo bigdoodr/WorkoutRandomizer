@@ -20,6 +20,11 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         if url.path == "/ping":
             return self._reply(200, "ok")
+        if url.path == "/rotate":  # added for this check: Apple's own rotate command
+            q = parse_qs(url.query)
+            result = subprocess.run(["xcrun", "devicectl", "device", "orientation", "set", "--device", q["udid"][0],
+                                     q["to"][0]], capture_output=True, text=True)
+            return self._reply(200 if result.returncode == 0 else 500, (result.stdout + result.stderr).strip())
         if url.path != "/hinge":
             return self._reply(404, "unknown path")
 

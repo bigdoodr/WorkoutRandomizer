@@ -1,14 +1,15 @@
 import XCTest
 
 final class TmpFoldTests: XCTestCase {
-    @MainActor private func fold(_ state: String) {
+    @MainActor private func fold(_ state: String) { host("hinge?state=\(state)") }
+    @MainActor private func host(_ command: String) {
         let udid = ProcessInfo.processInfo.environment["SIMULATOR_UDID"] ?? "booted"
         let done = expectation(description: "fold")
-        URLSession.shared.dataTask(with: URL(string: "http://127.0.0.1:8765/hinge?state=\(state)&udid=\(udid)")!) { data, _, error in
-            print("FOLD \(state)", data.flatMap { String(data: $0, encoding: .utf8) } ?? "", String(describing: error))
+        URLSession.shared.dataTask(with: URL(string: "http://127.0.0.1:8765/\(command)&udid=\(udid)")!) { data, _, error in
+            print("FOLD \(command)", data.flatMap { String(data: $0, encoding: .utf8) } ?? "", String(describing: error))
             done.fulfill()
         }.resume()
-        wait(for: [done], timeout: 30)
+        wait(for: [done], timeout: 60)
         Thread.sleep(forTimeInterval: 4)
     }
     @MainActor private func snap(_ app: XCUIApplication, _ name: String) {
@@ -18,11 +19,10 @@ final class TmpFoldTests: XCTestCase {
         print("SHOT \(name) window \(app.windows.firstMatch.frame) image \(big.image.size)")
     }
     @MainActor private func turn(tall: Bool, _ app: XCUIApplication) {
-        for orientation in [UIDeviceOrientation.landscapeLeft, .portrait] {
+        for orientation in ["landscapeLeft", "portrait"] {
             let frame = app.windows.firstMatch.frame
             if (frame.height > frame.width) == tall { return }
-            XCUIDevice.shared.orientation = orientation
-            Thread.sleep(forTimeInterval: 4)
+            host("rotate?to=\(orientation)")
         }
     }
     @MainActor func testFold() throws {
