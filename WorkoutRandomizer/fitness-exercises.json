@@ -1,7 +1,7 @@
 {
  "format": 1,
  "minFormat": 1,
- "revision": "2026-12-26.6",
+ "revision": "2026-12-27.1",
  "credits": [
   "free-exercise-db (github.com/yuhonas/free-exercise-db), released into the public domain under the Unlicense"
  ],
@@ -2071,7 +2071,7 @@
     "Lower slowly behind your head, keeping your elbows still."
    ],
    "variationOf": "overhead-tricep-extensions",
-   "video": null,
+   "video": "/resources/CableOverheadTricepExtensions.mp4",
    "source": "casey",
    "apps": [
     "eet",
@@ -2125,7 +2125,8 @@
    "id": "barbell-bench-press",
    "name": "Barbell Bench Press",
    "aliases": [
-    "Bench Press"
+    "Bench Press",
+    "BB Bench Press"
    ],
    "pattern": "push-horizontal",
    "primary": [
@@ -2154,7 +2155,7 @@
      "when": "no barbell"
     }
    ],
-   "video": null,
+   "video": "/resources/BarbellBenchPress.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -4159,7 +4160,7 @@
     "Kneeling"
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/CableOverheadTricepExtensions.mp4",
    "source": "casey",
    "alternatives": [
     [
@@ -5264,7 +5265,7 @@
     "Physioball Levitation Crunches"
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/Crunches.mp4",
    "source": "casey",
    "apps": [
     "eet",
@@ -5293,7 +5294,7 @@
     "Push through shoulders to drive DBs back up"
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/DB30InclineBenchFly.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -5530,7 +5531,7 @@
     "Slowly lower the dumbbells back to the starting position and repeat until the prescribed number of reps has been reached."
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/DBBandedSkullcrusherCombo.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -5982,7 +5983,7 @@
      "when": "no dumbbells"
     }
    ],
-   "video": null,
+   "video": "/resources/DBElbowsTuckedBenchPress.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -6122,6 +6123,39 @@
     }
    ],
    "video": null,
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "db-front-raises",
+   "name": "DB Front Raises",
+   "aliases": [
+    "Front Raise",
+    "Front Raises",
+    "Dumbbell Front Raise"
+   ],
+   "pattern": "shoulder-raise",
+   "primary": [
+    "front-delts"
+   ],
+   "secondary": [
+    "side-delts"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand tall holding a dumbbell in each hand in front of your thighs, palms facing you.",
+    "Keep your arms nearly straight and raise both dumbbells in front of you to shoulder height.",
+    "Pause at the top without leaning back or swinging.",
+    "Lower slowly to your thighs."
+   ],
+   "variationOf": "db-raises",
+   "video": "/resources/DBFrontRaises.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -6366,6 +6400,38 @@
    ]
   },
   {
+   "id": "db-l-raises",
+   "name": "DB L Raises",
+   "aliases": [
+    "L Raises"
+   ],
+   "pattern": "shoulder-raise",
+   "primary": [
+    "front-delts",
+    "side-delts"
+   ],
+   "secondary": [
+    "traps"
+   ],
+   "equipment": [
+    "dumbbells"
+   ],
+   "level": null,
+   "unilateral": false,
+   "cues": [
+    "Stand tall with a dumbbell in each hand at your sides.",
+    "Raise one arm straight out in front of you and the other straight out to the side, making an L.",
+    "Stop at shoulder height and pause without leaning or swinging.",
+    "Lower slowly, then swap which arm goes to the front on the next rep."
+   ],
+   "variationOf": "db-raises",
+   "video": "/resources/DBLRaises.mp4",
+   "source": "casey",
+   "apps": [
+    "eet"
+   ]
+  },
+  {
    "id": "db-lying-leg-curls",
    "name": "DB Lying Leg Curls",
    "aliases": [
@@ -6525,7 +6591,8 @@
    "id": "db-overhead-press",
    "name": "DB Overhead Press",
    "aliases": [
-    "DB Shoulder Press"
+    "DB Shoulder Press",
+    "DB OHP"
    ],
    "pattern": "push-vertical",
    "primary": [
@@ -6557,7 +6624,7 @@
      "when": "no dumbbells"
     }
    ],
-   "video": null,
+   "video": "/resources/DBOverheadPress.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -6566,6 +6633,9 @@
   {
    "id": "db-overhead-tricep-extensions",
    "name": "DB Overhead Tricep Extensions",
+   "aliases": [
+    "DB OH Tricep Extensions"
+   ],
    "pattern": "elbow-extension",
    "primary": [
     "triceps"
@@ -6591,7 +6661,7 @@
     "Lying on a bench, lowering until your upper arms are well behind your head"
    ],
    "variationOf": "overhead-tricep-extensions",
-   "video": null,
+   "video": "/resources/DBOverheadTricepExtensions.mp4",
    "source": "casey",
    "credit": {
     "name": "Healthline",
@@ -7984,7 +8054,7 @@
      "when": "no rack"
     }
    ],
-   "video": null,
+   "video": "/resources/Dips.mp4",
    "source": "casey",
    "apps": [
     "eet"
@@ -9955,7 +10025,7 @@
     "Squeeze your abs and glutes and hold, without letting your lower back lift."
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/HollowHold.mp4",
    "source": "casey",
    "apps": [
     "eet",
@@ -10211,6 +10281,9 @@
   {
    "id": "inchworm-walk-outs",
    "name": "Inchworm Walk-Outs",
+   "aliases": [
+    "Plank Walkouts"
+   ],
    "pattern": "mobility",
    "primary": [
     "hamstrings",
@@ -10231,7 +10304,7 @@
    ],
    "variationOf": null,
    "video": "/resources/Inchworms.mp4",
-   "source": "workoutrandomizer",
+   "source": "casey+workoutrandomizer",
    "workoutRandomizer": {
     "focusAreas": [
      "Warm-Up: Full Body",
@@ -11864,51 +11937,6 @@
    "credit": {
     "name": "ATHLEAN-X",
     "url": "https://www.youtube.com/watch?v=eU2y-i7mt5Q"
-   },
-   "apps": [
-    "eet",
-    "bwwr"
-   ]
-  },
-  {
-   "id": "low-alternating-reverse-lunges",
-   "name": "Low Alternating Reverse Lunges",
-   "aliases": [
-    "Reverse Creeping Lunges"
-   ],
-   "pattern": "lunge",
-   "primary": [
-    "quads",
-    "glutes"
-   ],
-   "secondary": [
-    "hamstrings"
-   ],
-   "equipment": [],
-   "level": "intermediate",
-   "unilateral": false,
-   "cues": [
-    "Start low in a lunge with your hands near the floor.",
-    "Step one foot back, then bring it forward as the other steps back.",
-    "Stay low the whole time.",
-    "Keep a steady rhythm."
-   ],
-   "variationOf": null,
-   "video": "/resources/AltRevLungesLow.mp4",
-   "source": "workoutrandomizer",
-   "workoutRandomizer": {
-    "focusAreas": [
-     "Legs: Strength"
-    ],
-    "levels": [
-     "intermediate"
-    ],
-    "listedUnder": [
-     [
-      "Legs: Strength",
-      "Medium"
-     ]
-    ]
    },
    "apps": [
     "eet",
@@ -13576,31 +13604,6 @@
    ]
   },
   {
-   "id": "plank-walkouts",
-   "name": "Plank Walkouts",
-   "pattern": "core-stability",
-   "primary": [
-    "core"
-   ],
-   "secondary": [],
-   "equipment": [],
-   "level": null,
-   "unilateral": false,
-   "cues": [
-    "Stand tall and bend forward to put your hands on the floor.",
-    "Walk your hands out into a plank.",
-    "Hold for a moment, then walk your hands back.",
-    "Stand up and repeat."
-   ],
-   "variationOf": null,
-   "video": null,
-   "source": "casey",
-   "apps": [
-    "eet",
-    "bwwr"
-   ]
-  },
-  {
    "id": "planks",
    "name": "Planks",
    "pattern": "core-stability",
@@ -13791,7 +13794,7 @@
     "Return to vertical thighs."
    ],
    "variationOf": "push-ups",
-   "video": null,
+   "video": "/resources/PowerPushaways.mp4",
    "source": "casey",
    "apps": [
     "eet",
@@ -14671,6 +14674,46 @@
    ],
    "variationOf": "cable-curls",
    "video": null,
+   "source": "casey",
+   "alternatives": [
+    [
+     "resistance-band"
+    ]
+   ],
+   "apps": [
+    "eet"
+   ]
+  },
+  {
+   "id": "woodchopper-extensions",
+   "name": "Reverse Cable Wood Chops",
+   "aliases": [
+    "Woodchopper Extensions",
+    "Reverse Cable Wood Chop",
+    "Low-to-High Wood Chop"
+   ],
+   "pattern": "core-rotation",
+   "primary": [
+    "core",
+    "obliques"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "equipment": [
+    "cable-machine"
+   ],
+   "level": null,
+   "unilateral": true,
+   "cues": [
+    "Set a cable or band low and stand side-on to it with your feet wide.",
+    "Turn toward the anchor and hold the handle with both hands down by your hip.",
+    "Rotate your hips and torso away as you lift your hands up and across your body, arms nearly straight.",
+    "Finish with your hands above the opposite shoulder, letting your back foot pivot.",
+    "Return slowly. Do all reps on one side, then switch."
+   ],
+   "variationOf": null,
+   "video": "/resources/ReverseCableWoodChop.mp4",
    "source": "casey",
    "alternatives": [
     [
@@ -17037,6 +17080,10 @@
   {
    "id": "sprinter-plyo-lunges",
    "name": "Sprinter Plyo Lunges",
+   "aliases": [
+    "Low Alternating Reverse Lunges",
+    "Reverse Creeping Lunges"
+   ],
    "pattern": "jump",
    "primary": [
     "quads",
@@ -18991,7 +19038,7 @@
     "Return slowly. Do both sides."
    ],
    "variationOf": null,
-   "video": null,
+   "video": "/resources/TubingRotationalChestPress.mp4",
    "source": "casey",
    "apps": [
     "eet",
@@ -19904,41 +19951,6 @@
    "source": "casey",
    "apps": [
     "eet"
-   ]
-  },
-  {
-   "id": "woodchopper-extensions",
-   "name": "Woodchopper Extensions",
-   "pattern": "elbow-extension",
-   "primary": [
-    "triceps",
-    "core",
-    "shoulders"
-   ],
-   "secondary": [],
-   "equipment": [
-    "resistance-band",
-    "squat-rack"
-   ],
-   "level": null,
-   "unilateral": false,
-   "cues": [
-    "Anchor the band low and stand facing away from it with a staggered stance.",
-    "Hold the band behind your head.",
-    "Drive your hands forward and up, straightening your elbows.",
-    "Return slowly."
-   ],
-   "variations": [
-    "Reverse Woodchopper Extensions",
-    "Iso Rev",
-    "Eccentric Rev Woodchopper Extensions"
-   ],
-   "variationOf": null,
-   "video": null,
-   "source": "casey",
-   "apps": [
-    "eet",
-    "bwwr"
    ]
   },
   {

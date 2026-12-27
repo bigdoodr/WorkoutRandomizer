@@ -37,14 +37,15 @@ struct CatalogData: Codable, Equatable {
 
 // MARK: - Renamed exercises
 
-/// Catalog names that were retired in favour of another entry with the same video. Saved
+/// Catalog names that were retired in favour of another entry for the same exercise. Saved
 /// routines, the My List queue and favorites store exercises by name, so a name that leaves
 /// the catalog is still resolved through this map instead of losing its video.
-/// Add an entry here, and ship it, before the old name is removed from exercises.json.
+/// Add an entry here, and ship it, before the old name is removed from the site's files.
 enum RenamedExercises {
     static let currentName: [String: String] = [
         "Hip Flexor Lunge Stretch": "Hip Flexor Stretch",
         "Calf & Hamstring Wall Stretch": "Standing Calf Stretch",
+        "Low Alternating Reverse Lunges": "Sprinter Plyo Lunges",
     ]
 
     /// The catalog name to use for `name`: its replacement if it was retired, else itself.
