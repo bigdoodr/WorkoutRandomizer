@@ -273,7 +273,7 @@ struct ExercisesView: View {
             if filteredCatalog.isEmpty {
                 if !equipmentFilter.isEmpty {
                     ContentUnavailableView {
-                        Label("No Matching Exercises", systemImage: "dumbbell")
+                        Label("No Matching Exercises", systemImage: "lasso")
                     } description: {
                         Text("Nothing here uses the equipment you picked.")
                     } actions: {
@@ -424,10 +424,10 @@ struct ExercisesView: View {
             }
         } label: {
 #if os(iOS)
-            Label(equipmentFilterTitle, systemImage: equipmentFilter.isEmpty ? "dumbbell" : "dumbbell.fill")
+            Label(equipmentFilterTitle, systemImage: "lasso")
 #else
             HStack(spacing: 4) {
-                Image(systemName: equipmentFilter.isEmpty ? "dumbbell" : "dumbbell.fill")
+                Image(systemName: "lasso")
                 if !equipmentFilter.isEmpty {
                     Image(systemName: "checkmark")
                         .font(.caption.weight(.bold))
@@ -441,6 +441,9 @@ struct ExercisesView: View {
 #if os(iOS)
         // Keep the menu open while picking several (not available on macOS).
         .menuActionDismissBehavior(.disabled)
+        // The symbol has no filled version, so color shows that the filter is on. The toolbar
+        // ignores a foreground style on the label; it needs a tint on the menu.
+        .tint(equipmentFilter.isEmpty ? nil : Color.accentColor)
 #endif
         .help("Filter by equipment")
         .accessibilityLabel("Equipment filter")
