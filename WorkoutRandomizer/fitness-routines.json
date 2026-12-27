@@ -1,7 +1,7 @@
 {
   "format": 1,
   "minFormat": 1,
-  "revision": "2026-12-26.4",
+  "revision": "2026-12-27.1",
   "about": "Routines for Bodyweight WorkoutRandomizer (bwwr) and ExpandableExerciseTimer (eet). Edit by hand, bump the routine's revision when its steps change, then run fitness/_src/check_routines.py.",
   "groups": [
     "At Home",
@@ -3603,7 +3603,7 @@
     },
     {
       "id": "video-recording-day-7",
-      "revision": 2,
+      "revision": 3,
       "name": "Recording Day 7: Push",
       "apps": [
         "eet"
@@ -3612,7 +3612,7 @@
       "kind": "workout",
       "series": "Video Recording Plan",
       "group": "Whole Library",
-      "description": "Week 2, day 3 of 4. One set of 12 reps of each exercise in the shared library that has no video yet, filmed as you go. 16 exercises, about an hour with rest.",
+      "description": "Week 2, day 3 of 4. One set of 12 reps of each exercise in the shared library that has no video yet, filmed as you go. 15 exercises, about an hour with rest.",
       "accent": "red",
       "icon": "video.fill",
       "steps": [
@@ -3703,10 +3703,11 @@
         },
         {
           "exercise": "woodchopper-extensions",
-          "name": "Woodchopper Extensions",
+          "name": "Reverse Cable Wood Chops",
           "sets": 1,
           "reps": 12,
-          "rest": 90
+          "rest": 90,
+          "notes": "Each side. A band works if there is no cable machine."
         },
         {
           "exercise": "crunches",
@@ -3720,13 +3721,6 @@
           "name": "Hollow Hold",
           "sets": 1,
           "seconds": 30,
-          "rest": 90
-        },
-        {
-          "exercise": "plank-walkouts",
-          "name": "Plank Walkouts",
-          "sets": 1,
-          "reps": 12,
           "rest": 90
         }
       ]
@@ -5534,7 +5528,7 @@
     },
     {
       "id": "bodyweight-leg-workout-beginner",
-      "revision": 3,
+      "revision": 4,
       "name": "Bodyweight Leg Workout: Beginner",
       "apps": [
         "bwwr",
@@ -5675,8 +5669,8 @@
           "move": "move"
         },
         {
-          "exercise": "low-alternating-reverse-lunges",
-          "name": "Low Alternating Reverse Lunges",
+          "exercise": "sprinter-plyo-lunges",
+          "name": "Sprinter Plyo Lunges",
           "seconds": 15,
           "rest": 15,
           "sides": 1,
@@ -5718,7 +5712,7 @@
     },
     {
       "id": "bodyweight-leg-workout-intermediate",
-      "revision": 3,
+      "revision": 4,
       "name": "Bodyweight Leg Workout: Intermediate",
       "apps": [
         "bwwr",
@@ -5859,8 +5853,8 @@
           "move": "move"
         },
         {
-          "exercise": "low-alternating-reverse-lunges",
-          "name": "Low Alternating Reverse Lunges",
+          "exercise": "sprinter-plyo-lunges",
+          "name": "Sprinter Plyo Lunges",
           "seconds": 20,
           "rest": 10,
           "sides": 1,
@@ -5902,7 +5896,7 @@
     },
     {
       "id": "bodyweight-leg-workout-advanced",
-      "revision": 3,
+      "revision": 4,
       "name": "Bodyweight Leg Workout: Advanced",
       "apps": [
         "bwwr",
@@ -6043,8 +6037,8 @@
           "move": "move"
         },
         {
-          "exercise": "low-alternating-reverse-lunges",
-          "name": "Low Alternating Reverse Lunges",
+          "exercise": "sprinter-plyo-lunges",
+          "name": "Sprinter Plyo Lunges",
           "seconds": 25,
           "rest": 5,
           "sides": 1,
@@ -12422,7 +12416,7 @@
     },
     {
       "id": "ulppl-push",
-      "revision": 2,
+      "revision": 3,
       "name": "ULPPL: Push",
       "apps": [
         "eet"
@@ -12475,7 +12469,7 @@
           "rounds": 3
         },
         {
-          "exercise": "db-raises",
+          "exercise": "db-front-raises",
           "name": "Front Raise",
           "sets": 1,
           "reps": 10,
@@ -17911,7 +17905,7 @@
     },
     {
       "id": "arnold-split-shoulders-arms-1",
-      "revision": 2,
+      "revision": 3,
       "name": "Arnold Split: Shoulders and Arms (Tuesday)",
       "apps": [
         "eet"
@@ -17947,7 +17941,7 @@
           "rounds": 5
         },
         {
-          "exercise": "db-raises",
+          "exercise": "db-front-raises",
           "name": "Front Raise",
           "sets": 1,
           "reps": 6,
@@ -18062,7 +18056,7 @@
     },
     {
       "id": "arnold-split-shoulders-arms-2",
-      "revision": 2,
+      "revision": 3,
       "name": "Arnold Split: Shoulders and Arms (Friday)",
       "apps": [
         "eet"
@@ -18098,7 +18092,7 @@
           "rounds": 5
         },
         {
-          "exercise": "db-raises",
+          "exercise": "db-front-raises",
           "name": "Front Raise",
           "sets": 1,
           "reps": 6,
@@ -19363,7 +19357,7 @@
     },
     {
       "id": "bro-split-day-5",
-      "revision": 2,
+      "revision": 3,
       "name": "Bro Split: Day 5: Bench Press and Shoulders",
       "apps": [
         "eet"
@@ -19432,7 +19426,7 @@
           "rounds": 3
         },
         {
-          "exercise": "db-raises",
+          "exercise": "db-front-raises",
           "name": "Front Raise",
           "sets": 1,
           "reps": 12,
@@ -20898,7 +20892,7 @@
     },
     {
       "id": "every-exercise-day-13",
-      "revision": 1,
+      "revision": 2,
       "name": "Every Exercise Day 13: Legs",
       "apps": [
         "eet"
@@ -20907,7 +20901,7 @@
       "kind": "workout",
       "series": "Every Exercise Plan",
       "group": "Whole Library",
-      "description": "Day 13 of 25. One pass through every exercise in the library, a few new ones each day: a mobility warm-up, legs work and a stretch to finish. Bodyweight moves are timed (9 of 15 today), the rest are 12 reps. About 21 minutes.",
+      "description": "Day 13 of 25. One pass through every exercise in the library, a few new ones each day: a mobility warm-up, legs work and a stretch to finish. Bodyweight moves are timed (8 of 14 today), the rest are 12 reps. About 20 minutes.",
       "accent": "green",
       "icon": "checklist",
       "steps": [
@@ -20962,13 +20956,6 @@
           "reps": 12,
           "rest": 60,
           "notes": "Each side."
-        },
-        {
-          "exercise": "low-alternating-reverse-lunges",
-          "name": "Low Alternating Reverse Lunges",
-          "sets": 1,
-          "seconds": 40,
-          "rest": 20
         },
         {
           "exercise": "barbell-deadlifts",
@@ -21624,7 +21611,7 @@
     },
     {
       "id": "every-exercise-day-19",
-      "revision": 1,
+      "revision": 2,
       "name": "Every Exercise Day 19: Core",
       "apps": [
         "eet"
@@ -21633,7 +21620,7 @@
       "kind": "workout",
       "series": "Every Exercise Plan",
       "group": "Whole Library",
-      "description": "Day 19 of 25. One pass through every exercise in the library, a few new ones each day: a mobility warm-up, core work and a stretch to finish. Bodyweight moves are timed (13 of 14 today), the rest are 12 reps. About 16 minutes.",
+      "description": "Day 19 of 25. One pass through every exercise in the library, a few new ones each day: a mobility warm-up, core work and a stretch to finish. Bodyweight moves are timed (12 of 13 today), the rest are 12 reps. About 15 minutes.",
       "accent": "orange",
       "icon": "checklist",
       "steps": [
@@ -21661,13 +21648,6 @@
         {
           "exercise": "l-sit-crunch",
           "name": "L-Sit Crunch",
-          "sets": 1,
-          "seconds": 40,
-          "rest": 20
-        },
-        {
-          "exercise": "plank-walkouts",
-          "name": "Plank Walkouts",
           "sets": 1,
           "seconds": 40,
           "rest": 20
@@ -22203,7 +22183,7 @@
     },
     {
       "id": "every-exercise-day-24",
-      "revision": 1,
+      "revision": 2,
       "name": "Every Exercise Day 24: Push",
       "apps": [
         "eet"
@@ -22295,10 +22275,11 @@
         },
         {
           "exercise": "woodchopper-extensions",
-          "name": "Woodchopper Extensions",
+          "name": "Reverse Cable Wood Chops",
           "sets": 1,
           "reps": 12,
-          "rest": 60
+          "rest": 60,
+          "notes": "Each side. A band works if there is no cable machine."
         },
         {
           "exercise": "standing-quad-stretch",
