@@ -46,6 +46,7 @@ enum RenamedExercises {
         "Hip Flexor Lunge Stretch": "Hip Flexor Stretch",
         "Calf & Hamstring Wall Stretch": "Standing Calf Stretch",
         "Low Alternating Reverse Lunges": "Sprinter Plyo Lunges",
+        "Lateral Shuffles": "Lateral Shuffles to Squats",
     ]
 
     /// The catalog name to use for `name`: its replacement if it was retired, else itself.
