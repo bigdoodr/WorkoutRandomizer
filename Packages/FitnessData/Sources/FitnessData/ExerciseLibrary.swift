@@ -198,11 +198,26 @@ public struct ExerciseLibrary: Sendable {
         file.exercises.filter { $0.apps.contains(app) }
     }
 
+    /// Equipment an exercise can go without: jump rope moves work just as well with an imaginary rope.
+    public static let optionalEquipment: Set<String> = ["jump-rope"]
+
     /// True when `owned` covers the exercise's equipment, or one of its alternative sets.
     /// An item counts as owned when it's in `owned` or any item that satisfies it is.
+    /// Optional equipment never rules an exercise out.
     public func canDo(_ entry: ExerciseEntry, with owned: Set<String>) -> Bool {
         ([entry.equipment] + (entry.alternatives ?? [])).contains { needed in
-            needed.allSatisfy { item in owned.contains(item) || !(satisfiedBy[item] ?? []).isDisjoint(with: owned) }
+            needed.allSatisfy { item in
+                Self.optionalEquipment.contains(item) || owned.contains(item)
+                    || !(satisfiedBy[item] ?? []).isDisjoint(with: owned)
+            }
+        }
+    }
+
+    /// The names to show for equipment ids, with optional items marked.
+    public func equipmentNames(_ ids: [String]) -> [String] {
+        ids.map { id in
+            let name = file.equipment.first { $0.id == id }?.name ?? id
+            return Self.optionalEquipment.contains(id) ? "\(name) (optional)" : name
         }
     }
 

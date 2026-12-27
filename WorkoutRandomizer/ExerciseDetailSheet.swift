@@ -31,7 +31,7 @@ struct ExerciseDetailSheet: View {
 
     private var equipmentText: String {
         let items = entry.exercise.equipment.filter { $0 != "None" && !$0.isEmpty }
-        return items.isEmpty ? "None" : items.joined(separator: ", ")
+        return items.isEmpty ? "None" : items.map { WorkoutEquipment.optional.contains($0) ? "\($0) (optional)" : $0 }.joined(separator: ", ")
     }
 
     var body: some View {

@@ -170,6 +170,15 @@ final class ExerciseLibraryTests: XCTestCase {
         XCTAssertEqual(lib.exercises(for: .workoutRandomizer).count, 3)
     }
 
+    func testAJumpRopeIsOptional() {
+        let squats = ExerciseEntry(id: "jump-rope-squats", name: "Jump Rope - Squats", equipment: ["jump-rope"])
+        let boxJumps = ExerciseEntry(id: "rope-box-jumps", name: "Rope Box Jumps", equipment: ["jump-rope", "box"])
+        let lib = ExerciseLibrary(ExerciseFile(revision: "test", exercises: [squats, boxJumps]))
+        XCTAssertTrue(lib.canDo(squats, with: []))
+        XCTAssertFalse(lib.canDo(boxJumps, with: ["jump-rope"]), "the box is still needed")
+        XCTAssertTrue(lib.canDo(boxJumps, with: ["box"]))
+    }
+
     func testSwaps() throws {
         let lib = ExerciseLibrary(try JSONDecoder().decode(ExerciseFile.self, from: json))
         let swaps = lib.swaps(for: "step-ups", app: .workoutRandomizer)

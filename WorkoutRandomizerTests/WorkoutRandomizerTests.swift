@@ -589,4 +589,12 @@ struct WorkoutEquipmentTests {
         #expect(exercise("Squats", ["None"]).isAvailable(with: ["None"]))
         #expect(!exercise("Squats", ["None"]).isAvailable(with: ["Slam Ball"]))
     }
+
+    @Test func aJumpRopeIsOptional() {
+        let ropeSquats = exercise("Jump Rope - Squats", ["Jump Rope"])
+        #expect(ropeSquats.isAvailable(with: ["None"]))
+        #expect(ropeSquats.isAvailable(with: ["Jump Rope"]))
+        #expect(!ropeSquats.isAvailable(with: ["Slam Ball"]))
+        #expect(!exercise("Rope Box Jumps", ["Jump Rope", "Chair/Box/Bench"]).isAvailable(with: ["None", "Jump Rope"]))
+    }
 }
