@@ -141,7 +141,7 @@ struct ExerciseDetailSheet: View {
 }
 
 /// A muted demo clip that loops, with a spinner until the first frame is ready.
-private struct ExerciseDemoVideo: View {
+struct ExerciseDemoVideo: View {
     let url: URL
 
 #if canImport(AVKit)

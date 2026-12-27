@@ -126,7 +126,7 @@ struct TutorialView: View {
         ),
         TutorialPage(
             title: "Search, How-To & Browse",
-            body: "Search the Exercises tab by name. Tap any move to see its demo video, the muscles it works and step-by-step instructions, then add it to a routine or your favorites. New in Saved: Browse Routines lists routines from the website, like HIIT circuits, to add with one tap.",
+            body: "Search the Exercises tab by name. Tap any move to see its demo video, the muscles it works and step-by-step instructions, then add it to a routine or your favorites. During a workout, tap How to Do It under the video for the same instructions. New in Saved: Browse Routines lists routines from the website, like HIIT circuits, to add with one tap.",
             icon: "magnifyingglass", color: .blue, since: AppRelease("3.1")
         ),
     ]
