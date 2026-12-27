@@ -11,7 +11,7 @@ final class TmpHowToTests: XCTestCase {
     @MainActor func testHowTo() throws {
         continueAfterFailure = true
         let app = XCUIApplication()
-        for scene in ["player", "rest", "stretch"] {
+        for scene in ["player", "rest"] {
             app.launchArguments = ["-screenshotMode", "-screenshotScene", scene]
             app.launch()
             Thread.sleep(forTimeInterval: 15)

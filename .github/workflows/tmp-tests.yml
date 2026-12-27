@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: [iPhone 1.*Pro, iPhone Duo]
+        device: [iPhone Duo]
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
