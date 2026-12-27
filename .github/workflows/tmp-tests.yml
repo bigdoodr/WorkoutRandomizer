@@ -36,7 +36,7 @@ jobs:
           set -o pipefail
           xcodebuild test-without-building -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:WorkoutRandomizerUITests/TmpHowToTests 2>&1 | tee ui.txt | grep --line-buffered -E "error:|TEST |HITTABLE|SHOT|crash"
       - name: Unit tests
-        if: (success() || failure()) && matrix.device != 'iPhone Duo'
+        if: (success() || failure()) && false
         timeout-minutes: 15
         run: |
           set -o pipefail

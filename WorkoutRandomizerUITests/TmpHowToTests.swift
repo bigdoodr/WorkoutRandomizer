@@ -2,10 +2,10 @@ import XCTest
 
 final class TmpHowToTests: XCTestCase {
     @MainActor private func snap(_ name: String) {
-        let shots = XCUIScreen.screens.map { $0.screenshot() }
-        let big = shots.max { $0.image.size.width * $0.image.size.height < $1.image.size.width * $1.image.size.height }!
         let device = ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"]!.replacingOccurrences(of: " ", with: "")
-        try? big.pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/shots/\(device)-\(name).png"))
+        for (index, screen) in XCUIScreen.screens.enumerated() {
+            try? screen.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/shots/\(device)-\(name)-s\(index).png"))
+        }
         print("SHOT \(device)-\(name)")
     }
     @MainActor func testHowTo() throws {
