@@ -76,7 +76,7 @@ struct TutorialView: View {
         ),
         TutorialPage(
             title: "Find, Save & Share",
-            body: "Exercises is the full catalog — Library for built-in moves, Mine for your own. Search it, and tap a move for its demo video and how to do it. Swipe or long-press any move to add it to a routine you're building. Saved keeps routines in folders; save anything you generate or build, export a routine to share it, or tap Browse Routines for more from the website.",
+            body: "Exercises is the full catalog — Library for built-in moves, Mine for your own. Search it, filter it by equipment, and tap a move for its demo video and how to do it. Swipe or long-press any move to add it to a routine you're building. Saved keeps routines in folders; save anything you generate or build, export a routine to share it, or tap Browse Routines for more from the website.",
             icon: "list.bullet.rectangle.portrait", color: .purple
         ),
         TutorialPage(

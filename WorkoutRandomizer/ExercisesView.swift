@@ -67,6 +67,8 @@ struct ExercisesView: View {
     @State private var selectedArea: String = "All"
     #endif
     @State private var selectedDifficulty: String = "All"
+    /// Equipment labels to show; empty shows everything.
+    @State private var equipmentFilter: Set<String> = []
     @StateObject private var videoManager = VideoManager.shared
 
     private static let stretchAreaNames: Set<String> = [
@@ -114,6 +116,30 @@ struct ExercisesView: View {
         return ["All"] + base
     }
 
+    private var equipmentOptions: [WorkoutEquipment] {
+        WorkoutEquipment.options(for: flattenedCatalog.map(\.exercise))
+    }
+
+    private func equipmentTitle(_ item: WorkoutEquipment) -> String {
+        item.id == WorkoutEquipment.none ? "No Equipment" : item.title
+    }
+
+    private func equipmentBinding(_ id: String) -> Binding<Bool> {
+        Binding(
+            get: { equipmentFilter.contains(id) },
+            set: { isOn in
+                if isOn { equipmentFilter.insert(id) } else { equipmentFilter.remove(id) }
+            }
+        )
+    }
+
+    /// "Equipment" when the filter is off, else the one chosen item or how many are chosen.
+    private var equipmentFilterTitle: String {
+        guard let first = equipmentFilter.first else { return "Equipment" }
+        guard equipmentFilter.count == 1 else { return "\(equipmentFilter.count) Equipment Types" }
+        return equipmentOptions.first { $0.id == first }.map(equipmentTitle) ?? first
+    }
+
     private var flattenedCatalog: [CatalogEntry] {
         exercisesByArea.flatMap { focusArea, byDifficulty in
             byDifficulty.flatMap { difficulty, list in
@@ -141,7 +167,8 @@ struct ExercisesView: View {
         return flattenedCatalog.filter { entry in
             let matchesArea = (selectedArea == "All") || (entry.focusArea == selectedArea)
             let matchesDifficulty = (selectedDifficulty == "All") || (entry.difficulty == selectedDifficulty)
-            guard matchesArea && matchesDifficulty else { return false }
+            guard matchesArea && matchesDifficulty,
+                  entry.exercise.matches(equipmentFilter: equipmentFilter) else { return false }
             return typed.map { matchesSearch(entry, $0) } ?? true
         }
         .sorted { lhs, rhs in
@@ -243,8 +270,18 @@ struct ExercisesView: View {
             }
         }
         .overlay {
-            if searchKey != nil && filteredCatalog.isEmpty {
-                ContentUnavailableView.search(text: searchText)
+            if filteredCatalog.isEmpty {
+                if !equipmentFilter.isEmpty {
+                    ContentUnavailableView {
+                        Label("No Matching Exercises", systemImage: "dumbbell")
+                    } description: {
+                        Text("Nothing here uses the equipment you picked.")
+                    } actions: {
+                        Button("Clear Equipment Filter") { equipmentFilter = [] }
+                    }
+                } else if searchKey != nil {
+                    ContentUnavailableView.search(text: searchText)
+                }
             }
         }
         .searchable(text: $searchText, prompt: "Search exercises")
@@ -282,6 +319,7 @@ struct ExercisesView: View {
                 }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
+                equipmentMenu
                 Menu {
                     Picker("Difficulty", selection: $selectedDifficulty) {
                         ForEach(difficulties, id: \.self) { diff in
@@ -337,6 +375,9 @@ struct ExercisesView: View {
                 }
             }
             ToolbarItem(placement: .automatic) {
+                equipmentMenu
+            }
+            ToolbarItem(placement: .automatic) {
                 Menu {
                     Picker("Difficulty", selection: $selectedDifficulty) {
                         ForEach(difficulties, id: \.self) { diff in
@@ -366,6 +407,44 @@ struct ExercisesView: View {
                 isStretch: Self.stretchAreaNames.contains(entry.focusArea)
             )
         }
+    }
+
+    /// Pick one or more kinds of equipment to see only the exercises that use them.
+    private var equipmentMenu: some View {
+        Menu {
+            Section("Equipment") {
+                ForEach(equipmentOptions) { item in
+                    Toggle(isOn: equipmentBinding(item.id)) {
+                        Label(equipmentTitle(item), systemImage: item.icon)
+                    }
+                }
+            }
+            if !equipmentFilter.isEmpty {
+                Button("Clear Filter", systemImage: "xmark.circle") { equipmentFilter = [] }
+            }
+        } label: {
+#if os(iOS)
+            Label(equipmentFilterTitle, systemImage: equipmentFilter.isEmpty ? "dumbbell" : "dumbbell.fill")
+#else
+            HStack(spacing: 4) {
+                Image(systemName: equipmentFilter.isEmpty ? "dumbbell" : "dumbbell.fill")
+                if !equipmentFilter.isEmpty {
+                    Image(systemName: "checkmark")
+                        .font(.caption.weight(.bold))
+                    Text(equipmentFilterTitle)
+                        .lineLimit(1)
+                }
+            }
+            .foregroundStyle(equipmentFilter.isEmpty ? AnyShapeStyle(.primary) : AnyShapeStyle(Color.accentColor))
+#endif
+        }
+#if os(iOS)
+        // Keep the menu open while picking several (not available on macOS).
+        .menuActionDismissBehavior(.disabled)
+#endif
+        .help("Filter by equipment")
+        .accessibilityLabel("Equipment filter")
+        .accessibilityValue(equipmentFilter.isEmpty ? "All" : equipmentFilterTitle)
     }
 
     // Build grouped structure once for List rendering

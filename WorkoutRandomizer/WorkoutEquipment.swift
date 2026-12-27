@@ -41,6 +41,14 @@ nonisolated struct WorkoutEquipment: Identifiable, Equatable, Sendable {
 }
 
 nonisolated extension Exercise {
+    /// Whether the exercise belongs in the Exercises tab when it's filtered to `filter`: it uses
+    /// any of the chosen equipment, or "None" is chosen and it can be done without any.
+    /// An empty filter matches everything.
+    func matches(equipmentFilter filter: Set<String>) -> Bool {
+        if filter.isEmpty || !filter.isDisjoint(with: equipment) { return true }
+        return filter.contains(WorkoutEquipment.none) && isAvailable(with: [WorkoutEquipment.none])
+    }
+
     /// Whether `owned` covers everything the exercise needs. An exercise that needs nothing
     /// lists "None", so turning that button off leaves only the moves that use equipment.
     func isAvailable(with owned: Set<String>) -> Bool {
