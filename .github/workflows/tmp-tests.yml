@@ -1,0 +1,55 @@
+name: Temporary compile check
+on:
+  push:
+    branches: [claude/project-thread-csqdap]
+permissions:
+  contents: read
+concurrency:
+  group: tmp-tests-fold
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Mac build
+        run: |
+          xcodebuild -version
+          set -o pipefail
+          xcodebuild build -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "generic/platform=macOS" CODE_SIGNING_ALLOWED=NO 2>&1 | tee mac.txt | grep -E "error:|BUILD "
+      - name: Boot the iPhone Duo
+        if: success() || failure()
+        timeout-minutes: 12
+        run: |
+          mkdir -p /tmp/shots
+          xcrun simctl list devices available | grep -E "^--|Duo"
+          ID=$(xcrun simctl list devices available | grep -m1 'iPhone Duo (' | grep -oE '[0-9A-F-]{36}')
+          echo "ID=$ID" >> $GITHUB_ENV
+          xcrun simctl bootstatus "$ID" -b | tail -2
+          clang -fobjc-arc -framework Foundation -o tmp-duo/duo-hinge tmp-duo/duo-hinge.m
+      - name: Unit tests
+        if: success() || failure()
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:WorkoutRandomizerTests CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee log.txt | grep --line-buffered -E "error:|✘|TEST |Test run"
+      - name: Fold pictures
+        if: success() || failure()
+        timeout-minutes: 25
+        run: |
+          /usr/bin/python3 tmp-duo/duo-hinge-server.py --port 8765 &
+          trap "kill $!" EXIT
+          set -o pipefail
+          xcodebuild test -project "Bodyweight WorkoutRandomizer.xcodeproj" -scheme "WorkoutRandomizer" -destination "id=$ID" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:WorkoutRandomizerUITests/TmpFoldTests CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee ui.txt | grep --line-buffered -E "error:|TEST |FOLD|SHOT|crash"
+      - name: Print pictures
+        if: always()
+        run: |
+          for f in /tmp/shots/*.png; do
+            sips -s format jpeg -s formatOptions 60 -Z 1100 "$f" --out "${f%.png}.jpg" >/dev/null
+            echo "BEGIN $(basename "${f%.png}")"; base64 -b 200 -i "${f%.png}.jpg"; echo END
+          done
+      - if: failure()
+        run: tail -60 mac.txt log.txt ui.txt
