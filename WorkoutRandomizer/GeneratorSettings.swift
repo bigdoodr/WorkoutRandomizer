@@ -110,11 +110,18 @@ final class GeneratorSettings {
 
     // MARK: Derived
 
-    /// The rest that Standard routines actually use: derived from exercise duration while the
-    /// link is on, the hand-picked value otherwise. Everything downstream — the timing resolver,
-    /// the player, the routine-length estimate — must read this, never `restDuration`.
+    /// The rest one exercise earns: derived from exercise duration while the link is on, the
+    /// hand-picked value otherwise. Everything downstream must read this, never `restDuration`;
+    /// the generator adds it up when Standard rests less often (`restBreakDuration`).
     var effectiveRestDuration: Int {
         restLinkedToWork ? WorkoutTiming.restSeconds(forWork: exerciseDuration) : restDuration
+    }
+
+    /// The rest Standard and the ladders show and use. Linked, Standard's rest is half of all the
+    /// work since the last one, so it grows with Rest Frequency; ladders rest after every exercise.
+    var restBreakDuration: Int {
+        guard restLinkedToWork, timerStyle == .standard else { return effectiveRestDuration }
+        return WorkoutTiming.restSeconds(forWork: exerciseDuration * max(1, restEvery))
     }
 
     /// Work + derived rest for one pass through every block.

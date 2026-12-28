@@ -113,6 +113,47 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
         slots.swapAt(index, target)
     }
 
+    /// Drag and drop: puts the exercise `id` where the exercise `targetID` is, shifting the ones
+    /// between. Rests and round labels keep their places, so the work/rest pattern survives; the
+    /// exercise takes its own duration along. A Left/Right pair moves together, and a warm-up or
+    /// cool-down move stays in its own part. Dropping on a rest means the exercise after it.
+    /// Returns false when nothing moved.
+    @discardableResult
+    mutating func moveExercise(_ id: Int, onto targetID: Int) -> Bool {
+        guard allowsReordering,
+              let from = slots.firstIndex(where: { $0.id == id }), !slots[from].isRest,
+              var to = slots.firstIndex(where: { $0.id == targetID }) else { return false }
+        if slots[to].isRest {
+            guard let next = slots[to...].firstIndex(where: { !$0.isRest }) else { return false }
+            to = next
+        }
+        let phase = slots[from].phase
+        guard slots[to].phase == phase else { return false }
+
+        let positions = slots.indices.filter { !slots[$0].isRest && slots[$0].phase == phase }
+        var units: [[DraftSlot]] = []
+        for position in positions {
+            let slot = slots[position]
+            if slot.side == .right, let last = units.last, last.count == 1, last[0].side == .left,
+               last[0].exercise.name == slot.exercise.name {
+                units[units.count - 1].append(slot)
+            } else {
+                units.append([slot])
+            }
+        }
+        let landing = slots[to].id
+        guard let source = units.firstIndex(where: { $0.contains { $0.id == id } }),
+              let target = units.firstIndex(where: { $0.contains { $0.id == landing } }),
+              source != target else { return false }
+        units.insert(units.remove(at: source), at: target)
+
+        for (position, var slot) in zip(positions, units.flatMap { $0 }) {
+            slot.roundLabel = slots[position].roundLabel
+            slots[position] = slot
+        }
+        return true
+    }
+
     mutating func delete(at index: Int) {
         guard slots.indices.contains(index) else { return }
         slots.remove(at: index)
@@ -230,14 +271,24 @@ nonisolated enum WorkoutGenerator {
                                    roundLabel: labels[index]))
         }
 
-        if input.style == .standard && input.shuffleExerciseTime && !input.shuffleDurationOptions.isEmpty {
+        if input.style == .standard {
+            let shuffles = input.shuffleExerciseTime && !input.shuffleDurationOptions.isEmpty
+            // A linked rest is half of all the work since the last rest, not just of the exercise
+            // before it: 30s + 60s earns 45s.
+            var baseWork = 0
+            var work = 0
             for index in slots.indices where slots[index].phase == .main {
                 if slots[index].isRest {
-                    if input.restLinkedToWork, index > 0, !slots[index - 1].isRest, let work = slots[index - 1].override {
-                        slots[index].override = WorkoutTiming.restSeconds(forWork: work)
+                    if input.restLinkedToWork {
+                        slots[index].baseDuration = WorkoutTiming.restSeconds(forWork: baseWork)
+                        if shuffles { slots[index].override = WorkoutTiming.restSeconds(forWork: work) }
                     }
+                    baseWork = 0
+                    work = 0
                 } else {
-                    slots[index].override = input.shuffleDurationOptions.randomElement(using: &rng)
+                    if shuffles { slots[index].override = input.shuffleDurationOptions.randomElement(using: &rng) }
+                    baseWork += slots[index].baseDuration
+                    work += slots[index].duration
                 }
             }
         }
@@ -294,8 +345,9 @@ nonisolated enum WorkoutGenerator {
 
     /// Standard sizes itself from Total Duration and the average work/rest cycle.
     static func standardSlotCount(_ input: GeneratorInput) -> Int {
+        let every = max(1, input.restEvery)
         let workSeconds: Double
-        let restSeconds: Double
+        var restSeconds: Double
         if input.shuffleExerciseTime, !input.shuffleDurationOptions.isEmpty {
             let options = input.shuffleDurationOptions
             workSeconds = Double(options.reduce(0, +)) / Double(options.count)
@@ -306,7 +358,11 @@ nonisolated enum WorkoutGenerator {
             workSeconds = Double(input.exerciseDuration)
             restSeconds = Double(input.restDuration)
         }
-        let fullCycle = workSeconds + restSeconds / Double(max(1, input.restEvery))
+        // A linked rest covers every exercise since the last one.
+        if input.restLinkedToWork, every > 1 {
+            restSeconds = Double(WorkoutTiming.restSeconds(forWork: Int(workSeconds * Double(every))))
+        }
+        let fullCycle = workSeconds + restSeconds / Double(every)
         guard fullCycle > 0 else { return 1 }
         return max(1, Int(ceil(Double(input.totalMinutes) * 60 / fullCycle)))
     }

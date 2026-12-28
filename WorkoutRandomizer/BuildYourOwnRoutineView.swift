@@ -77,14 +77,6 @@ struct BuildYourOwnRoutineView: View {
         "figure.flexibility", "star.fill", "bolt.fill", "flame.fill", "figure.run"
     ]
 
-    /// Longest a hold at each difficulty is realistically sustainable. Levels not listed
-    /// (Beginner, Medium) get no cap — this is about isometric holds getting harder to sustain
-    /// as difficulty rises, not a general duration limit.
-    private static let recommendedMaxHoldDuration: [String: Int] = [
-        "Hard": 90,
-        "Expert/Advanced": 45
-    ]
-
     private var canSave: Bool {
         !routineName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !queue.items.isEmpty
     }
@@ -285,11 +277,9 @@ struct BuildYourOwnRoutineView: View {
     }
 
     private func durationWarning(for item: SavedRoutineExercise) -> String? {
-        guard item.moveType == .hold,
-              let level = difficulty(for: item.name),
-              let cap = Self.recommendedMaxHoldDuration[level],
-              item.duration > cap else { return nil }
-        return "\(level) holds are tough to sustain this long — consider a shorter duration or an easier variation."
+        guard let level = difficulty(for: item.name),
+              DurationAdvice.isTooLong(item.duration, difficulty: level) else { return nil }
+        return "\(level) \(item.moveType == .hold ? "holds" : "exercises") are tough to sustain this long — consider a shorter duration or an easier variation."
     }
 
     /// A two-way binding into one field of the item matching `item.id`, resolved fresh on every

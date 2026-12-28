@@ -42,6 +42,10 @@ struct WorkoutGeneratorView: View {
     @State private var selectedDifficulties: Set<String> = ["Beginner", "Medium", "Hard", "Expert/Advanced"]
     /// The generated workout: what the preview lists, Custom Timers edits, Save saves and Start runs.
     @State private var draft: WorkoutDraft?
+    /// Difficulty of every exercise by name, looked up once per generated workout.
+    @State private var difficultyByName: [String: String] = [:]
+    /// The row a dragged exercise is over.
+    @State private var dropTargetID: Int?
     @State private var showingPreview = false
     @State private var showingWorkout = false
     /// Whether the running player was presented full screen. Decided once, when the workout
@@ -373,9 +377,9 @@ struct WorkoutGeneratorView: View {
         case .standard:
             parts.append("\(totalDuration) min")
             if shuffleExerciseTime {
-                parts.append("shuffled work, rest ½ of each")
+                parts.append(restLinkedToWork ? "shuffled work, rest ½ of work" : "shuffled work, \(effectiveRestDuration)s rest")
             } else {
-                parts.append("\(exerciseDuration)s work / \(effectiveRestDuration)s rest")
+                parts.append("\(exerciseDuration)s work / \(settings.restBreakDuration)s rest")
             }
         case .addOn, .addOnTakeAway:
             parts.append("\(totalDuration) min")
@@ -601,6 +605,18 @@ struct WorkoutGeneratorView: View {
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
 
+                                if draft.slots.contains(where: isTooLong) {
+                                    Label("Marked exercises are tough to keep up for this long. Shorten them with Custom Timers, or delete them.",
+                                          systemImage: "exclamationmark.triangle.fill")
+                                        .font(.caption)
+                                        .foregroundStyle(.orange)
+                                }
+                                if draft.allowsReordering {
+                                    Text("Drag an exercise to reorder. Rests stay in place.")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+
                                 LazyVStack(alignment: .leading, spacing: 8) {
                                     ForEach(Array(draft.slots.enumerated()), id: \.element.id) { index, slot in
                                         HStack {
@@ -611,6 +627,12 @@ struct WorkoutGeneratorView: View {
                                             Text(slot.displayName)
                                                 .font(.subheadline)
                                                 .foregroundStyle(slot.isRest ? .secondary : .primary)
+                                            if isTooLong(slot) {
+                                                Image(systemName: "exclamationmark.triangle.fill")
+                                                    .font(.caption)
+                                                    .foregroundStyle(.orange)
+                                                    .accessibilityLabel("Long for its difficulty")
+                                            }
                                             Spacer()
                                             if showCustomTimers {
                                                 HStack(spacing: 4) {
@@ -665,6 +687,10 @@ struct WorkoutGeneratorView: View {
                                             }
                                         }
                                         .padding(.vertical, 2)
+                                        .modifier(DraggableSlotRow(slot: slot, isEnabled: draft.allowsReordering,
+                                                                   dropTargetID: $dropTargetID) { id in
+                                            withAnimation { self.draft?.moveExercise(id, onto: slot.id) ?? false }
+                                        })
                                     }
                                 }
                                 .padding()
@@ -1037,6 +1063,7 @@ struct WorkoutGeneratorView: View {
 
             var rng = SystemRandomNumberGenerator()
             if let built = WorkoutGenerator.generate(input, using: &rng) {
+                difficultyByName = lookUpDifficulties()
                 draft = built
                 // With shuffled times there's no single duration that describes the routine, so
                 // the per-slot values are shown straight away.
@@ -1045,6 +1072,17 @@ struct WorkoutGeneratorView: View {
             }
             isGenerating = false
         }
+    }
+
+    /// Catalog difficulties plus the user's own exercises, whose own setting wins.
+    private func lookUpDifficulties() -> [String: String] {
+        var result = catalog.difficultyByName
+        for custom in customExerciseStore.exercises { result[custom.name] = custom.difficulty }
+        return result
+    }
+
+    private func isTooLong(_ slot: DraftSlot) -> Bool {
+        !slot.isRest && DurationAdvice.isTooLong(slot.duration, difficulty: difficultyByName[slot.exercise.name])
     }
 
     // MARK: - My List source
@@ -1179,6 +1217,46 @@ struct WorkoutGeneratorView: View {
             kind: SavedRoutineKind.forFocusAreas(activeFocusAreas)
         )
         activeSheet = .saveRoutine(routine)
+    }
+}
+
+/// Drag and drop for one row of the generated list. Exercises can be dragged; any row can be
+/// dropped on. The move happens on the drop, so a drag let go elsewhere changes nothing.
+private struct DraggableSlotRow: ViewModifier {
+    let slot: DraftSlot
+    let isEnabled: Bool
+    @Binding var dropTargetID: Int?
+    /// Moves the slot with this id here; false if it can't.
+    let onDropSlot: (Int) -> Bool
+
+    /// Marks the dragged text as one of our rows, so text dragged in from elsewhere is ignored.
+    private static let prefix = "workout-slot:"
+
+    func body(content: Content) -> some View {
+        if isEnabled {
+            let target = content
+                .contentShape(Rectangle())
+                .background(dropTargetID == slot.id ? Color.blue.opacity(0.2) : .clear,
+                            in: RoundedRectangle(cornerRadius: 6))
+                .dropDestination(for: String.self) { items, _ in
+                    guard let item = items.first, item.hasPrefix(Self.prefix),
+                          let id = Int(item.dropFirst(Self.prefix.count)) else { return false }
+                    return onDropSlot(id)
+                } isTargeted: { over in
+                    if over { dropTargetID = slot.id } else if dropTargetID == slot.id { dropTargetID = nil }
+                }
+            if slot.isRest {
+                target
+            } else {
+                target.draggable("\(Self.prefix)\(slot.id)") {
+                    Text(slot.displayName)
+                        .font(.subheadline)
+                        .padding(8)
+                }
+            }
+        } else {
+            content
+        }
     }
 }
 

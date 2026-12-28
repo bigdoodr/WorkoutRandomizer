@@ -8,15 +8,16 @@ A flexible bodyweight workout app for iPhone, iPad, Mac and Apple Watch. It buil
 - Focus Area Selection - Target Chest, Back, Legs, Shoulders, Biceps, Triceps, Glutes, Core, Cardio, or any combination
 - Equipment - Bodyweight only, or add a chair or box, pull-up bar, resistance bands, ab roller, exercise ball, slam ball or jump rope
 - Difficulty Levels - Choose from Beginner, Medium, Hard, or Expert/Advanced
-- Timer Styles - Standard, Pyramid, Repeating Blocks or an Add-On ladder, with work and rest times, optional warm-ups and cool-downs matched to your focus areas, and Custom Timers for any single exercise
+- Timer Styles - Standard, Pyramid, Repeating Blocks or an Add-On ladder, with work and rest times, optional warm-ups and cool-downs matched to your focus areas, and Custom Timers for any single exercise; a linked rest is half of all the work since the last rest
 - Exercises Tab - The full catalog (Library) and your own moves (Mine); search by name, filter by focus area, difficulty or equipment, and tap a move for its demo video, the muscles it works and step-by-step instructions
 - Build Your Own, My List & Favorites - Assemble a routine move by move, queue moves to run, and star favorites
 - Saved Routines & Browse Routines - Save anything you generate or build into folders, and browse more routines from the website to add with one tap; each series you add gets its own section
-- Workout Preview - Look over every move in order, grouped into warm-up, blocks and cool-down, with the total time, before you start
+- Workout Preview - Look over every move in order, grouped into warm-up, blocks and cool-down, with the total time, before you start; drag exercises in the generated list to reorder them, and see which ones are long for their difficulty
 - Lock Screen Cues & Live Activity - Cues keep playing on time with your iPhone locked, and a Live Activity and the Dynamic Island show the current move and time left
 - History & Streaks - Every workout, routine and stretch you finish is saved to History, with your weekly streak and this week's totals; the recap compares today with last time
 - Exercise Demo Videos - Watch guided video demonstrations for each exercise, with stream or download-to-device options
 - How to Do It - One tap on the workout screen opens the instructions for the current move (or, during a rest, the next one and its video), without leaving the countdown
+- Next Move Preview - The next exercise's video plays for the last 10 seconds before it starts, rest included
 - Auto-Updating Exercise Catalog - New exercises, videos and routines are picked up automatically without an app update
 - Timer Controls - Pause, resume, skip, or cancel your routine at any time
 - Audio Alerts & Haptics - Get audio and haptic feedback when each exercise starts, ends, or is about to end

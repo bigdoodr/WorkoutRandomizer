@@ -35,6 +35,13 @@ nonisolated struct SessionPresentation: Equatable, Sendable {
     var videoStep: Int?
     /// The next exercise's step, for the Up Next preview.
     var nextWorkStep: Int?
+    /// Seconds until the next exercise starts, counting any rest in between. Nil at the end.
+    var secondsUntilNext: Int?
+
+    /// How long before the next exercise its preview appears.
+    static let previewSeconds = 10
+    /// Time to show the next exercise's clip. Not for the second side of the same exercise.
+    var previewsNext: Bool
 
     var isRestLike: Bool { kind == .rest || kind == .getReady }
     var progressLine: String? {
@@ -56,6 +63,7 @@ nonisolated struct SessionPresentation: Equatable, Sendable {
             exerciseNumber = exerciseCount
             remaining = 0; stepProgress = 1
             kind = nil; moveType = nil; videoStep = nil; nextWorkStep = nil
+            secondsUntilNext = nil; previewsNext = false
             return
         }
 
@@ -79,6 +87,17 @@ nonisolated struct SessionPresentation: Equatable, Sendable {
             ? plan.steps[(index + 1)...].firstIndex(where: { $0.isWork }) : nil
         nextWorkStep = following
         videoStep = step.isWork ? index : following
+
+        if let following {
+            let between = plan.steps[(index + 1)..<following].reduce(0) { $0 + max(0, $1.duration) }
+            let seconds = remaining + between
+            let isSecondSide = step.isWork && plan.steps[following].exerciseIndex == step.exerciseIndex
+            secondsUntilNext = seconds
+            previewsNext = seconds <= Self.previewSeconds && !isSecondSide
+        } else {
+            secondsUntilNext = nil
+            previewsNext = false
+        }
     }
 }
 

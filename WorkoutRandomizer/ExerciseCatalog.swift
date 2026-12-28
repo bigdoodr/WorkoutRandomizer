@@ -86,6 +86,17 @@ final class ExerciseCatalog {
         entry(named: name)?.cues ?? []
     }
 
+    /// Every catalog exercise's difficulty. One listed at two levels gets the easier.
+    var difficultyByName: [String: String] {
+        var result: [String: String] = [:]
+        for level in data.difficulties.reversed() {
+            for byLevel in data.exercises.values {
+                for exercise in byLevel[level] ?? [] { result[exercise.name] = level }
+            }
+        }
+        return result
+    }
+
     /// Display names for muscle ids, such as "glutes" -> "Glutes".
     func muscleNames(_ ids: [String]) -> [String] {
         let all = library?.file.muscles ?? []
