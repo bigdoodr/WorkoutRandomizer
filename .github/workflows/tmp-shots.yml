@@ -1,0 +1,41 @@
+name: Temporary App Store captures
+on:
+  push:
+    branches: [claude/project-thread-h8k0t9]
+permissions:
+  contents: read
+concurrency:
+  group: tmp-shots
+  cancel-in-progress: true
+jobs:
+  shots:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {prefix: iphone63, scenes: "03:player 04:rest 07:exercises 10:saved 14:browse"}
+          - {prefix: ipad13, scenes: "03:player 04:rest 07:exercises 14:browse"}
+          - {prefix: duo_outer, scenes: "01:generate_filters 03:player 04:rest"}
+    name: ${{ matrix.prefix }}
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Capture
+        timeout-minutes: 40
+        env:
+          PREFIX: ${{ matrix.prefix }}
+          SCENES: ${{ matrix.scenes }}
+          OUT: /tmp/shots
+          NO_PROMPT: 1
+        run: zsh appstore/capture.sh
+      - name: Print pictures
+        if: always()
+        timeout-minutes: 8
+        run: |
+          for f in /tmp/shots/*.png; do
+            [ -e "$f" ] || continue
+            echo "BEGIN $(basename "$f")"; base64 -b 2000 -i "$f"; echo END
+          done
