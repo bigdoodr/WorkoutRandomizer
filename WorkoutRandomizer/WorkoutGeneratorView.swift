@@ -1238,13 +1238,8 @@ private struct DraggableSlotRow: ViewModifier {
                 .contentShape(Rectangle())
                 .background(dropTargetID == slot.id ? Color.blue.opacity(0.2) : .clear,
                             in: RoundedRectangle(cornerRadius: 6))
-                .dropDestination(for: String.self) { items, _ in
-                    guard let item = items.first, item.hasPrefix(Self.prefix),
-                          let id = Int(item.dropFirst(Self.prefix.count)) else { return false }
-                    return onDropSlot(id)
-                } isTargeted: { over in
-                    if over { dropTargetID = slot.id } else if dropTargetID == slot.id { dropTargetID = nil }
-                }
+                .onDrop(of: [.utf8PlainText], delegate: SlotDropDelegate(
+                    slotID: slot.id, prefix: Self.prefix, dropTargetID: $dropTargetID, onDropSlot: onDropSlot))
             if slot.isRest {
                 target
             } else {
@@ -1257,6 +1252,33 @@ private struct DraggableSlotRow: ViewModifier {
         } else {
             content
         }
+    }
+}
+
+/// Asks for a move rather than the default copy, which would put a "+" on the dragged row.
+private struct SlotDropDelegate: DropDelegate {
+    let slotID: Int
+    let prefix: String
+    @Binding var dropTargetID: Int?
+    let onDropSlot: (Int) -> Bool
+
+    func dropEntered(info: DropInfo) { dropTargetID = slotID }
+
+    func dropExited(info: DropInfo) {
+        if dropTargetID == slotID { dropTargetID = nil }
+    }
+
+    func dropUpdated(info: DropInfo) -> DropProposal? { DropProposal(operation: .move) }
+
+    func performDrop(info: DropInfo) -> Bool {
+        dropTargetID = nil
+        guard let provider = info.itemProviders(for: [.utf8PlainText]).first else { return false }
+        _ = provider.loadTransferable(type: String.self) { result in
+            guard let item = try? result.get(), item.hasPrefix(prefix),
+                  let id = Int(item.dropFirst(prefix.count)) else { return }
+            Task { @MainActor in _ = onDropSlot(id) }
+        }
+        return true
     }
 }
 
