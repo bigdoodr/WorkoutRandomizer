@@ -23,6 +23,8 @@ struct SessionPlayerView: View {
     @State private var recapIsFullScreen = false
     @StateObject private var videoManager = VideoManager.shared
     @StateObject private var connectivityManager = WorkoutConnectivityManager.shared
+    /// Whether How to Do It is open (HowToCard owns the setting).
+    @AppStorage("playerShowsHowTo", store: .appData) private var showsHowTo = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -146,6 +148,26 @@ struct SessionPlayerView: View {
         }
     }
 
+    /// The next exercise's clip, when it's time to preview it on a compact layout. Skipped while an
+    /// open How to Do It card is already playing that clip during a rest.
+    private var nextMovePreviewURL: URL? {
+        guard isRunning, p.previewsNext, !videoOff, let step = p.nextWorkStep else { return nil }
+        let howToShowsIt = p.isRestLike && showsHowTo
+            && !ExerciseCatalog.shared.cues(for: controller.plan.steps[step].name).isEmpty
+        return howToShowsIt ? nil : controller.videoURL(forStep: step)
+    }
+
+    @ViewBuilder
+    private func compactUpNext(scale: CGFloat) -> some View {
+        if let next = p.upNext, let url = nextMovePreviewURL {
+            NextMovePreview(name: next,
+                            note: p.restBeforeNext && p.kind == .work ? "after a rest" : nil,
+                            videoURL: url)
+        } else {
+            upNextLine(scale: scale)
+        }
+    }
+
     @ViewBuilder
     private func infoBlock(roomy: Bool, scale: CGFloat) -> some View {
         #if os(iOS)
@@ -171,10 +193,10 @@ struct SessionPlayerView: View {
                            scale: scale,
                            loops: isRunning)
             } else {
-                upNextLine(scale: roomy ? scale : 1)
+                compactUpNext(scale: roomy ? scale : 1)
             }
             #else
-            upNextLine(scale: 1)
+            compactUpNext(scale: 1)
             #endif
         }
 

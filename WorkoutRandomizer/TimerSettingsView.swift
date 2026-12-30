@@ -179,7 +179,7 @@ struct TimerSettingsView: View {
                                                 Button {
                                                     // Leaving linked mode seeds the manual value
                                                     // with what was showing, so nothing jumps.
-                                                    if restLinkedToWork { restDuration = effectiveRestDuration }
+                                                    if restLinkedToWork { restDuration = settings.restBreakDuration }
                                                     withAnimation(.easeInOut(duration: 0.15)) {
                                                         restLinkedToWork.toggle()
                                                     }
@@ -201,10 +201,10 @@ struct TimerSettingsView: View {
                                             if restLinkedToWork {
                                                 // With Shuffle on, every exercise has its own length,
                                                 // so there's no single linked value to show — each
-                                                // rest is half of the exercise before it.
+                                                // rest is half of the work since the last one.
                                                 let shuffleDrivesRest = timerStyle == .standard && shuffleExerciseTime
                                                 HStack(spacing: 8) {
-                                                    Text(shuffleDrivesRest ? "½" : "\(effectiveRestDuration)s")
+                                                    Text(shuffleDrivesRest ? "½" : "\(settings.restBreakDuration)s")
                                                         .font(.subheadline)
                                                         .fontWeight(.medium)
                                                         .padding(.horizontal, 16)
@@ -213,8 +213,11 @@ struct TimerSettingsView: View {
                                                         .foregroundStyle(.primary)
                                                         .clipShape(Capsule())
                                                     Text(shuffleDrivesRest
-                                                         ? "half of each exercise's duration"
-                                                         : "half of \(exerciseDuration)s work")
+                                                         ? (restEvery == 1 ? "half of each exercise's duration"
+                                                                           : "half of the total work since the last rest")
+                                                         : (timerStyle == .standard && restEvery > 1
+                                                            ? "half of \(restEvery) × \(exerciseDuration)s work"
+                                                            : "half of \(exerciseDuration)s work"))
                                                         .font(.caption)
                                                         .foregroundStyle(.secondary)
                                                     Spacer()

@@ -165,6 +165,98 @@ struct GeneratorTests {
         }
     }
 
+    @Test func aLinkedRestIsHalfOfAllTheWorkSinceTheLastRest() throws {
+        for every in 1...5 {
+            for shuffle in [false, true] {
+                var rng = SeededGenerator(seed: UInt64(every))
+                let input = GeneratorInput(pool: pool, totalMinutes: 20, exerciseDuration: 20, restDuration: 10,
+                                           restEvery: every, restLinkedToWork: true, shuffleExerciseTime: shuffle)
+                let draft = try #require(WorkoutGenerator.generate(input, using: &rng))
+                var work = 0
+                var rests = 0
+                for slot in draft.slots {
+                    if slot.isRest {
+                        #expect(slot.duration == WorkoutTiming.restSeconds(forWork: work))
+                        work = 0
+                        rests += 1
+                    } else { work += slot.duration }
+                }
+                #expect(rests > 0)
+                if !shuffle { #expect(abs(draft.totalSeconds - 20 * 60) <= 90) }
+            }
+        }
+        #expect(WorkoutTiming.restSeconds(forWork: 30 + 60) == 45)
+    }
+
+    @Test func aManualRestIgnoresTheWork() throws {
+        var rng = SeededGenerator(seed: 3)
+        let input = GeneratorInput(pool: pool, totalMinutes: 10, restDuration: 60, restEvery: 3,
+                                   restLinkedToWork: false, shuffleExerciseTime: true)
+        let draft = try #require(WorkoutGenerator.generate(input, using: &rng))
+        #expect(draft.slots.filter(\.isRest).allSatisfy { $0.duration == 60 })
+    }
+
+    private func reorderDraft(style: TimerStyle = .standard) -> WorkoutDraft {
+        WorkoutDraft(slots: [
+            DraftSlot(id: 0, exercise: ex("Warm"), phase: .warmUp, baseDuration: 30),
+            DraftSlot(id: 1, exercise: ex("A"), baseDuration: 20, roundLabel: "1"),
+            DraftSlot(id: 2, exercise: .rest(), baseDuration: 10, roundLabel: "1"),
+            DraftSlot(id: 3, exercise: ex("L", sided: true), side: .left, baseDuration: 30, roundLabel: "1"),
+            DraftSlot(id: 4, exercise: .rest(), baseDuration: 15, roundLabel: "1"),
+            DraftSlot(id: 5, exercise: ex("L", sided: true), side: .right, baseDuration: 30, roundLabel: "2"),
+            DraftSlot(id: 6, exercise: .rest(), baseDuration: 15, roundLabel: "2"),
+            DraftSlot(id: 7, exercise: ex("B"), baseDuration: 45, override: 50, roundLabel: "2"),
+        ], style: style)
+    }
+
+    @Test func draggingAnExerciseKeepsRestsLabelsAndPairsInPlace() {
+        var draft = reorderDraft()
+        let labels = draft.slots.map(\.roundLabel)
+        let moved1 = draft.moveExercise(1, onto: 7)
+        #expect(moved1)
+        #expect(draft.slots.map(\.id) == [0, 3, 2, 5, 4, 7, 6, 1])
+        #expect(draft.slots.map(\.roundLabel) == labels)
+        #expect(draft.slots[5].duration == 50)
+
+        // Dragging either side of a pair moves both, still Left then Right.
+        draft = reorderDraft()
+        let moved2 = draft.moveExercise(5, onto: 7)
+        #expect(moved2)
+        #expect(draft.slots.map(\.id) == [0, 1, 2, 7, 4, 3, 6, 5])
+
+        // Upwards, dropping on a rest: lands on the exercise after it.
+        draft = reorderDraft()
+        let moved3 = draft.moveExercise(7, onto: 2)
+        #expect(moved3)
+        #expect(draft.slots.map(\.id) == [0, 1, 2, 7, 4, 3, 6, 5])
+    }
+
+    @Test func dragsThatMakeNoSenseChangeNothing() {
+        var draft = reorderDraft()
+        let before = draft
+        let moved4 = draft.moveExercise(3, onto: 5)
+        #expect(!moved4)   // its own other side
+        let moved5 = draft.moveExercise(1, onto: 0)
+        #expect(!moved5)   // into the warm-up
+        let moved6 = draft.moveExercise(2, onto: 7)
+        #expect(!moved6)   // a rest
+        let moved7 = draft.moveExercise(99, onto: 7)
+        #expect(!moved7)
+        #expect(draft == before)
+        var ladder = reorderDraft(style: .addOn)
+        let moved8 = ladder.moveExercise(1, onto: 7)
+        #expect(!moved8)
+    }
+
+    @Test func longSlotsAreFlaggedOnlyForHardLevels() {
+        #expect(DurationAdvice.isTooLong(60, difficulty: "Expert/Advanced"))
+        #expect(!DurationAdvice.isTooLong(45, difficulty: "Expert/Advanced"))
+        #expect(!DurationAdvice.isTooLong(90, difficulty: "Hard"))
+        #expect(DurationAdvice.isTooLong(95, difficulty: "Hard"))
+        #expect(!DurationAdvice.isTooLong(300, difficulty: "Beginner"))
+        #expect(!DurationAdvice.isTooLong(300, difficulty: nil))
+    }
+
     @Test func performAllRunsTheListInOrder() throws {
         var rng = SeededGenerator(seed: 6)
         let list = [ex("A"), ex("B", sided: true), ex("C")]
@@ -469,6 +561,30 @@ struct SessionEngineTests {
 // MARK: - Labels
 
 struct PresentationTests {
+
+    @Test func theNextExerciseIsPreviewedForTheLastTenSecondsIncludingRest() {
+        func previews(_ p: SessionPlan, at now: TimeInterval) -> Bool {
+            var e = SessionEngine(plan: p, anchor: PlanClock.startAnchor(planID: p.id, now: 0, source: .phone), now: 0)
+            _ = e.tick(now: now)
+            return SessionPresentation(engine: e, now: now).previewsNext
+        }
+        // 30s work, 5s rest: starts 5s before the rest and runs through it.
+        let short = plan([30, 5, 30])
+        #expect(!previews(short, at: 24))
+        #expect(previews(short, at: 25))
+        #expect(previews(short, at: 32))
+        #expect(!previews(short, at: 36))
+        #expect(!previews(short, at: 60))          // nothing follows the last exercise
+        // A 20s rest: only its last 10s.
+        let long = plan([30, 20, 30])
+        #expect(!previews(long, at: 29))
+        #expect(!previews(long, at: 39))
+        #expect(previews(long, at: 40))
+        // Not for the other side of the same exercise.
+        let sided = PlanCompiler.compile(routine: [SavedRoutineExercise(name: "L", duration: 30, singleSided: true)],
+                                         title: "W", activityTypeRaw: nil)
+        #expect(!previews(sided, at: 25))
+    }
 
     @Test func phoneAndWatchReadTheSameLabels() {
         let slots = [
