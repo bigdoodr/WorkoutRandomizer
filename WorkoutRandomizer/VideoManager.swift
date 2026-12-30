@@ -84,11 +84,12 @@ final class VideoManager: ObservableObject {
         return urls[0].appendingPathComponent("WorkoutVideos", conformingTo: .directory)
     }
     
-    // Build a canonical remote URL from a relative path like "/resources/squats.mp4"
+    // Build a canonical remote URL from a relative path like "/resources/squats.mp4". The videos
+    // are on Cloudflare, under the same paths they have on the website.
     func remoteURL(forRelativePath rel: String) -> URL? {
         var path = rel
         if path.hasPrefix("/") { path.removeFirst() }
-        let s = "https://bigdoodr.github.io/\(path)"
+        let s = "https://videos.scruggsfam.rocks/\(path)"
         print("VideoManager.remoteURL:", s)
         return URL(string: s)
     }
@@ -159,9 +160,10 @@ final class VideoManager: ObservableObject {
         }
         let tmp = dest.appendingPathExtension("download")
         print("Starting download:", remote.absoluteString)
-        let task = URLSession.shared.downloadTask(with: remote) { url, _, _ in
+        let task = URLSession.shared.downloadTask(with: remote) { url, response, _ in
             defer { completion() }
-            guard let url else { return }
+            // An error page mustn't be saved as the video: it would never be downloaded again.
+            guard let url, (response as? HTTPURLResponse)?.statusCode == 200 else { return }
             do {
                 self.ensureCacheDirectory()
                 if FileManager.default.fileExists(atPath: dest.path) {
