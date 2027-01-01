@@ -27,6 +27,18 @@ struct CatalogExercise: Codable, Equatable {
     /// Which workout focus areas this stretch actually addresses, used to match warm-ups and
     /// cool-downs to the routine. Absent means "suits any focus" and acts as a fallback.
     let relatedFocusAreas: [String]?
+
+    func renamed(to newName: String) -> CatalogExercise {
+        CatalogExercise(
+            name: newName,
+            videoPath: videoPath,
+            equipment: equipment,
+            singleSided: singleSided,
+            isMovement: isMovement,
+            additionalCategories: additionalCategories,
+            relatedFocusAreas: relatedFocusAreas
+        )
+    }
 }
 
 struct CatalogData: Codable, Equatable {
@@ -47,11 +59,31 @@ enum RenamedExercises {
         "Calf & Hamstring Wall Stretch": "Standing Calf Stretch",
         "Low Alternating Reverse Lunges": "Sprinter Plyo Lunges",
         "Lateral Shuffles": "Lateral Shuffles to Squats",
+        "Skier Hops": "Ice Skaters",
     ]
 
     /// The catalog name to use for `name`: its replacement if it was retired, else itself.
     static func canonical(_ name: String) -> String {
         currentName[name] ?? name
+    }
+
+    /// `catalog` with its current names. The app can have a rename before the site's file does,
+    /// so a retired name still listed there takes its new one. If the replacement is listed too,
+    /// the retired entry is dropped instead of showing the exercise twice.
+    static func apply(to catalog: CatalogData) -> CatalogData {
+        let listed = Set(catalog.exercises.values.flatMap { $0.values.joined() }.map(\.name))
+        return CatalogData(
+            focusAreas: catalog.focusAreas,
+            difficulties: catalog.difficulties,
+            exercises: catalog.exercises.mapValues { levels in
+                levels.mapValues { entries in
+                    entries.compactMap { entry in
+                        guard let current = currentName[entry.name] else { return entry }
+                        return listed.contains(current) ? nil : entry.renamed(to: current)
+                    }
+                }
+            }
+        )
     }
 }
 
@@ -217,7 +249,7 @@ final class ExerciseCatalog {
     /// WorkoutRandomizer's catalog as the exercise database describes it.
     private static func catalogData(from file: ExerciseFile) -> CatalogData? {
         guard let catalog = WorkoutRandomizerCatalog(file), !catalog.exercises.isEmpty else { return nil }
-        return CatalogData(
+        return RenamedExercises.apply(to: CatalogData(
             focusAreas: catalog.focusAreas,
             difficulties: catalog.difficulties,
             exercises: catalog.exercises.mapValues { levels in
@@ -235,7 +267,7 @@ final class ExerciseCatalog {
                     }
                 }
             }
-        )
+        ))
     }
 
     // MARK: - Last-resort fallback
@@ -247,6 +279,6 @@ final class ExerciseCatalog {
               let decoded = try? JSONDecoder().decode(CatalogData.self, from: jsonData) else {
             fatalError("Missing or invalid bundled exercises.json — the app cannot function without exercise data.")
         }
-        return decoded
+        return RenamedExercises.apply(to: decoded)
     }
 }

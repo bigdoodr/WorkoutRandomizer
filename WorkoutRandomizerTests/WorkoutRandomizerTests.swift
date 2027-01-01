@@ -393,6 +393,22 @@ struct ActivityTypeTests {
         #expect(RenamedExercises.canonical("Push-Ups") == "Push-Ups")
     }
 
+    @Test func catalogUsesCurrentNamesBeforeTheSiteDoes() {
+        func catalog(_ names: [String]) -> CatalogData {
+            CatalogData(focusAreas: ["Cardio"], difficulties: ["Medium"], exercises: ["Cardio": ["Medium": names.map {
+                CatalogExercise(name: $0, videoPath: "/resources/\($0).mp4", equipment: nil, singleSided: nil,
+                                isMovement: nil, additionalCategories: nil, relatedFocusAreas: nil)
+            }]])
+        }
+        // Only the old name: renamed, and it keeps its video.
+        let renamed = RenamedExercises.apply(to: catalog(["Push-Ups", "Skier Hops"])).exercises["Cardio"]?["Medium"]
+        #expect(renamed?.map(\.name) == ["Push-Ups", "Ice Skaters"])
+        #expect(renamed?.last?.videoPath == "/resources/Skier Hops.mp4")
+        // Both names: listed once.
+        let merged = RenamedExercises.apply(to: catalog(["Skier Hops", "Ice Skaters"])).exercises["Cardio"]?["Medium"]
+        #expect(merged?.map(\.videoPath) == ["/resources/Ice Skaters.mp4"])
+    }
+
     @Test func preloadedRoutinesNameOnlyCatalogExercises() {
         let catalogNames = Set(ExerciseCatalog.shared.videoPaths.keys)
         for routine in PreloadedRoutines.all {
